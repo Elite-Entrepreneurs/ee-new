@@ -3,7 +3,6 @@ import { SiteFooter } from '@/components/ee/site-footer';
 import { SiteNav } from '@/components/ee/site-nav';
 import { Audience } from '@/features/home/sections/audience';
 import { Calendar } from '@/features/home/sections/calendar';
-import { Ecosystem } from '@/features/home/sections/ecosystem';
 import { Gallery } from '@/features/home/sections/gallery';
 import { Hero } from '@/features/home/sections/hero';
 import { Newsletter } from '@/features/home/sections/newsletter';
@@ -41,7 +40,6 @@ export default async function HomePage() {
         <Proof content={home.proof} />
         <Why content={home.why} />
         <Audience content={home.audience} />
-        <Ecosystem content={home.ecosystem} />
         <Calendar content={home.calendar} events={events} />
         <Gallery content={home.gallery} />
         <Testimonials content={home.testimonials} />

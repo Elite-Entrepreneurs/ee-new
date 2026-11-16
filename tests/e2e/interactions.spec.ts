@@ -18,12 +18,6 @@ test.describe('homepage interactions', () => {
     await expect(stage.getByRole('button', { name: '[Name]' })).toBeFocused();
   });
 
-  test('ecosystem rows link to their sections on the Events page', async ({ page }) => {
-    await page.goto('/');
-    await expect(page.getByRole('link', { name: 'The Summit' })).toHaveAttribute('href', '/events#summit');
-    await expect(page.getByRole('link', { name: 'Sidequests' })).toHaveAttribute('href', '/events#sidequests');
-  });
-
   test('newsletter form validates and confirms', async ({ page }) => {
     await page.goto('/');
     const form = page.locator('#newsletter');

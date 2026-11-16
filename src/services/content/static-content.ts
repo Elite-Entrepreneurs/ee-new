@@ -401,7 +401,7 @@ const homePage: HomePageContent = {
   },
 
   calendar: {
-    index: '04',
+    index: '03',
     heading: 'Coming up.',
     calendarId: LINKS.lumaCalendarId,
     embedUrl: LINKS.lumaEmbed,
@@ -409,7 +409,7 @@ const homePage: HomePageContent = {
   },
 
   gallery: {
-    index: '05',
+    index: '04',
     heading: 'What it feels like.',
     video: { src: `${EE}/video/hero.mp4`, poster: STOCK.speaker, playLabel: 'Play the recap video' },
     photos: [
@@ -425,7 +425,7 @@ const homePage: HomePageContent = {
   },
 
   testimonials: {
-    index: '06',
+    index: '05',
     heading: 'What people say.',
     items: [
       { quote: '[Quote coming]', name: 'Eddie Malouf', company: '[Company]' },

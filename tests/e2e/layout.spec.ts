@@ -23,8 +23,6 @@ test.describe('responsive layout', () => {
       'So people work with people they know.',
       'Who you’ll meet.',
       'Anyone only there to pitch.',
-      'One idea. A lot of rooms.',
-      'The Fifteen',
       'Coming up.',
       'luma.com',
       'What it feels like.',
