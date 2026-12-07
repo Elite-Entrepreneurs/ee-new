@@ -7,7 +7,6 @@ import { Gallery } from '@/features/home/sections/gallery';
 import { Hero } from '@/features/home/sections/hero';
 import { Newsletter } from '@/features/home/sections/newsletter';
 import { PartnerBand } from '@/features/home/sections/partner-band';
-import { Podcast } from '@/features/home/sections/podcast';
 import { Proof } from '@/features/home/sections/proof';
 import { Testimonials } from '@/features/home/sections/testimonials';
 import { Why } from '@/features/home/sections/why';
@@ -43,7 +42,6 @@ export default async function HomePage() {
         <Calendar content={home.calendar} events={events} />
         <Gallery content={home.gallery} />
         <Testimonials content={home.testimonials} />
-        <Podcast content={home.podcast} />
         <PartnerBand content={home.partnerBand} />
         <Newsletter content={home.newsletter} copy={settings.newsletter} />
       </main>

@@ -5,17 +5,17 @@ test.describe('homepage interactions', () => {
     await page.goto('/');
     const stage = page.getByRole('region', { name: 'Testimonials' });
     const name = stage.locator('.tst__name');
-    await expect(name).toHaveText('Eddie Malouf');
+    await expect(name).toHaveText('Max Sturtevant');
 
-    const second = stage.getByRole('button', { name: 'Brandon Carter' });
+    const second = stage.getByRole('button', { name: 'Tarun Kamath' });
     await second.click();
-    await expect(name).toHaveText('Brandon Carter');
+    await expect(name).toHaveText('Tarun Kamath');
     await expect(second).toHaveAttribute('aria-current', 'true');
 
     await page.keyboard.press('ArrowUp');
-    await expect(name).toHaveText('Eddie Malouf');
+    await expect(name).toHaveText('Max Sturtevant');
     await page.keyboard.press('ArrowUp');
-    await expect(stage.getByRole('button', { name: '[Name]' })).toBeFocused();
+    await expect(stage.getByRole('button', { name: 'Brandon Carter' })).toBeFocused();
   });
 
   test('newsletter form validates and confirms', async ({ page }) => {

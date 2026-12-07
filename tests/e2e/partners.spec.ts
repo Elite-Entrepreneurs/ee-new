@@ -1,16 +1,30 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
+
+const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/** Clicks the answer chip with exactly this text. */
+const chip = (form: Locator, text: string) =>
+  form
+    .locator('label.fm-chip')
+    .filter({ hasText: new RegExp(`^${escape(text)}$`) })
+    .click();
 
 /** Fills every required field of the partnership inquiry form with test values. */
 async function fillInquiry(page: Page) {
   const form = page.locator('#inquiry form');
-  await form.getByLabel('Name').fill('Test Person');
-  await form.getByLabel('Company').fill('Test Co');
+  await form.getByLabel('Name', { exact: true }).fill('Test Person');
+  await form.getByLabel('Company', { exact: true }).fill('Test Co');
   await form.getByLabel('Role').fill('Head of Growth');
   await form.getByLabel('Work email').fill('test@example.test');
-  await form.getByLabel('What do you want to achieve?').fill('An automated test submission.');
-  await form.getByRole('radio', { name: '$10K to $25K' }).check();
-  await form.getByRole('checkbox', { name: 'The Summit' }).check();
+  await form.getByRole('textbox', { name: 'LinkedIn' }).fill('linkedin.com/in/testperson');
+  await chip(form, 'Year-round partner');
+  await chip(form, 'Leads and new clients');
+  await chip(form, 'E-commerce founders');
+  await chip(form, 'Sponsored a few');
+  await chip(form, '$10K to $25K');
+  await chip(form, 'In the next 3 months');
+  await chip(form, 'Instagram');
   return form;
 }
 
@@ -27,7 +41,7 @@ test.describe('partners page', () => {
       'Hire us to host your event',
       'Splash',
       'Growth Writer',
-      'Partner stories.',
+      'What partners say.',
       'Past partners.',
       'Start the conversation.',
     ];
@@ -53,26 +67,36 @@ test.describe('partners page', () => {
   test('shared navigation leads back to homepage sections', async ({ page }) => {
     await page.goto('/partners');
     const hrefs = await page.locator('.nav__links a').evaluateAll((links) => links.map((a) => a.getAttribute('href')));
-    expect(hrefs).toEqual(['/events', '/partners', '/about', '/podcast']);
+    expect(hrefs).toEqual(['/events', '/partners', '/about']);
     await expect(page.locator('.nav__links a[aria-current="page"]')).toHaveText('Partners');
-    await expect(page.locator('.nav__cta')).toHaveAttribute('href', '/#events');
+    await expect(page.locator('.nav__cta')).toHaveAttribute('href', '/invite');
   });
 
-  test('partner stories switch with the keyboard and show the empty state', async ({ page }) => {
+  test('partner testimonials switch with the keyboard and only show partners with a quote', async ({ page }) => {
     await page.goto('/partners');
     const tabs = page.getByRole('tablist', { name: 'Partners' }).getByRole('tab');
-    await expect(tabs).toHaveCount(5);
+    await expect(tabs).toHaveText(['01Omnisend', '02Commas', '03CreoSocial']);
     await tabs.first().focus();
     await page.keyboard.press('ArrowRight');
     await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true');
-    await expect(page.getByRole('tabpanel')).toContainText('Story in progress.');
+    await expect(page.getByRole('tabpanel')).toContainText('Skar');
   });
 
   test('inquiry form validates required fields', async ({ page }) => {
     await page.goto('/partners');
     await page.locator('#inquiry').getByRole('button', { name: 'Send inquiry' }).click();
-    await expect(page.locator('#inquiry .fm-error')).toHaveCount(6);
-    await expect(page.locator('#inquiry form').getByLabel('Name')).toBeFocused();
+    await expect(page.locator('#inquiry .fm-error')).toHaveCount(12);
+    await expect(page.locator('#inquiry form').getByLabel('Name', { exact: true })).toBeFocused();
+  });
+
+  test('inquiry form limits the main outcomes to three', async ({ page }) => {
+    await page.goto('/partners');
+    const form = page.locator('#inquiry form');
+    await chip(form, 'Leads and new clients');
+    await chip(form, 'Brand awareness');
+    await chip(form, 'Recruiting');
+    await expect(form.getByRole('checkbox', { name: 'Content (photos and video)' })).toBeDisabled();
+    await expect(form.getByRole('checkbox', { name: 'Recruiting' })).toBeChecked();
   });
 
   test('inquiry form shows the confirmation only after the server accepts it', async ({ page }) => {
@@ -126,9 +150,17 @@ test.describe('partner inquiry API', () => {
         company: 'Bot Co',
         role: 'Bot',
         email: 'bot@example.test',
-        goals: 'Automated submission text',
+        linkedin: 'linkedin.com/in/bot',
+        companyUrl: '',
+        partnershipType: 'one-time',
+        outcomes: ['leads'],
+        audience: ['marketers'],
+        experience: 'never',
         budget: '5k-10k',
-        events: [],
+        timing: 'exploring',
+        goals: '',
+        source: 'search',
+        referrer: '',
         submissionId: '00000000-0000-4000-8000-000000000000',
         website: 'https://spam.example',
       },

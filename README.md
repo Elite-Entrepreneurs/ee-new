@@ -16,6 +16,9 @@ React 19 Server Components, strict TypeScript, GSAP (ScrollTrigger + SplitText) 
 >   `PARTNER_CRM_WEBHOOK_URL` and/or `SLACK_PARTNER_WEBHOOK_URL` are set. Set
 >   `NEXT_PUBLIC_PARTNER_BOOKING_URL` so "Book a call" opens the scheduler instead of the form, and
 >   replace `[X]` in `partnersPage.inquiry.successMessage` with the confirmed response time.
+> - **Invite requests** — `/invite` (the "Request an Invite" buttons) refuses requests (HTTP 503,
+>   with an email fallback) until `INVITE_CRM_WEBHOOK_URL` and/or `SLACK_INVITE_WEBHOOK_URL` are
+>   set. The questions and answer options live in `src/features/invite/schema.ts`.
 > - **Podcast launch list** — `/podcast` refuses sign-ups (HTTP 503, "sign-ups are not open just
 >   yet") until `PODCAST_NOTIFY_WEBHOOK_URL` is set. Show details (description, hosts, launch date,
 >   artwork, Spotify / Apple / YouTube links) and episodes are empty in `PODCAST_SHOW` /
@@ -44,6 +47,9 @@ Environment (see `src/config/site.ts`, validated with Zod at startup):
 | `PARTNER_CRM_WEBHOOK_URL`         | unset                   | Server only. Receives each partnership inquiry as flat JSON (HubSpot/GoHighLevel workflow webhook, Zapier, Make, n8n…) |
 | `PARTNER_CRM_WEBHOOK_TOKEN`       | unset                   | Server only, optional. Sent as `Authorization: Bearer <token>` to the CRM webhook                                      |
 | `SLACK_PARTNER_WEBHOOK_URL`       | unset                   | Server only. Slack incoming webhook notified of each inquiry                                                           |
+| `INVITE_CRM_WEBHOOK_URL`          | unset                   | Server only. Receives each invite request as flat JSON (HubSpot/GoHighLevel workflow webhook, Zapier, Make, n8n…)      |
+| `INVITE_CRM_WEBHOOK_TOKEN`        | unset                   | Server only, optional. Sent as `Authorization: Bearer <token>` to the invite webhook                                   |
+| `SLACK_INVITE_WEBHOOK_URL`        | unset                   | Server only. Slack incoming webhook notified of each invite request                                                    |
 | `PODCAST_NOTIFY_WEBHOOK_URL`      | unset                   | Server only. Receives each podcast launch-list sign-up as flat JSON (email tool automation, CRM webhook, Zapier…)      |
 | `PODCAST_NOTIFY_WEBHOOK_TOKEN`    | unset                   | Server only, optional. Sent as `Authorization: Bearer <token>` to the podcast webhook                                  |
 

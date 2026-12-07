@@ -87,7 +87,7 @@
 
 .mono {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: var(--fs-label);
   font-weight: 400;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -129,7 +129,7 @@
   align-items: baseline;
   gap: var(--space-sm);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: var(--fs-label);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink);
@@ -188,7 +188,7 @@
 .date-badge__year,
 .date-badge__month {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: var(--fs-label);
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--muted);
@@ -256,14 +256,14 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: var(--space-sm);
   min-height: 50px;
-  padding: 0 6px 0 24px;
+  padding: 0 6px 0 var(--space-lg);
   border-radius: 999px;
   border: 1px solid var(--btn-border);
   background: var(--btn-bg);
   color: var(--btn-fg);
-  font-size: 0.9375rem;
+  font-size: var(--fs-ui);
   font-weight: 500;
   letter-spacing: -0.01em;
   white-space: nowrap;
@@ -271,15 +271,15 @@
     background-color var(--t-med) var(--ease),
     border-color var(--t-med) var(--ease),
     color var(--t-med) var(--ease),
-    transform var(--t-fast) var(--ease);
+    transform var(--t-press) var(--ease);
 }
 
 .btn:not(:has(.btn__chip)) {
-  padding: 0 24px;
+  padding: 0 var(--space-lg);
 }
 
 .btn:active {
-  transform: scale(0.98);
+  transform: scale(0.97);
 }
 
 .btn__chip {
@@ -300,8 +300,11 @@
   transition: transform var(--t-med) var(--ease);
 }
 
-.btn:hover .btn__chip .btn__icon {
-  animation: chip-slide 0.5s var(--ease);
+/* Touch screens fire a hover on tap; the arrow only slides for a real pointer. */
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover .btn__chip .btn__icon {
+    animation: chip-slide 0.5s var(--ease);
+  }
 }
 
 @keyframes chip-slide {
@@ -345,9 +348,9 @@
 
 .btn--sm {
   min-height: 42px;
-  padding: 0 4px 0 18px;
-  gap: 10px;
-  font-size: 0.875rem;
+  padding: 0 var(--space-2xs) 0 18px;
+  gap: var(--space-xs);
+  font-size: var(--fs-small);
 }
 
 .btn--sm:not(:has(.btn__chip)) {
@@ -371,13 +374,18 @@
   transition:
     background-color var(--t-fast) var(--ease),
     color var(--t-fast) var(--ease),
-    border-color var(--t-fast) var(--ease);
+    border-color var(--t-fast) var(--ease),
+    transform var(--t-press) var(--ease);
 }
 
 .round-btn:hover {
   background: var(--accent);
   border-color: var(--accent);
   color: var(--on-dark);
+}
+
+.round-btn:active {
+  transform: scale(0.95);
 }
 
 .round-btn svg {
@@ -389,8 +397,8 @@
 .tlink {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-size: 0.9375rem;
+  gap: var(--space-xs);
+  font-size: var(--fs-ui);
   font-weight: 500;
   color: var(--ink);
   background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
@@ -408,8 +416,10 @@
   height: 14px;
 }
 
-.tlink:hover .btn__icon {
-  transform: translateX(3px);
+@media (hover: hover) and (pointer: fine) {
+  .tlink:hover .btn__icon {
+    transform: translateX(3px);
+  }
 }
 
 /* Small pill tag. */
@@ -417,13 +427,13 @@
   font-family: var(--font-sans);
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-2xs);
   height: 28px;
   padding: 0 11px;
   border-radius: 999px;
   border: 1px solid var(--line);
   background: var(--white);
-  font-size: 0.75rem;
+  font-size: var(--fs-label);
   font-weight: 500;
   color: var(--ink-soft);
   white-space: nowrap;
@@ -496,18 +506,28 @@
   .dot--live::after {
     animation: none;
   }
+
+  /* Hover keeps its colour change; the arrows stop travelling. Press feedback stays. */
+  html .btn:hover .btn__chip .btn__icon {
+    animation: none;
+  }
+
+  html .tlink:hover .btn__icon,
+  html .nl__submit:hover svg {
+    transform: none;
+  }
 }
 
 /* ─── Newsletter form ─────────────────────────────────────────────────────── */
 
 .nl {
   display: grid;
-  gap: 10px;
+  gap: var(--space-xs);
 }
 
 .nl__field {
   display: flex;
-  gap: 8px;
+  gap: var(--space-xs);
   padding: 6px;
   border-radius: 999px;
   border: 1px solid var(--line);
@@ -529,7 +549,7 @@
   padding: 0 18px;
   border: 0;
   background: transparent;
-  font-size: 1rem;
+  font-size: var(--fs-body);
   outline: none;
 }
 
@@ -545,16 +565,18 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--space-xs);
   height: 50px;
   padding: 0 22px;
   border-radius: 999px;
   background: var(--accent);
   color: var(--on-dark);
-  font-size: 0.9375rem;
+  font-size: var(--fs-ui);
   font-weight: 500;
   white-space: nowrap;
-  transition: background-color var(--t-fast) var(--ease);
+  transition:
+    background-color var(--t-fast) var(--ease),
+    transform var(--t-press) var(--ease);
 }
 
 .nl__submit:hover {
@@ -565,8 +587,14 @@
   transition: transform var(--t-med) var(--ease);
 }
 
-.nl__submit:hover svg {
-  transform: translateX(3px);
+@media (hover: hover) and (pointer: fine) {
+  .nl__submit:hover svg {
+    transform: translateX(3px);
+  }
+}
+
+.nl__submit:active {
+  transform: scale(0.97);
 }
 
 .nl__submit:disabled {
@@ -583,9 +611,9 @@
 .nl__done {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-xs);
   min-height: 64px;
-  padding: 0 24px;
+  padding: 0 var(--space-lg);
   border-radius: 999px;
   background: var(--white);
   border: 1px solid var(--line);

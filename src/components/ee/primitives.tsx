@@ -92,12 +92,12 @@ export function Eyebrow({ children, className }: { children: ReactNode; classNam
   return <p className={cn('eyebrow', className)}>{children}</p>;
 }
 
-/** Numbered section marker on a hairline with corner ticks, e.g. "01 — About Elite". */
+/** Numbered section marker on a hairline with corner ticks, e.g. "01 About Elite". */
 export function SectionIndex({ index, label, aside }: { index: string; label?: string; aside?: ReactNode }) {
   return (
     <div className="sx" data-reveal="fade">
       <p className="sx__label">
-        <span className="sx__num">{label ? `${index} —` : index}</span>
+        <span className="sx__num">{index}</span>
         {label}
       </p>
       {aside ? <div className="sx__aside">{aside}</div> : null}

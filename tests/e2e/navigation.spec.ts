@@ -25,7 +25,7 @@ test.describe('navigation', () => {
       await toggle.click();
       await expect(banner.getByRole('button', { name: 'Close menu' })).toHaveAttribute('aria-expanded', 'true');
       const dialog = page.getByRole('dialog', { name: 'Menu' });
-      await expect(dialog.getByRole('link', { name: /Podcast/ })).toBeVisible();
+      await expect(dialog.getByRole('link', { name: /About/ })).toBeVisible();
       await expect(dialog.getByRole('link', { name: /Events/ }).first()).toBeFocused();
       await expect(page.locator('body')).toHaveCSS('overflow', 'hidden');
 
@@ -35,15 +35,15 @@ test.describe('navigation', () => {
 
       // Choosing a link closes the menu and opens the page.
       await banner.getByRole('button', { name: 'Open menu' }).click();
-      await dialog.getByRole('link', { name: /Podcast/ }).click();
-      await expect(page).toHaveURL(/\/podcast$/);
-      await expect(page.getByRole('heading', { level: 1, name: 'Coming soon' })).toBeAttached();
+      await dialog.getByRole('link', { name: /About/ }).click();
+      await expect(page).toHaveURL(/\/about$/);
+      await expect(page.getByRole('heading', { level: 1, name: /Built in/ })).toBeAttached();
     } else {
       const nav = page.getByRole('navigation', { name: 'Primary' });
       await expect(nav.getByRole('link', { name: /Events/ })).toBeVisible();
-      await nav.getByRole('link', { name: /Podcast/ }).click();
-      await expect(page).toHaveURL(/\/podcast$/);
-      await expect(page.getByRole('heading', { level: 1, name: 'Coming soon' })).toBeAttached();
+      await nav.getByRole('link', { name: /About/ }).click();
+      await expect(page).toHaveURL(/\/about$/);
+      await expect(page.getByRole('heading', { level: 1, name: /Built in/ })).toBeAttached();
     }
   });
 

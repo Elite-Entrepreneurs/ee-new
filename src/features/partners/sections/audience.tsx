@@ -2,9 +2,9 @@ import { Photo, SectionIndex } from '@/components/ee/primitives';
 import type { PartnersAudienceContent } from '@/services/content';
 
 /**
- * Who's in the room: set as type, not cards. The roles run as one large, wrapping line,
- * each with a small index, and close on the founders the room is built around, set apart in
- * brown on its own line. A letterboxed photo of the room itself sits beneath.
+ * Who's in the room: the heading and a line on who the room is, then a grid of the groups in
+ * it, each with why they matter to a partner. Closes on the founders the room is built around,
+ * set apart in brown, over a letterboxed photo of the room itself.
  */
 export function PartnersAudience({ content }: { content: PartnersAudienceContent }) {
   return (
@@ -13,25 +13,30 @@ export function PartnersAudience({ content }: { content: PartnersAudienceContent
         <SectionIndex index={content.index} label={content.label} />
 
         <div className="pt-aud__layout">
-          <h2 id="pt-aud-title" className="hm-h2 pt-aud__title" data-reveal="lines">
-            {content.heading}
-          </h2>
+          <div className="pt-aud__head">
+            <h2 id="pt-aud-title" className="hm-h2 pt-aud__title" data-reveal="lines">
+              {content.heading}
+            </h2>
+            {content.lead ? (
+              <p className="pt-aud__lead" data-reveal="fade">
+                {content.lead}
+              </p>
+            ) : null}
+          </div>
 
           <div className="pt-aud__body">
             <ul className="pt-roles" data-stagger>
               {content.items.map((item, i) => (
-                <li key={item} className="pt-roles__item" data-stagger-item>
+                <li key={item.title} className="pt-roles__item" data-stagger-item>
                   <span className="pt-roles__num" aria-hidden="true">
                     {String(i + 1).padStart(2, '0')}
                   </span>
-                  {item}
+                  <h3 className="pt-roles__title">{item.title}</h3>
+                  <p className="pt-roles__text">{item.text}</p>
                 </li>
               ))}
             </ul>
             <p className="pt-aud__highlight" data-reveal="fade">
-              <span className="pt-roles__num" aria-hidden="true">
-                {String(content.items.length + 1).padStart(2, '0')}
-              </span>
               {content.highlight}
             </p>
           </div>

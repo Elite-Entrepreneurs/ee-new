@@ -1,5 +1,5 @@
 /*
- * Podcast page (/podcast). Pre-launch announcement built on the homepage system (`.hm-page`
+ * Podcast page (/podcast). Pre-launch announcement built on the homepage system (shared token
  * scale, index rail, Inter Tight headlines, Geist Mono labels, hairlines, warm palette) and the
  * Partners page's shared pieces (`.pt-label`, `.pt-caption`).
  *
@@ -27,14 +27,14 @@
 .pc-status {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-xs);
   height: 32px;
   padding: 0 14px;
   border: 1px solid var(--line);
   border-radius: 999px;
   background: var(--white);
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: var(--fs-label);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-soft);
@@ -79,7 +79,7 @@
 
 .pc-links__label {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: var(--fs-label);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
@@ -94,12 +94,12 @@
 .pc-links__item {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-xs);
   min-height: 40px;
-  padding: 0 14px 0 8px;
+  padding: 0 14px 0 var(--space-xs);
   border: 1px solid var(--line);
   border-radius: 999px;
-  font-size: 0.875rem;
+  font-size: var(--fs-small);
   color: var(--ink);
   transition:
     border-color var(--t-fast) var(--ease),
@@ -128,8 +128,13 @@
 }
 
 .pc-links__item:hover .pc-links__icon {
-  transform: rotate(-8deg) scale(1.08);
   background: var(--stone);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pc-links__item:hover .pc-links__icon {
+    transform: rotate(-8deg) scale(1.08);
+  }
 }
 
 .pc-links--dark .pc-links__label {
@@ -242,7 +247,7 @@
 
 .pc-hero {
   position: relative;
-  padding-top: clamp(1.5rem, 1rem + 2vw, 3rem);
+  padding-top: var(--hero-top);
   padding-bottom: var(--section-y);
   overflow: clip;
 }
@@ -268,7 +273,7 @@
 /* Small screens: title and line stack instead of wrapping around the separator. */
 @media (max-width: 639px) {
   .pc-hero__top .pt-label {
-    row-gap: 6px;
+    row-gap: var(--space-2xs);
   }
 
   .pc-hero__sep {
@@ -280,7 +285,7 @@
   }
 
   .pc-hero__top .pt-label > :last-child {
-    padding-left: 16px;
+    padding-left: var(--space-md);
   }
 }
 
@@ -306,7 +311,7 @@
   font-size: var(--pc-fs-mega);
   font-weight: 500;
   line-height: 0.86;
-  letter-spacing: -0.06em;
+  letter-spacing: -0.045em;
   text-transform: uppercase;
   color: var(--ink);
 }
@@ -411,14 +416,14 @@
 
 .pc-hero__meta dt {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: var(--fs-label);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
 }
 
 .pc-hero__meta dd {
-  margin-top: 4px;
+  margin-top: var(--space-2xs);
   font-weight: 500;
 }
 
@@ -563,7 +568,7 @@
 
 .pc-studio__statement {
   font-family: var(--font-display);
-  font-size: var(--hm-fs-h3);
+  font-size: var(--fs-title);
   font-weight: 500;
   line-height: 1.18;
   letter-spacing: -0.035em;
@@ -635,7 +640,7 @@
   gap: var(--space-md);
   margin-bottom: var(--space-md);
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: var(--fs-label);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
@@ -684,7 +689,7 @@
   bottom: 10px;
   translate: -50% 0;
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: var(--fs-label);
   color: var(--muted);
 }
 
@@ -779,7 +784,7 @@
 
 .pc-feature__title {
   font-family: var(--font-display);
-  font-size: var(--hm-fs-h3);
+  font-size: var(--fs-title);
   font-weight: 500;
   line-height: 1.1;
   letter-spacing: -0.035em;
@@ -806,7 +811,7 @@
 }
 
 .pc-archive__title {
-  font-size: 1.125rem;
+  font-size: var(--fs-large);
   font-weight: 500;
 }
 
@@ -874,13 +879,13 @@
   font-size: clamp(3rem, 1.5rem + 6vw, 7rem);
   font-weight: 500;
   line-height: 0.92;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.045em;
   color: var(--c-ivory);
 }
 
 .pc-notify__text {
   max-width: 24rem;
-  font-size: var(--hm-fs-statement);
+  font-size: var(--fs-statement);
   line-height: 1.3;
   letter-spacing: -0.02em;
   color: rgba(245, 240, 232, 0.78);
@@ -919,12 +924,12 @@
 /* Launch-list form, on espresso. */
 .pc-form {
   display: grid;
-  gap: 10px;
+  gap: var(--space-xs);
 }
 
 .pc-form__field {
   display: flex;
-  gap: 8px;
+  gap: var(--space-xs);
   padding: 6px;
   border-radius: 999px;
   border: 1px solid rgba(245, 240, 232, 0.22);
@@ -953,7 +958,7 @@
   border: 0;
   background: transparent;
   color: var(--c-ivory);
-  font-size: 1rem;
+  font-size: var(--fs-body);
   outline: none;
 }
 
@@ -970,18 +975,18 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: var(--space-xs);
   height: 52px;
-  padding: 0 24px;
+  padding: 0 var(--space-lg);
   border-radius: 999px;
   background: var(--c-ivory);
   color: var(--c-espresso);
-  font-size: 0.9375rem;
+  font-size: var(--fs-ui);
   font-weight: 500;
   white-space: nowrap;
   transition:
     background-color var(--t-fast) var(--ease),
-    transform var(--t-fast) var(--ease);
+    transform var(--t-press) var(--ease);
 }
 
 .pc-form__submit:hover {
@@ -989,15 +994,17 @@
 }
 
 .pc-form__submit:active {
-  transform: scale(0.98);
+  transform: scale(0.97);
 }
 
 .pc-form__submit svg {
   transition: transform var(--t-med) var(--ease);
 }
 
-.pc-form__submit:hover svg {
-  transform: translateX(3px);
+@media (hover: hover) and (pointer: fine) {
+  .pc-form__submit:hover svg {
+    transform: translateX(3px);
+  }
 }
 
 .pc-form__submit:disabled {
@@ -1047,9 +1054,9 @@
 .pc-form__done {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: var(--space-sm);
   min-height: 64px;
-  padding: 12px 24px 12px 12px;
+  padding: var(--space-sm) var(--space-lg) var(--space-sm) var(--space-sm);
   border-radius: 999px;
   border: 1px solid rgba(201, 168, 111, 0.45);
   background: rgba(201, 168, 111, 0.1);

@@ -1,13 +1,12 @@
-import { SectionIndex } from '@/components/ee/primitives';
+import { BrandMark, Photo, SectionIndex, SlotText } from '@/components/ee/primitives';
 import type { AboutStoryContent } from '@/services/content';
 import { cn } from '@/lib/utils';
-import { PhotoSlot } from '../components/photo-slot';
 
 /**
- * How it started: the founder's story in his own voice. A narrow reading column runs beside a
- * thin rail; a few markers on the rail ("2016", "Now") hint at the passing years without
- * turning it into a corporate timeline. The turning point is set larger. "Then" and "Now"
- * photos follow side by side, below a hairline that separates them from the text.
+ * How it started: the story in a narrow reading column beside a thin rail that draws down as it
+ * comes into view, one dot per paragraph; a paragraph can carry a small marker. The opener and
+ * the turning point are set larger, and a sign-off closes it in the story's paragraph style.
+ * Two captioned pictures sit under the heading, the second overlapping the first.
  */
 export function AboutStory({ content }: { content: AboutStoryContent }) {
   return (
@@ -16,45 +15,56 @@ export function AboutStory({ content }: { content: AboutStoryContent }) {
         <SectionIndex index={content.index} label={content.label} />
 
         <div className="ab-story__grid">
-          <h2 id="ab-story-title" className="hm-h2 ab-story__title" data-reveal="lines">
-            {content.heading}
-          </h2>
+          <div className="ab-story__aside">
+            <h2 id="ab-story-title" className="hm-h2 ab-story__title" data-reveal="lines">
+              {content.heading}
+            </h2>
+
+            <div className="ab-story__photos">
+              {content.photos.map((photo, i) => (
+                <figure key={photo.caption} className={cn('ab-slot', i === 1 && 'ab-story__photo-inset')}>
+                  {photo.image ? (
+                    <Photo
+                      image={photo.image}
+                      sizes={i === 0 ? '(min-width: 992px) 30vw, 70vw' : '(min-width: 992px) 18vw, 45vw'}
+                      className="ab-slot__frame"
+                    />
+                  ) : (
+                    <div className="ab-slot__frame ab-slot__empty" aria-hidden="true" data-reveal="fade">
+                      <BrandMark className="ab-slot__mark" />
+                    </div>
+                  )}
+                  <figcaption className="ab-slot__caption">{photo.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
 
           <div className="ab-story__body">
             <ol className="ab-story__rail" data-inview>
-              {content.paragraphs.map((text, i) => {
-                const marker = content.markers[i];
-                return (
-                  <li
-                    key={text}
-                    className={cn(
-                      'ab-story__step',
-                      i === 0 && 'is-first',
-                      i === content.emphasisIndex && 'is-turn',
-                      marker && 'has-marker',
-                    )}
-                    data-reveal="fade"
-                  >
-                    {marker ? <span className="ab-story__marker">{marker}</span> : null}
-                    <p>{text}</p>
-                  </li>
-                );
-              })}
+              {content.beats.map((beat, i) => (
+                <li
+                  key={beat.lines[0]}
+                  className={cn(
+                    'ab-story__step',
+                    i === 0 && 'is-first',
+                    beat.turn && 'is-turn',
+                    beat.marker && 'has-marker',
+                  )}
+                  data-reveal="fade"
+                >
+                  {beat.marker ? <span className="ab-story__marker">{beat.marker}</span> : null}
+                  <p>
+                    <SlotText text={beat.lines.join(' ')} />
+                  </p>
+                </li>
+              ))}
             </ol>
 
             <p className="ab-story__sign" data-reveal="fade">
-              <span className="ab-story__sign-name">{content.signature.name}</span>
-              <span className="ab-story__sign-role">{content.signature.role}</span>
+              {content.signOff}
             </p>
           </div>
-        </div>
-
-        <div className="ab-story__photos" data-stagger>
-          {content.photos.map((slot) => (
-            <div key={slot.tag} data-stagger-item>
-              <PhotoSlot slot={slot} sizes="(min-width: 768px) 46vw, 92vw" />
-            </div>
-          ))}
         </div>
       </div>
     </section>

@@ -22,7 +22,12 @@ import { gsap, ScrollTrigger, SplitText } from './gsap';
  *  [data-parallax]       images drift a few percent inside their frame (≥768px only)
  *  [data-drift="n"]      a whole element floats n px against the scroll (≥768px only)
  *
- * Nothing runs with prefers-reduced-motion: the CSS pre-states only apply under `has-motion`.
+ * Timing: quick and quiet. Reveals settle in 0.7 to 0.9s with a strong ease-out and travel at most
+ * 24px, so content is readable almost as soon as it enters.
+ *
+ * With prefers-reduced-motion nothing moves: sections below the fold only fade in (opacity, no
+ * travel), and the scrubbed and parallax effects are off. The CSS pre-states for the full
+ * motion only apply under `has-motion`.
  * Scrolling is never pinned or hijacked.
  */
 export function PageMotion() {
@@ -30,14 +35,16 @@ export function PageMotion() {
     const root = document.documentElement;
     if (!root.classList.contains('has-motion')) {
       root.classList.add('motion-ready');
-      return;
+      return gentleFades();
     }
 
     const splits: SplitText[] = [];
     const restores: (() => void)[] = [];
     const ctx = gsap.context(() => {
       const ease = 'expo.out';
-      const once = { start: 'top 88%', once: true } as const;
+      // Play once and stay. Not `once: true`: with GSAP 3.15, a fire-once trigger that is already
+      // passed on load (opening a #hash link) kills itself mid-refresh and the page throws.
+      const once = { start: 'top 88%', toggleActions: 'play none none none' } as const;
 
       const splitLines = (el: Element) => {
         const split = new SplitText(el, { type: 'lines', mask: 'lines', linesClass: 'split-line' });
@@ -50,13 +57,13 @@ export function PageMotion() {
       const hero = gsap.timeline({ defaults: { ease } });
       const heroTitle = document.querySelector('[data-hero-title]');
       if (heroTitle) {
-        hero.fromTo(splitLines(heroTitle), { yPercent: 105 }, { yPercent: 0, duration: 1.2, stagger: 0.08 }, 0.1);
+        hero.fromTo(splitLines(heroTitle), { yPercent: 105 }, { yPercent: 0, duration: 0.9, stagger: 0.07 }, 0.1);
       }
       hero.fromTo(
         '[data-hero-item]',
-        { opacity: 0, y: 20 },
-        { opacity: 1, y: 0, duration: 1, stagger: 0.08, clearProps: 'transform' },
-        0.35,
+        { opacity: 0, y: 16 },
+        { opacity: 1, y: 0, duration: 0.7, stagger: 0.06, clearProps: 'transform' },
+        0.3,
       );
 
       // Statement: words fill from grey to ink while the paragraph crosses the viewport.
@@ -81,7 +88,7 @@ export function PageMotion() {
         gsap.fromTo(
           lines,
           { yPercent: 105 },
-          { yPercent: 0, duration: 1.1, ease, stagger: 0.07, scrollTrigger: { trigger: el, ...once } },
+          { yPercent: 0, duration: 0.8, ease, stagger: 0.06, scrollTrigger: { trigger: el, ...once } },
         );
       });
 
@@ -89,11 +96,11 @@ export function PageMotion() {
       gsap.utils.toArray<HTMLElement>('[data-reveal="fade"]').forEach((el) => {
         gsap.fromTo(
           el,
-          { opacity: 0, y: 20 },
+          { opacity: 0, y: 16 },
           {
             opacity: 1,
             y: 0,
-            duration: 1,
+            duration: 0.7,
             ease,
             clearProps: 'transform',
             scrollTrigger: { trigger: el, ...once },
@@ -107,12 +114,12 @@ export function PageMotion() {
       gsap.utils.toArray<HTMLElement>('[data-reveal="clip"]').forEach((el) => {
         gsap.fromTo(
           el,
-          { opacity: 0, y: 40, scale: 0.97 },
+          { opacity: 0, y: 24, scale: 0.97 },
           {
             opacity: 1,
             y: 0,
             scale: 1,
-            duration: 1.3,
+            duration: 0.9,
             ease,
             force3D: true,
             clearProps: 'transform,opacity',
@@ -128,10 +135,10 @@ export function PageMotion() {
         tl.fromTo(
           el,
           { clipPath: 'inset(100% 0% 0% 0%)' },
-          { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.4, ease: 'expo.inOut', clearProps: 'clipPath' },
+          { clipPath: 'inset(0% 0% 0% 0%)', duration: 1, ease: 'expo.inOut', clearProps: 'clipPath' },
           0,
         );
-        if (inner) tl.fromTo(inner, { scale: 1.22 }, { scale: 1, duration: 1.9, ease, force3D: true }, 0);
+        if (inner) tl.fromTo(inner, { scale: 1.12 }, { scale: 1, duration: 1.3, ease, force3D: true }, 0);
       });
 
       // Counters: server-rendered with the final value, counted up from zero on entry.
@@ -157,7 +164,7 @@ export function PageMotion() {
           ease: 'power3.out',
           onUpdate: render,
           // Start as soon as the number is on screen, so it is never seen resting at zero.
-          scrollTrigger: { trigger: el, start: 'top bottom', once: true },
+          scrollTrigger: { trigger: el, start: 'top bottom', toggleActions: 'play none none none' },
         });
       });
 
@@ -166,7 +173,6 @@ export function PageMotion() {
         ScrollTrigger.create({
           trigger: el,
           start: 'top 82%',
-          once: true,
           onEnter: () => el.classList.add('in-view'),
         });
         restores.push(() => el.classList.remove('in-view'));
@@ -208,16 +214,16 @@ export function PageMotion() {
         const items = group.querySelectorAll('[data-stagger-item]');
         gsap.fromTo(
           items,
-          { opacity: 0, y: 24 },
+          { opacity: 0, y: 16 },
           {
             opacity: 1,
             y: 0,
-            duration: 1,
+            duration: 0.7,
             ease,
-            stagger: { each: 0.06, from: 'start' },
+            stagger: { each: 0.05, from: 'start' },
             force3D: true,
             clearProps: 'transform',
-            scrollTrigger: { trigger: group, start: 'top 85%', once: true },
+            scrollTrigger: { trigger: group, start: 'top 85%', toggleActions: 'play none none none' },
           },
         );
       });
@@ -270,4 +276,37 @@ export function PageMotion() {
   }, []);
 
   return null;
+}
+
+/**
+ * Reduced motion: fewer and gentler, not none. Blocks that start below the fold fade in
+ * (opacity only, no travel) when they enter; anything already on screen stays as it is.
+ */
+function gentleFades() {
+  const targets = document.querySelectorAll<HTMLElement>(
+    '[data-reveal="fade"], [data-reveal="clip"], [data-reveal="mask"], [data-stagger-item]',
+  );
+  if (!('IntersectionObserver' in window) || targets.length === 0) return;
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const el = entry.target as HTMLElement;
+        el.classList.remove('rm-hidden');
+        // A one-off opacity fade (WAAPI), so no transition is left on the element afterwards.
+        el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+        observer.unobserve(el);
+      }
+    },
+    { rootMargin: '0px 0px -8% 0px' },
+  );
+  targets.forEach((el) => {
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
+    el.classList.add('rm-hidden');
+    observer.observe(el);
+  });
+  return () => {
+    observer.disconnect();
+    targets.forEach((el) => el.classList.remove('rm-hidden'));
+  };
 }

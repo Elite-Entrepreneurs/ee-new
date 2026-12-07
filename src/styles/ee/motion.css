@@ -8,7 +8,7 @@ html.has-motion:not(.motion-ready):not(.motion-fallback) [data-hero-item],
 html.has-motion:not(.motion-ready):not(.motion-fallback) [data-reveal='fade'],
 html.has-motion:not(.motion-ready):not(.motion-fallback) [data-stagger-item] {
   opacity: 0;
-  transform: translateY(20px);
+  transform: translateY(16px);
 }
 
 html.has-motion:not(.motion-ready):not(.motion-fallback) [data-hero-title],
@@ -18,7 +18,7 @@ html.has-motion:not(.motion-ready):not(.motion-fallback) [data-reveal='lines'] {
 
 html.has-motion:not(.motion-ready):not(.motion-fallback) [data-reveal='clip'] {
   opacity: 0;
-  transform: translateY(40px) scale(0.97);
+  transform: translateY(24px) scale(0.97);
 }
 
 html.has-motion:not(.motion-ready):not(.motion-fallback) [data-reveal='mask'] {
@@ -49,4 +49,9 @@ html.has-motion [data-scrub-x] {
 .split-line {
   padding-bottom: 0.08em;
   margin-bottom: -0.08em;
+}
+
+/* Reduced motion: blocks below the fold fade in place, nothing travels (see gentleFades). */
+.rm-hidden {
+  opacity: 0;
 }

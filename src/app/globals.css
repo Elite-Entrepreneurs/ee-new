@@ -3,7 +3,7 @@
  *
  *   theme      Tailwind design tokens (CSS variables only)
  *   reset      element resets and page defaults of the Elite design system
- * *   ee         Elite design system: tokens, primitives, homepage, partners, about, events and podcast sections
+ * *   ee         Elite design system: tokens, primitives, homepage, partners, about, events, podcast and invite sections
  *   utilities  Tailwind utilities (prefixed `tw:`)
  */
 @layer theme, reset, ee, utilities;
@@ -20,4 +20,5 @@
 @import '../styles/ee/about.css' layer(ee);
 @import '../styles/ee/events.css' layer(ee);
 @import '../styles/ee/podcast.css' layer(ee);
+@import '../styles/ee/invite.css' layer(ee);
 @import '../styles/ee/motion.css' layer(ee);

@@ -1,5 +1,5 @@
 /*
- * Events page (/events). Built on the homepage system (`.hm-page` scale, index rail, Inter Tight
+ * Events page (/events). Built on the homepage system (the shared token scale, index rail, Inter Tight
  * headlines, Geist Mono labels, hairlines, warm palette) and the Partners page's shared pieces
  * (`.pt-label`, `.pt-caption`). Each section has its own composition; none is a card grid.
  *
@@ -9,7 +9,7 @@
 /* ─── 1. Hero ─────────────────────────────────────────────────────────────── */
 
 .ev-hero {
-  padding-top: clamp(1.75rem, 1rem + 2.6vw, 3.5rem);
+  padding-top: var(--hero-top);
   padding-bottom: var(--section-y);
 }
 
@@ -34,7 +34,7 @@
 
 .ev-hero__lead {
   font-family: var(--font-display);
-  font-size: var(--hm-fs-statement);
+  font-size: var(--fs-statement);
   font-weight: 500;
   line-height: 1.2;
   letter-spacing: -0.03em;
@@ -123,6 +123,63 @@
   }
 }
 
+/* ─── 1b. How we do events ────────────────────────────────────────────────── */
+
+.ev-intro__grid {
+  display: grid;
+  gap: var(--space-2xl);
+}
+
+.ev-intro__title {
+  max-width: 14ch;
+}
+
+.ev-intro__text {
+  max-width: 34rem;
+  margin-top: var(--space-lg);
+  color: var(--muted);
+}
+
+.ev-intro__list {
+  border-top: 1px solid var(--ink);
+}
+
+.ev-intro__item {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  gap: var(--space-md);
+  padding-block: var(--space-lg);
+  border-bottom: 1px solid var(--line);
+}
+
+.ev-intro__num {
+  padding-top: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  color: var(--muted);
+}
+
+.ev-intro__name {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1rem + 0.9vw, 1.75rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.ev-intro__desc {
+  margin-top: var(--space-xs);
+  color: var(--muted);
+}
+
+@media (min-width: 992px) {
+  .ev-intro__grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    column-gap: var(--col-gap);
+    align-items: start;
+  }
+}
+
 /* ─── 2. The Fifteen ──────────────────────────────────────────────────────── */
 
 .ev-fifteen__grid {
@@ -174,7 +231,7 @@
 /* Fifteen seats: short ticks that set in one by one when the section comes into view. */
 .ev-seats {
   display: flex;
-  gap: 6px;
+  gap: var(--space-2xs);
   margin-bottom: var(--space-xl);
 }
 
@@ -197,7 +254,7 @@ html:not(.has-motion) .ev-seats li {
 
 .ev-fifteen__statement {
   font-family: var(--font-display);
-  font-size: var(--hm-fs-statement);
+  font-size: var(--fs-statement);
   font-weight: 500;
   line-height: 1.2;
   letter-spacing: -0.03em;
@@ -226,7 +283,7 @@ html:not(.has-motion) .ev-seats li {
 
 .ev-fifteen__detail {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: var(--fs-label);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--accent-ink);
@@ -257,7 +314,7 @@ html:not(.has-motion) .ev-seats li {
 
 .ev-quests__statement {
   font-family: var(--font-display);
-  font-size: var(--hm-fs-statement);
+  font-size: var(--fs-statement);
   font-weight: 500;
   line-height: 1.2;
   letter-spacing: -0.03em;
@@ -287,7 +344,7 @@ html:not(.has-motion) .ev-seats li {
   padding-block: var(--space-md);
   border-bottom: 1px solid var(--line);
   font-family: var(--font-display);
-  font-size: var(--hm-fs-h3);
+  font-size: var(--fs-title);
   font-weight: 500;
   line-height: 1.15;
   letter-spacing: -0.035em;
@@ -315,7 +372,7 @@ html:not(.has-motion) .ev-seats li {
 .ev-quests__num {
   flex: none;
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: var(--fs-label);
   letter-spacing: 0.06em;
   color: var(--accent-ink);
   transform: translateY(-0.35em);
@@ -338,7 +395,7 @@ html:not(.has-motion) .ev-seats li {
   padding: var(--space-sm) var(--space-md);
   border-right: 1px dashed var(--line-strong);
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: var(--fs-label);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--accent-ink);
@@ -348,6 +405,39 @@ html:not(.has-motion) .ev-seats li {
   padding: var(--space-sm) var(--space-md);
   font-weight: 500;
   color: var(--ink);
+}
+
+/* A ticket that links to the event on Luma. */
+.ev-ticket--link {
+  text-decoration: none;
+  transition:
+    border-color 0.3s var(--ease),
+    transform var(--t-med) var(--ease);
+}
+
+.ev-ticket--link .ev-ticket__text::after {
+  content: ' ↗';
+  color: var(--accent-ink);
+}
+
+.ev-ticket--link:hover {
+  border-color: var(--accent-ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ev-ticket--link:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.ev-ticket--link:active {
+  transform: scale(0.98);
+  transition-duration: var(--t-press);
+}
+
+.ev-ticket--link:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 3px;
 }
 
 /* Media: a tall padel frame and a small snapshot tilted against it. */
@@ -396,6 +486,170 @@ html:not(.has-motion) .ev-seats li {
     margin-inline: auto 0;
     width: 100%;
   }
+}
+
+/* ─── 4. Workshops ────────────────────────────────────────────────────────── */
+
+.ev-shop__grid {
+  display: grid;
+  gap: var(--head-gap);
+}
+
+.ev-shop__title {
+  margin-bottom: var(--space-lg);
+}
+
+.ev-shop__statement {
+  font-family: var(--font-display);
+  font-size: var(--fs-statement);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.ev-shop__text {
+  max-width: 32rem;
+  margin-top: var(--space-md);
+  font-size: var(--fs-lead);
+  line-height: 1.6;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+/* The format's facts: a ruled row of mono tags, like a course listing. */
+.ev-shop__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-2xl);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--line);
+  max-width: 32rem;
+}
+
+.ev-shop__fact {
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+}
+
+.ev-shop__copy .ev-ticket {
+  margin-top: var(--space-xl);
+}
+
+.ev-shop__photo {
+  aspect-ratio: 3 / 2;
+}
+
+@media (min-width: 992px) {
+  .ev-shop__grid {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+    column-gap: var(--col-gap);
+    align-items: center;
+  }
+
+  .ev-shop__photo {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* ─── 5. Founders After Five ──────────────────────────────────────────────── */
+
+.ev-five__figure {
+  position: relative;
+}
+
+.ev-five__photo {
+  aspect-ratio: 4 / 3;
+}
+
+/* A small second frame lifted off the top-left corner of the night photo, over the windows. */
+.ev-five__inset {
+  position: absolute;
+  left: clamp(-2.5rem, -2vw, -0.5rem);
+  top: clamp(1.5rem, 1rem + 3vw, 4rem);
+  width: clamp(90px, 22%, 240px);
+  padding: 6px;
+  background: var(--bg);
+  border-radius: var(--r-sm);
+  box-shadow: var(--shadow-md);
+}
+
+.ev-five__inset .media {
+  aspect-ratio: 4 / 5;
+  border-radius: var(--r-xs);
+}
+
+@media (max-width: 767px) {
+  .ev-five__inset {
+    left: var(--space-sm);
+  }
+}
+
+.ev-five__grid {
+  display: grid;
+  gap: var(--space-xl);
+  margin-top: var(--head-gap);
+}
+
+.ev-five__title {
+  margin-bottom: var(--space-lg);
+}
+
+.ev-five__statement {
+  font-family: var(--font-display);
+  font-size: var(--fs-statement);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  color: var(--accent-ink);
+  text-wrap: balance;
+}
+
+.ev-five__side {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--space-xl);
+}
+
+.ev-five__side .ev-ticket {
+  margin-top: 0;
+}
+
+.ev-five__text {
+  max-width: 32rem;
+  font-size: var(--fs-lead);
+  line-height: 1.6;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+@media (min-width: 992px) {
+  .ev-five__photo {
+    aspect-ratio: 21 / 9;
+  }
+
+  .ev-five__grid {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    column-gap: var(--col-gap);
+    align-items: start;
+  }
+}
+
+/* ─── 6. Calendar ─────────────────────────────────────────────────────────── */
+
+/* Founders After Five sits on the tinted band, so here the calendar takes the page colour to
+   keep the sections alternating. The homepage calendar is unchanged. */
+.ev-page .hm-cal {
+  background: var(--bg);
 }
 
 @media (prefers-reduced-motion: reduce) {

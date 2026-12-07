@@ -93,10 +93,8 @@ export interface HeroContent {
 }
 
 export interface ProofContent {
-  /** Screen-reader heading for the strip. */
+  /** Visible label above the logos, e.g. "Businesses in the room". */
   label: string;
-  stats: { value: string; label: string }[];
-  logosLabel: string;
   logos: { name: string; logo: ImageAsset }[];
 }
 
@@ -191,6 +189,8 @@ export interface PartnerBandContent {
 export interface NewsletterSectionContent {
   label: string;
   heading: string;
+  /** One line under the heading on what subscribers get. */
+  text?: string;
   submitLabel: string;
 }
 
@@ -231,7 +231,7 @@ export interface PartnersHeroContent {
   image: ImageAsset;
   inset: ImageAsset;
   insetCaption: string;
-  /** Approved numbers, reused from the homepage proof strip. */
+  /** The headline numbers shown under the hero. */
   facts: { value: string; label: string }[];
 }
 
@@ -239,8 +239,10 @@ export interface PartnersAudienceContent {
   index: string;
   label: string;
   heading: string;
-  /** The kinds of people in the room. */
-  items: string[];
+  /** One line under the heading on who the room is. */
+  lead?: string;
+  /** The kinds of people in the room, each with one line on why they matter to a partner. */
+  items: { title: string; text: string }[];
   /** The closing line, set apart: the founders the room is built around. */
   highlight: string;
   image: ImageAsset;
@@ -262,7 +264,9 @@ export interface PartnersBenefitsContent {
   index: string;
   label: string;
   heading: string;
-  items: string[];
+  /** One line under the heading. */
+  lead?: string;
+  items: { title: string; text: string }[];
 }
 
 export interface PartnershipOption {
@@ -292,18 +296,16 @@ export interface FounderContent {
 export interface PartnerStory {
   partner: string;
   logo: ImageAsset;
-  /** Everything below is optional until supplied by the partner. */
+  /** The partner's quote. Partners without an approved quote yet are not shown. */
   quote?: string;
-  person?: { name: string; role: string };
-  result?: { value: string; label: string };
+  /** Who said it; without a photo the partner's logo stands in. */
+  person?: { name: string; role?: string; photo?: ImageAsset };
 }
 
 export interface PartnerStoriesContent {
   index: string;
   label: string;
   heading: string;
-  /** Copy for a story that has not been supplied yet. */
-  emptyState: { title: string; text: string };
   stories: PartnerStory[];
 }
 
@@ -355,28 +357,30 @@ export interface AboutHeroContent {
   caption: string;
 }
 
-/** One of the "then and now" photo slots. Without `image` it renders as an empty, labelled slot. */
-export interface AboutPhotoSlot {
-  /** Short mono tag above the caption, e.g. "Then". */
-  tag: string;
+/** A captioned story picture. Without `image` it renders as a neutral placeholder frame. */
+export interface AboutStoryPhoto {
   caption: string;
   image?: ImageAsset;
-  /** Shown inside the empty slot while `image` is missing. */
-  pendingNote?: string;
+}
+
+export interface AboutStoryBeat {
+  /** Small mono marker above the paragraph, with a filled dot on the rail. */
+  marker?: string;
+  /** Sentences of one paragraph, read as continuous prose. [Bracketed] text shows as a slot. */
+  lines: string[];
+  /** Set the paragraph apart as the turning point (pull-quote style). */
+  turn?: boolean;
 }
 
 export interface AboutStoryContent {
   index: string;
   label: string;
   heading: string;
-  /** The founder's story, one paragraph per entry, in his own words. */
-  paragraphs: string[];
-  /** Marker shown beside a paragraph on the story rail, keyed by paragraph position. */
-  markers: Record<number, string>;
-  /** Paragraph set apart as the turning point. */
-  emphasisIndex: number;
-  signature: { name: string; role: string };
-  photos: [AboutPhotoSlot, AboutPhotoSlot];
+  /** The story, one stop on the rail per paragraph. The first is set larger as the opener. */
+  beats: AboutStoryBeat[];
+  /** Sign-off line at the end of the story. */
+  signOff: string;
+  photos: [AboutStoryPhoto, AboutStoryPhoto];
 }
 
 export interface AboutBelief {
@@ -479,6 +483,23 @@ export interface EventsFifteenContent {
   caption: string;
 }
 
+/** Where an event series looks for its next date on the Luma calendar. */
+export interface NextUpRule {
+  /** Ticket label, e.g. "Next up". */
+  label: string;
+  /** Case-insensitive pattern matched against Luma event titles, e.g. "side ?quests?". */
+  match: string;
+}
+
+export interface EventsIntroContent {
+  index: string;
+  label: string;
+  heading: string;
+  text: string;
+  /** How we run every event, one short point each. */
+  principles: { title: string; text: string }[];
+}
+
 export interface EventsSidequestsContent {
   index: string;
   label: string;
@@ -487,18 +508,75 @@ export interface EventsSidequestsContent {
   text: string;
   /** The kinds of things a Sidequest can be; the last stays open-ended. */
   ideas: string[];
-  /** Next Sidequest. `[date]` stays a marked placeholder until confirmed. */
-  next: { label: string; text: string };
+  /** Next date, read from the Luma calendar; "To be announced soon." until one is listed. */
+  next: NextUpRule;
   image: ImageAsset;
   inset: ImageAsset;
 }
 
+export interface EventsWorkshopsContent {
+  index: string;
+  label: string;
+  heading: string;
+  statement: string;
+  text: string;
+  /** Short facts about the format, set as a ruled row of tags. */
+  facts: string[];
+  /** Next date, read from the Luma calendar; "To be announced soon." until one is listed. */
+  next: NextUpRule;
+  image: ImageAsset;
+  caption: string;
+}
+
+export interface EventsAfterFiveContent {
+  index: string;
+  label: string;
+  heading: string;
+  statement: string;
+  text: string;
+  /** Next date, read from the Luma calendar; "To be announced soon." until one is listed. */
+  next: NextUpRule;
+  image: ImageAsset;
+  /** A small second photo set against the main one. */
+  inset: ImageAsset;
+}
+
 export interface EventsPageContent {
+  intro: EventsIntroContent;
   seo: SeoContent;
   hero: EventsHeroContent;
   fifteen: EventsFifteenContent;
   sidequests: EventsSidequestsContent;
+  workshops: EventsWorkshopsContent;
+  afterFive: EventsAfterFiveContent;
   calendar: CalendarContent;
+}
+
+// ─── Invite page ──────────────────────────────────────────────────────────────
+//
+// The "Request an invite" page: a short pitch with the three steps on one side, the
+// qualifying form on the other. The questions themselves live in features/invite/schema.ts.
+
+export interface InviteStep {
+  title: string;
+  text: string;
+}
+
+export interface InvitePageContent {
+  seo: SeoContent;
+  label: string;
+  headline: Headline;
+  lead: string;
+  steps: InviteStep[];
+  /** Privacy line under the steps. */
+  note: string;
+  form: {
+    submitLabel: string;
+    successTitle: string;
+    successText: string;
+    errorMessage: string;
+    unavailableMessage: string;
+  };
 }
 
 // ─── Podcast page ─────────────────────────────────────────────────────────────

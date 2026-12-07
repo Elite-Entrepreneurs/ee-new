@@ -110,6 +110,40 @@ button {
   color: var(--ink);
 }
 
+/* Browser-drawn surfaces take the palette too: carets, native checkboxes and radios,
+   placeholders, the page scrollbar and underlines. */
+html {
+  accent-color: var(--accent);
+  caret-color: var(--accent);
+  scrollbar-color: var(--line-strong) var(--bg);
+}
+
+::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+a {
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+
+/* Counts, dates and indices keep their width while they change or line up. */
+[data-count],
+.mono,
+.date-badge,
+.sx__num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* A shared disabled look for buttons that don't style their own. */
+.btn:disabled,
+.btn[aria-disabled='true'] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
 :focus-visible {
   outline: 2px solid var(--accent-ink);
   outline-offset: 3px;
@@ -138,7 +172,7 @@ section:focus {
   top: 12px;
   left: 12px;
   z-index: 100;
-  padding: 10px 16px;
+  padding: 10px var(--space-md);
   border-radius: var(--r-sm);
   background: var(--ink);
   color: var(--on-dark);

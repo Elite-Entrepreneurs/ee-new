@@ -5,79 +5,63 @@ import { useId, useRef, useState, type KeyboardEvent } from 'react';
 import { cn } from '@/lib/utils';
 import type { PartnerStory } from '@/services/content';
 
-type EmptyState = { title: string; text: string };
-
-/** A story is complete once a quote has been supplied; person and result are shown when present. */
-const hasStory = (story: PartnerStory) => Boolean(story.quote);
-
 /**
- * One partner story: logo, quote, person and role, and one result. Every field after the logo
- * is optional; without a quote the card shows the explicit "in progress" state instead of
- * placeholder copy, so nothing on the page reads as a real testimonial until it is one.
+ * One partner testimonial: the person's photo when there is one, then the partner's logo, the
+ * quote and who said it. Long quotes are set a size smaller.
  */
-export function PartnerStoryCard({ story, emptyState }: { story: PartnerStory; emptyState: EmptyState }) {
-  const complete = hasStory(story);
+export function PartnerStoryCard({ story }: { story: PartnerStory }) {
+  const photo = story.person?.photo;
+  const long = (story.quote?.length ?? 0) > 320;
   return (
-    <article className={cn('ps-card', !complete && 'is-empty')} aria-label={`${story.partner} partner story`}>
-      <div className="ps-card__brand">
+    <figure
+      className={cn('ps-card', photo && 'has-photo', long && 'is-long')}
+      aria-label={`${story.partner} testimonial`}
+    >
+      {photo ? (
+        <div className="ps-card__media">
+          <Image
+            src={photo.src}
+            alt={photo.alt}
+            width={photo.width}
+            height={photo.height}
+            sizes="(min-width: 992px) 16rem, 60vw"
+            className="ps-card__photo"
+            style={photo.focus ? { objectPosition: photo.focus } : undefined}
+          />
+        </div>
+      ) : null}
+
+      <div className="ps-card__body">
         <Image
           src={story.logo.src}
           alt={story.partner}
           width={story.logo.width}
           height={story.logo.height}
-          sizes="220px"
+          sizes="180px"
           className="ps-card__logo"
         />
-        <span className="ps-card__status mono">{complete ? 'Partner story' : 'In progress'}</span>
+        <blockquote className="ps-card__quote">
+          <p>{story.quote}</p>
+        </blockquote>
+        {story.person ? (
+          <figcaption className="ps-card__person">
+            <span className="ps-card__name">{story.person.name}</span>
+            <span className="ps-card__role">
+              {story.person.role ? `${story.person.role}, ` : ''}
+              {story.partner}
+            </span>
+          </figcaption>
+        ) : null}
       </div>
-
-      {complete ? (
-        <figure className="ps-card__body">
-          <blockquote className="ps-card__quote">
-            <p>{story.quote}</p>
-          </blockquote>
-          {story.person ? (
-            <figcaption className="ps-card__person">
-              <span className="ps-card__name">{story.person.name}</span>
-              <span className="ps-card__role">
-                {story.person.role}, {story.partner}
-              </span>
-            </figcaption>
-          ) : null}
-        </figure>
-      ) : (
-        <div className="ps-card__body ps-card__empty">
-          <p className="ps-card__empty-title">{emptyState.title}</p>
-          <p className="ps-card__empty-text">{emptyState.text}</p>
-          {/* Skeleton of the fields still to come: quote, person, role. */}
-          <div className="ps-card__ghost" aria-hidden="true">
-            <span />
-            <span />
-            <span />
-          </div>
-        </div>
-      )}
-
-      <div className="ps-card__result">
-        <span className="ps-card__result-label mono">Result</span>
-        {story.result ? (
-          <p className="ps-card__result-value">
-            <span className="ps-card__result-num">{story.result.value}</span>
-            <span className="ps-card__result-text">{story.result.label}</span>
-          </p>
-        ) : (
-          <p className="ps-card__result-pending">To be confirmed</p>
-        )}
-      </div>
-    </article>
+    </figure>
   );
 }
 
 /**
- * Partner stories as tabs: the logos are the tab list (click, or arrow keys / Home / End),
- * the active story fills the stage. No autoplay.
+ * Partner testimonials as tabs: the partner names are the tab list (click, or arrow keys / Home / End),
+ * the active quote fills the stage. No autoplay.
  */
-export function PartnerStoryStage({ stories, emptyState }: { stories: PartnerStory[]; emptyState: EmptyState }) {
+export function PartnerStoryStage({ stories }: { stories: PartnerStory[] }) {
   const [index, setIndex] = useState(0);
   const tabsRef = useRef<HTMLDivElement>(null);
   const baseId = useId();
@@ -136,7 +120,7 @@ export function PartnerStoryStage({ stories, emptyState }: { stories: PartnerSto
         tabIndex={0}
       >
         <div key={index} className="ps__swap">
-          <PartnerStoryCard story={active} emptyState={emptyState} />
+          <PartnerStoryCard story={active} />
         </div>
       </div>
     </div>

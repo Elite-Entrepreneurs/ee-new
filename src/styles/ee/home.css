@@ -11,20 +11,6 @@
 
 /* ─── Scale ───────────────────────────────────────────────────────────────── */
 
-/* One type and spacing scale for the whole homepage. Scoped to <main> so the shared tokens
-   (footer, 404) stay as they are. */
-.hm-page {
-  --hm-fs-display: clamp(2.5rem, 1.35rem + 4.9vw, 5.75rem); /* hero: ~92px at 1440 */
-  --hm-fs-h2: clamp(2rem, 1.35rem + 2.6vw, 3.5rem); /* section headings: ~56px */
-  --hm-fs-h3: clamp(1.5rem, 1.2rem + 1.1vw, 2.125rem); /* row and card titles: ~34px */
-  --hm-fs-statement: clamp(1.25rem, 1.05rem + 0.8vw, 1.75rem); /* argument lines: ~28px */
-  --hm-fs-quote: clamp(1.5rem, 1.15rem + 1.5vw, 2.5rem); /* testimonial quote: ~38px */
-  --fs-lead: clamp(1rem, 0.95rem + 0.2vw, 1.125rem); /* supporting copy: ~18px */
-  --section-y: clamp(2.75rem, 1.75rem + 3vw, 4.5rem);
-  --head-gap: clamp(2rem, 1.5rem + 1.6vw, 3rem);
-  --block-gap: clamp(2.5rem, 2rem + 2.4vw, 4.25rem);
-}
-
 /* ─── Type ────────────────────────────────────────────────────────────────── */
 
 .hm-display,
@@ -37,15 +23,15 @@
 }
 
 .hm-display {
-  font-size: var(--hm-fs-display);
+  font-size: var(--fs-display);
   line-height: 0.95;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.045em;
 }
 
 .hm-h2 {
-  font-size: var(--hm-fs-h2);
+  font-size: var(--fs-h2);
   line-height: 1.02;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.04em;
 }
 
 .hm-display .serif,
@@ -89,7 +75,7 @@
 /* ─── 1. Hero ─────────────────────────────────────────────────────────────── */
 
 .hm-hero {
-  padding-top: clamp(1.5rem, 1rem + 2vw, 3rem);
+  padding-top: var(--hero-top);
   padding-bottom: var(--section-y);
 }
 
@@ -107,7 +93,7 @@
   display: grid;
   gap: var(--space-xl);
   align-items: start;
-  margin-top: clamp(1.75rem, 1rem + 2.4vw, 3.25rem);
+  margin-top: var(--hero-gap);
 }
 
 .hm-hero__side {
@@ -171,78 +157,14 @@
   overflow: hidden;
 }
 
-.hm-stats {
-  position: relative;
-  display: grid;
-}
-
-/* Top rule draws in from the left. */
-.hm-stats::before {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto;
-  height: 1px;
-  background: var(--ink);
-  transform-origin: left;
-  transition: transform 1.4s var(--ease);
-}
-
-html.has-motion .hm-stats:not(.in-view)::before {
-  transform: scaleX(0);
-}
-
-.hm-stat {
-  display: flex;
-  flex-direction: row-reverse;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-md);
-  padding-block: var(--space-lg);
-}
-
-.hm-stat + .hm-stat {
-  border-top: 1px solid var(--line);
-}
-
-.hm-stat__value {
-  font-family: var(--font-display);
-  font-size: clamp(2.25rem, 1.5rem + 3vw, 4.25rem);
-  font-weight: 500;
-  line-height: 0.95;
-  letter-spacing: -0.06em;
-  color: var(--c-gold);
-  font-variant-numeric: lining-nums tabular-nums;
-}
-
-.hm-stat__label {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+/* "Businesses in the room": the label that frames the logos below it. */
+.hm-proof__label {
+  padding-top: var(--space-xl);
+  font-size: var(--fs-label);
+  font-weight: 400;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
-}
-
-@media (min-width: 768px) {
-  .hm-stats {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .hm-stat {
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: var(--space-2xl);
-    padding: var(--space-lg) var(--space-xl) var(--space-xl);
-  }
-
-  .hm-stat:first-child {
-    padding-left: 0;
-  }
-
-  .hm-stat + .hm-stat {
-    border-top: 0;
-    border-left: 1px solid var(--line);
-  }
 }
 
 /* Partner logos on a slow loop, faded at both edges. */
@@ -250,7 +172,7 @@ html.has-motion .hm-stats:not(.in-view)::before {
   --gap: clamp(3rem, 2rem + 4vw, 6rem);
   display: flex;
   gap: var(--gap);
-  margin-top: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+  margin-top: var(--space-md);
   padding-block: var(--space-lg);
   border-block: 1px solid var(--line);
   overflow: hidden;
@@ -298,7 +220,7 @@ html.has-motion .hm-stats:not(.in-view)::before {
   margin-bottom: var(--head-gap);
   font-size: clamp(2.5rem, 1.4rem + 4.4vw, 4.75rem);
   line-height: 0.98;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.045em;
 }
 
 .hm-why__grid {
@@ -345,7 +267,7 @@ html.has-motion .hm-stats:not(.in-view)::before {
 
 .hm-why__lines,
 .hm-why__turn {
-  font-size: var(--hm-fs-statement);
+  font-size: var(--fs-statement);
   line-height: 1.25;
   letter-spacing: -0.028em;
 }
@@ -371,7 +293,7 @@ html.has-motion .hm-stats:not(.in-view)::before {
 .hm-why__closing {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: var(--hm-fs-statement);
+  font-size: var(--fs-statement);
   line-height: 1.15;
   letter-spacing: -0.045em;
   color: var(--c-deep);
@@ -457,7 +379,7 @@ html.has-motion .hm-stats:not(.in-view)::before {
   padding-bottom: var(--space-md);
   border-bottom: 1px solid var(--ink);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: var(--fs-label);
   font-weight: 400;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -474,14 +396,14 @@ html.has-motion .hm-stats:not(.in-view)::before {
   display: grid;
   grid-template-columns: 2.75rem minmax(0, 1fr);
   align-items: baseline;
-  font-size: var(--hm-fs-h3);
+  font-size: var(--fs-title);
   line-height: 1.15;
   letter-spacing: -0.03em;
 }
 
 .hm-aud__num {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: var(--fs-label);
   letter-spacing: 0.06em;
   color: var(--c-deep);
 }
@@ -492,7 +414,7 @@ html.has-motion .hm-stats:not(.in-view)::before {
 }
 
 .hm-aud__col--not .hm-aud__item {
-  font-size: var(--hm-fs-statement);
+  font-size: var(--fs-statement);
   line-height: 1.25;
   letter-spacing: -0.025em;
   color: var(--muted);
@@ -554,10 +476,10 @@ html.has-motion .hm-aud__col--not:not(.in-view) .hm-aud__strike {
 
 .eco__name {
   font-family: var(--font-display);
-  font-size: var(--hm-fs-h3);
+  font-size: var(--fs-title);
   font-weight: 500;
   line-height: 1.02;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.045em;
   text-wrap: balance;
   transition:
     transform var(--t-slow) var(--ease),
@@ -569,7 +491,7 @@ html.has-motion .hm-aud__col--not:not(.in-view) .hm-aud__strike {
   margin-left: 0.18em;
   vertical-align: top;
   font-family: var(--font-sans);
-  font-size: 0.75rem;
+  font-size: var(--fs-label);
   font-weight: 400;
   letter-spacing: 0.02em;
   color: var(--muted);
@@ -768,17 +690,17 @@ html.has-motion .hm-aud__col--not:not(.in-view) .hm-aud__strike {
   border-radius: 8px;
   background: rgba(48, 40, 32, 0.05);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: var(--fs-label);
   letter-spacing: 0.04em;
   color: var(--c-deep);
 }
 
 .cal__title {
   font-family: var(--font-display);
-  font-size: var(--hm-fs-h3);
+  font-size: var(--fs-title);
   font-weight: 500;
   line-height: 1.02;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.04em;
   text-wrap: balance;
   transition: transform var(--t-slow) var(--ease);
 }
@@ -831,7 +753,7 @@ html.has-motion .hm-aud__col--not:not(.in-view) .hm-aud__strike {
   grid-column: 1;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--space-xs);
   max-width: 17rem;
 }
 
@@ -843,7 +765,7 @@ html.has-motion .hm-aud__col--not:not(.in-view) .hm-aud__strike {
   border-radius: 999px;
   background: rgba(48, 40, 32, 0.07);
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: var(--fs-label);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink-soft);
@@ -914,7 +836,7 @@ html.has-motion .hm-aud__col--not:not(.in-view) .hm-aud__strike {
 
   .cal__head-side {
     padding-left: clamp(2rem, 3vw, 3rem);
-    padding-bottom: 0.75rem;
+    padding-bottom: var(--space-sm);
   }
 
   .cal__row {
@@ -1072,8 +994,10 @@ html.has-motion .hm-aud__col--not:not(.in-view) .hm-aud__strike {
   margin-left: 6%;
 }
 
-.recap__play:hover .recap__disc {
-  transform: scale(1.1);
+@media (hover: hover) and (pointer: fine) {
+  .recap__play:hover .recap__disc {
+    transform: scale(1.1);
+  }
 }
 
 /* Two full-bleed rows of photos sliding in opposite directions with the scroll. */
@@ -1225,7 +1149,7 @@ html.has-motion .hm-aud__col--not:not(.in-view) .hm-aud__strike {
   font-family: var(--font-display);
   font-size: clamp(3rem, 2rem + 4vw, 5.5rem);
   font-weight: 500;
-  letter-spacing: -0.06em;
+  letter-spacing: -0.045em;
   color: var(--c-brown);
 }
 
@@ -1255,7 +1179,7 @@ html.has-motion .hm-aud__col--not:not(.in-view) .hm-aud__strike {
 .tst__quote {
   flex: 1;
   font-family: var(--font-display);
-  font-size: var(--hm-fs-quote);
+  font-size: var(--fs-quote);
   font-weight: 500;
   line-height: 1.12;
   letter-spacing: -0.045em;
@@ -1287,7 +1211,7 @@ html.has-motion .hm-aud__col--not:not(.in-view) .hm-aud__strike {
 .tst__pick {
   display: grid;
   grid-template-columns: 44px minmax(0, 1fr) auto;
-  gap: 14px;
+  gap: var(--space-sm);
   align-items: center;
   width: 100%;
   padding-block: 14px;
@@ -1339,7 +1263,7 @@ html.has-motion .hm-aud__col--not:not(.in-view) .hm-aud__strike {
 
 .tst__pick-num {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: var(--fs-label);
   letter-spacing: 0.06em;
 }
 
@@ -1394,7 +1318,7 @@ html.has-motion .hm-aud__col--not:not(.in-view) .hm-aud__strike {
 
 .hm-pod__copy {
   display: grid;
-  gap: 6px;
+  gap: var(--space-2xs);
 }
 
 .hm-pod__label {
@@ -1443,7 +1367,7 @@ html.has-motion .hm-aud__col--not:not(.in-view) .hm-aud__strike {
 
 .hm-pod__title {
   font-family: var(--font-display);
-  font-size: var(--hm-fs-h3);
+  font-size: var(--fs-title);
   font-weight: 500;
   line-height: 1.02;
   letter-spacing: -0.045em;
@@ -1511,7 +1435,7 @@ html.has-motion .hm-aud__col--not:not(.in-view) .hm-aud__strike {
 
 .hm-band__title {
   max-width: 15ch;
-  font-size: var(--hm-fs-h2);
+  font-size: var(--fs-h2);
   color: var(--c-ivory);
 }
 
@@ -1543,10 +1467,15 @@ html.has-motion .hm-aud__col--not:not(.in-view) .hm-aud__strike {
   color: var(--accent-ink);
 }
 
+.newsletter__text {
+  max-width: 38ch;
+  color: var(--muted);
+}
+
 .newsletter__form {
   display: grid;
   gap: var(--space-md);
-  padding-bottom: 0.5rem;
+  padding-bottom: var(--space-xs);
 }
 
 /* ─── Reduced motion ──────────────────────────────────────────────────────── */

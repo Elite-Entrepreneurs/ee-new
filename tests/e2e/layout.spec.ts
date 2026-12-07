@@ -17,18 +17,17 @@ test.describe('responsive layout', () => {
     const html = await (await request.get('/')).text();
     for (const text of [
       'Relationships drive',
-      '1,000+',
-      'At our last summit',
+      'Businesses in the room',
       'Business got loud.',
       'So people work with people they know.',
       'Who you’ll meet.',
-      'Anyone only there to pitch.',
+      'People who show up to pitch, not to connect.',
       'Coming up.',
       'luma.com',
       'What it feels like.',
-      'Eddie Malouf',
-      'Keeping It Real.',
+      'Max Sturtevant',
       'Put your brand in the rooms where business actually happens.',
+      'Join our newsletter.',
       'Join the list',
       'pb@mintaveinc.com',
     ]) {

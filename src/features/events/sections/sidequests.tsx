@@ -1,4 +1,6 @@
-import { Photo, SectionIndex, SlotText } from '@/components/ee/primitives';
+import { Photo, SectionIndex } from '@/components/ee/primitives';
+import { EventTicket } from '@/features/events/components/event-ticket';
+import type { NextUp } from '@/features/events/next-up';
 import type { EventsSidequestsContent } from '@/services/content';
 
 /**
@@ -7,7 +9,7 @@ import type { EventsSidequestsContent } from '@/services/content';
  * set apart as a torn-off ticket stub. A tall padel photo and a small, slightly tilted
  * snapshot carry the mood, still inside the same frames and palette as the rest of the site.
  */
-export function EventsSidequests({ content }: { content: EventsSidequestsContent }) {
+export function EventsSidequests({ content, next }: { content: EventsSidequestsContent; next: NextUp }) {
   return (
     <section
       id="sidequests"
@@ -41,12 +43,7 @@ export function EventsSidequests({ content }: { content: EventsSidequestsContent
               ))}
             </ol>
 
-            <p className="ev-ticket" data-reveal="fade">
-              <span className="ev-ticket__label">{content.next.label}</span>
-              <span className="ev-ticket__text">
-                <SlotText text={content.next.text} />
-              </span>
-            </p>
+            <EventTicket next={next} />
           </div>
 
           <div className="ev-quests__media">

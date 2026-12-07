@@ -1,14 +1,25 @@
 'use client';
 
 import { standardSchemaResolver } from '@hookform/resolvers/standard-schema';
-import { useEffect, useId, useRef, useState } from 'react';
-import { useForm, type FieldError } from 'react-hook-form';
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { useForm, type FieldError, type UseFormRegisterReturn } from 'react-hook-form';
 import { ButtonLink, SlotText } from '@/components/ee/primitives';
 import {
+  AUDIENCE_LABELS,
+  AUDIENCE_OPTIONS,
   BUDGET_LABELS,
   BUDGET_OPTIONS,
-  EVENT_LABELS,
-  EVENT_OPTIONS,
+  EXPERIENCE_LABELS,
+  EXPERIENCE_OPTIONS,
+  MAX_OUTCOMES,
+  OUTCOME_LABELS,
+  OUTCOME_OPTIONS,
+  PARTNERSHIP_LABELS,
+  PARTNERSHIP_OPTIONS,
+  SOURCE_LABELS,
+  SOURCE_OPTIONS,
+  TIMING_LABELS,
+  TIMING_OPTIONS,
   inquirySchema,
   type InquiryInput,
   type InquiryResponse,
@@ -25,21 +36,27 @@ function Field({
   label,
   error,
   hint,
+  optional,
   children,
 }: {
   id: string;
   label: string;
   error?: FieldError;
   hint?: string;
-  children: React.ReactNode;
+  optional?: boolean;
+  children: ReactNode;
 }) {
   return (
     <div className={cn('fm-field', error && 'is-invalid')}>
       <label htmlFor={id} className="fm-label">
         {label}
-        <span className="fm-req" aria-hidden="true">
-          *
-        </span>
+        {optional ? (
+          <span className="fm-optional">Optional</span>
+        ) : (
+          <span className="fm-req" aria-hidden="true">
+            *
+          </span>
+        )}
       </label>
       {children}
       {error?.message ? (
@@ -52,6 +69,85 @@ function Field({
         </p>
       ) : null}
     </div>
+  );
+}
+
+/** A question answered with chips: one choice (radio) or several (checkbox). */
+function Chips<K extends string>({
+  id,
+  legend,
+  options,
+  labels,
+  multiple,
+  required,
+  note,
+  hint,
+  error,
+  field,
+  isDisabled,
+}: {
+  id: string;
+  legend: string;
+  options: readonly K[];
+  labels: Record<K, string>;
+  multiple?: boolean;
+  required?: boolean;
+  /** Small text beside the legend, e.g. "Choose up to 3". */
+  note?: string;
+  hint?: string;
+  error?: { message?: string };
+  field: UseFormRegisterReturn;
+  isDisabled?: (option: K) => boolean;
+}) {
+  const describedBy = error?.message ? `${id}-error` : hint ? `${id}-hint` : undefined;
+  return (
+    <fieldset className={cn('fm-span fm-set', error?.message && 'is-invalid')} aria-describedby={describedBy}>
+      <legend className="fm-label">
+        {legend}
+        {required ? (
+          <span className="fm-req" aria-hidden="true">
+            *
+          </span>
+        ) : null}
+        {note || !required ? <span className="fm-optional">{note ?? 'Optional'}</span> : null}
+      </legend>
+      <div className="fm-chips">
+        {options.map((option) => (
+          <label key={option} className={cn('fm-chip', multiple && 'fm-chip--check')}>
+            <input
+              type={multiple ? 'checkbox' : 'radio'}
+              value={option}
+              required={!multiple && required}
+              disabled={isDisabled?.(option)}
+              {...field}
+            />
+            <span>{labels[option]}</span>
+          </label>
+        ))}
+      </div>
+      {error?.message ? (
+        <p id={`${id}-error`} className="fm-error">
+          {error.message}
+        </p>
+      ) : hint ? (
+        <p id={`${id}-hint`} className="fm-hint">
+          {hint}
+        </p>
+      ) : null}
+    </fieldset>
+  );
+}
+
+/** A numbered group of questions. The section heading above is an h2, so groups are h3. */
+function Group({ index, title, children }: { index: string; title: string; children: ReactNode }) {
+  return (
+    <section className="pt-fgroup" aria-label={title}>
+      <h3 className="pt-fgroup__title">
+        <span className="pt-fgroup__num">{index}</span>
+        {title}
+      </h3>
+      <div className="fm-grid">{children}</div>
+    </section>
   );
 }
 
@@ -83,12 +179,27 @@ export function InquiryForm({
   const {
     register,
     handleSubmit,
+    watch,
     formState: { errors, isSubmitting },
   } = useForm<InquiryInput>({
     resolver: standardSchemaResolver(inquirySchema),
-    defaultValues: { name: '', company: '', role: '', email: '', goals: '', events: [] },
+    defaultValues: {
+      name: '',
+      company: '',
+      role: '',
+      email: '',
+      linkedin: '',
+      companyUrl: '',
+      outcomes: [],
+      audience: [],
+      goals: '',
+      referrer: '',
+    },
     mode: 'onTouched',
   });
+
+  const outcomes = watch('outcomes');
+  const outcomesFull = (outcomes?.length ?? 0) >= MAX_OUTCOMES;
 
   useEffect(() => {
     if (status.kind === 'sent') doneRef.current?.focus();
@@ -160,13 +271,30 @@ export function InquiryForm({
     );
   }
 
-  const describedBy = (name: keyof InquiryInput, hint = false) =>
+  type TextName = 'name' | 'company' | 'role' | 'email' | 'linkedin' | 'companyUrl';
+  const describedBy = (name: TextName | 'goals' | 'referrer', hint = false) =>
     errors[name] ? `${id(name)}-error` : hint ? `${id(name)}-hint` : undefined;
+  const input = (
+    name: TextName,
+    opts: { type?: string; autoComplete?: string; inputMode?: 'email' | 'url'; required?: boolean; hint?: boolean },
+  ) => (
+    <input
+      id={id(name)}
+      className="fm-input"
+      type={opts.type ?? 'text'}
+      inputMode={opts.inputMode}
+      autoComplete={opts.autoComplete}
+      aria-required={opts.required ? 'true' : undefined}
+      aria-invalid={errors[name] ? true : undefined}
+      aria-describedby={describedBy(name, opts.hint)}
+      {...register(name)}
+    />
+  );
   const busy = isSubmitting;
 
   return (
     <form
-      className="fm"
+      className="fm pt-form"
       noValidate
       onSubmit={(event) => void handleSubmit(onValid)(event)}
       aria-busy={busy}
@@ -177,120 +305,143 @@ export function InquiryForm({
         <span className="sr-only">with an asterisk</span> are required.
       </p>
 
-      <div className="fm-grid">
+      <Group index="01" title="About you">
         <Field id={id('name')} label="Name" error={errors.name}>
-          <input
-            id={id('name')}
-            className="fm-input"
-            type="text"
-            autoComplete="name"
-            aria-required="true"
-            aria-invalid={errors.name ? true : undefined}
-            aria-describedby={describedBy('name')}
-            {...register('name')}
-          />
+          {input('name', { autoComplete: 'name', required: true })}
         </Field>
         <Field id={id('company')} label="Company" error={errors.company}>
-          <input
-            id={id('company')}
-            className="fm-input"
-            type="text"
-            autoComplete="organization"
-            aria-required="true"
-            aria-invalid={errors.company ? true : undefined}
-            aria-describedby={describedBy('company')}
-            {...register('company')}
-          />
+          {input('company', { autoComplete: 'organization', required: true })}
         </Field>
         <Field id={id('role')} label="Role" error={errors.role}>
-          <input
-            id={id('role')}
-            className="fm-input"
-            type="text"
-            autoComplete="organization-title"
-            aria-required="true"
-            aria-invalid={errors.role ? true : undefined}
-            aria-describedby={describedBy('role')}
-            {...register('role')}
-          />
+          {input('role', { autoComplete: 'organization-title', required: true })}
         </Field>
         <Field id={id('email')} label="Work email" error={errors.email}>
-          <input
-            id={id('email')}
-            className="fm-input"
-            type="email"
-            inputMode="email"
-            autoComplete="email"
-            aria-required="true"
-            aria-invalid={errors.email ? true : undefined}
-            aria-describedby={describedBy('email')}
-            {...register('email')}
-          />
+          {input('email', { type: 'email', inputMode: 'email', autoComplete: 'email', required: true })}
         </Field>
+        <Field
+          id={id('linkedin')}
+          label="LinkedIn"
+          error={errors.linkedin}
+          hint="Your profile link, so we know who we’re talking to."
+        >
+          {input('linkedin', { type: 'url', inputMode: 'url', required: true, hint: true })}
+        </Field>
+        <Field id={id('companyUrl')} label="Company website" error={errors.companyUrl} optional>
+          {input('companyUrl', { type: 'url', inputMode: 'url', autoComplete: 'url' })}
+        </Field>
+      </Group>
 
+      <Group index="02" title="The partnership">
+        <Chips
+          id={id('partnershipType')}
+          legend="What kind of partnership are you thinking about?"
+          options={PARTNERSHIP_OPTIONS}
+          labels={PARTNERSHIP_LABELS}
+          required
+          error={errors.partnershipType}
+          field={register('partnershipType')}
+        />
+        <Chips
+          id={id('outcomes')}
+          legend="What’s the main outcome you want?"
+          note={`Choose up to ${MAX_OUTCOMES}`}
+          options={OUTCOME_OPTIONS}
+          labels={OUTCOME_LABELS}
+          multiple
+          required
+          error={errors.outcomes}
+          field={register('outcomes')}
+          isDisabled={(option) => outcomesFull && !outcomes.includes(option)}
+        />
+        <Chips
+          id={id('audience')}
+          legend="Who do you want to reach?"
+          note="Choose any"
+          options={AUDIENCE_OPTIONS}
+          labels={AUDIENCE_LABELS}
+          multiple
+          required
+          error={errors.audience}
+          field={register('audience')}
+        />
+        <Chips
+          id={id('experience')}
+          legend="Have you sponsored events before?"
+          options={EXPERIENCE_OPTIONS}
+          labels={EXPERIENCE_LABELS}
+          required
+          error={errors.experience}
+          field={register('experience')}
+        />
+      </Group>
+
+      <Group index="03" title="Budget and timing">
+        <Chips
+          id={id('budget')}
+          legend="Budget"
+          options={BUDGET_OPTIONS}
+          labels={BUDGET_LABELS}
+          required
+          error={errors.budget}
+          field={register('budget')}
+        />
+        <Chips
+          id={id('timing')}
+          legend="When do you want to get started?"
+          options={TIMING_OPTIONS}
+          labels={TIMING_LABELS}
+          required
+          error={errors.timing}
+          field={register('timing')}
+        />
+      </Group>
+
+      <Group index="04" title="Last few">
         <div className="fm-span">
           <Field
             id={id('goals')}
-            label="What do you want to achieve?"
+            label="Anything else we should know?"
             error={errors.goals}
-            hint="Audience, outcomes, timing: whatever helps us understand the fit."
+            hint="Past sponsorships, what a win looks like, dates you have in mind."
+            optional
           >
             <textarea
               id={id('goals')}
               className="fm-input fm-textarea"
-              rows={5}
-              aria-required="true"
+              rows={4}
               aria-invalid={errors.goals ? true : undefined}
               aria-describedby={describedBy('goals', true)}
               {...register('goals')}
             />
           </Field>
         </div>
-
-        <fieldset
-          className={cn('fm-span fm-set', errors.budget && 'is-invalid')}
-          aria-describedby={errors.budget ? `${id('budget')}-error` : undefined}
-        >
-          <legend className="fm-label">
-            Budget
-            <span className="fm-req" aria-hidden="true">
-              *
-            </span>
-          </legend>
-          <div className="fm-chips">
-            {BUDGET_OPTIONS.map((option) => (
-              <label key={option} className="fm-chip">
-                <input type="radio" value={option} required {...register('budget')} />
-                <span>{BUDGET_LABELS[option]}</span>
-              </label>
-            ))}
-          </div>
-          {errors.budget?.message ? (
-            <p id={`${id('budget')}-error`} className="fm-error">
-              {errors.budget.message}
-            </p>
-          ) : null}
-        </fieldset>
-
-        <fieldset className="fm-span fm-set">
-          <legend className="fm-label">
-            Events of interest <span className="fm-optional">Optional, choose any</span>
-          </legend>
-          <div className="fm-chips">
-            {EVENT_OPTIONS.map((option) => (
-              <label key={option} className="fm-chip fm-chip--check">
-                <input type="checkbox" value={option} {...register('events')} />
-                <span>{EVENT_LABELS[option]}</span>
-              </label>
-            ))}
-          </div>
-        </fieldset>
-
-        {/* Honeypot: hidden from people and assistive tech; bots tend to fill every field. */}
-        <div className="fm-hp" aria-hidden="true">
-          <label htmlFor={id('website')}>Website</label>
-          <input id={id('website')} name="website" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
+        <Chips
+          id={id('source')}
+          legend="How did you find us?"
+          options={SOURCE_OPTIONS}
+          labels={SOURCE_LABELS}
+          required
+          error={errors.source}
+          field={register('source')}
+        />
+        <div className="fm-span">
+          <Field id={id('referrer')} label="Who referred you?" error={errors.referrer} optional>
+            <input
+              id={id('referrer')}
+              className="fm-input"
+              type="text"
+              aria-invalid={errors.referrer ? true : undefined}
+              aria-describedby={describedBy('referrer')}
+              {...register('referrer')}
+            />
+          </Field>
         </div>
+      </Group>
+
+      {/* Honeypot: hidden from people and assistive tech; bots tend to fill every field. */}
+      <div className="fm-hp" aria-hidden="true">
+        <label htmlFor={id('website')}>Website</label>
+        <input id={id('website')} name="website" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
       </div>
 
       {status.kind === 'error' ? (

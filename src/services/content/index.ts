@@ -18,6 +18,7 @@ export const getPartnersPage = cache(() => getContentProvider().getPartnersPage(
 export const getAboutPage = cache(() => getContentProvider().getAboutPage());
 export const getEventsPage = cache(() => getContentProvider().getEventsPage());
 export const getPodcastPage = cache(() => getContentProvider().getPodcastPage());
+export const getInvitePage = cache(() => getContentProvider().getInvitePage());
 
 export type * from './types';
 export type { ContentProvider } from './provider';

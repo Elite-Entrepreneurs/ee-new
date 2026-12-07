@@ -1,0 +1,167 @@
+/*
+ * Request an Invite (/invite). The pitch and three steps sit in a sticky column beside the
+ * qualifying form, which reuses the Partners form system (`.fm-*`) on a raised panel and
+ * splits its questions into four numbered groups.
+ *
+ * Prefix `iv-`.
+ */
+
+.iv {
+  padding-top: var(--hero-top);
+  padding-bottom: calc(var(--section-y) * 1.5);
+}
+
+.iv__grid {
+  display: grid;
+  gap: var(--head-gap);
+}
+
+.iv__head {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+}
+
+.iv__head .pt-label {
+  margin-bottom: var(--space-lg);
+}
+
+/* The display size, held down to fit the narrower column. */
+.iv__title {
+  font-size: clamp(2.75rem, 1.6rem + 4.2vw, 5.25rem);
+}
+
+.iv__lead {
+  max-width: 26em;
+  margin-top: var(--space-lg);
+  font-size: var(--fs-lead);
+  line-height: 1.6;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+.iv__steps {
+  width: 100%;
+  max-width: 28rem;
+  margin-top: var(--space-2xl);
+  border-top: 1px solid var(--line);
+}
+
+.iv__step {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-lg);
+  padding-block: var(--space-md);
+  border-bottom: 1px solid var(--line);
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.iv__step strong {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.iv__step-num {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.06em;
+  color: var(--accent-ink);
+}
+
+.iv__note {
+  max-width: 28rem;
+  margin-top: var(--space-lg);
+  font-size: var(--fs-small);
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.iv__panel {
+  padding: var(--card-pad);
+  border-radius: var(--r-lg);
+  background: var(--white);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-md);
+}
+
+/* ─── Question groups ─────────────────────────────────────────────────────── */
+
+.iv-group + .iv-group {
+  margin-top: var(--space-2xl);
+  padding-top: var(--space-xl);
+  border-top: 1px solid var(--line);
+}
+
+.iv-group__title {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+  font-family: var(--font-display);
+  font-size: var(--fs-title);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+
+.iv-group__num {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.06em;
+  color: var(--accent-ink);
+  transform: translateY(-0.35em);
+}
+
+/* Longer questions wrap as a sentence, keeping the asterisk and note with the last word. */
+.iv-form .fm-label {
+  display: block;
+}
+
+.iv-form .fm-req {
+  margin-left: 3px;
+}
+
+.iv-form .fm-optional {
+  white-space: nowrap;
+}
+
+/* A chip that cannot be picked because the limit is reached. */
+.iv-form .fm-chip input:disabled + span {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Consent: a plain checkbox with the sentence beside it. */
+.iv-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  font-size: var(--fs-small);
+  line-height: 1.55;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.iv-consent input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--c-brown);
+}
+
+@media (min-width: 992px) {
+  .iv__grid {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    column-gap: var(--col-gap);
+  }
+
+  .iv__head {
+    position: sticky;
+    top: calc(var(--nav-h) + 40px);
+    align-self: start;
+  }
+}

@@ -1,5 +1,5 @@
 /*
- * Partners page (/partners). Built on the homepage system: the same scale (`.hm-page`), the
+ * Partners page (/partners). Built on the homepage system: the same token scale, the
  * index rail, Inter Tight headlines, Geist Mono labels, hairlines and the warm palette. Each
  * section has its own composition; nothing here is a generic card grid.
  *
@@ -11,10 +11,10 @@
 .pt-label {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-xs);
   margin-bottom: var(--space-xl);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: var(--fs-label);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-soft);
@@ -31,10 +31,10 @@
 .pt-caption {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-xs);
   margin-top: var(--space-sm);
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: var(--fs-label);
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--muted);
@@ -51,7 +51,7 @@
 /* ─── 1. Hero ─────────────────────────────────────────────────────────────── */
 
 .pt-hero {
-  padding-top: clamp(1.75rem, 1rem + 2.6vw, 3.5rem);
+  padding-top: var(--hero-top);
   padding-bottom: var(--section-y);
 }
 
@@ -62,7 +62,7 @@
 .pt-hero__grid {
   display: grid;
   gap: var(--space-2xl);
-  margin-top: clamp(1.75rem, 1rem + 2.2vw, 3.25rem);
+  margin-top: var(--hero-gap);
 }
 
 .pt-hero__main {
@@ -197,14 +197,14 @@ html.has-motion .pt-facts:not(.in-view)::before {
   font-size: clamp(1.75rem, 1.2rem + 2vw, 3rem);
   font-weight: 500;
   line-height: 1;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.045em;
   color: var(--c-gold);
   font-variant-numeric: lining-nums tabular-nums;
 }
 
 .pt-facts__label {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: var(--fs-label);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--muted);
@@ -237,62 +237,74 @@ html.has-motion .pt-facts:not(.in-view)::before {
   gap: var(--space-xl);
 }
 
-/* The roles run as one wrapping line of large type, each with a small index. */
+/* The groups in the room: a ruled grid, each with an index, a name and one line. */
 .pt-roles {
-  display: flex;
-  flex-wrap: wrap;
-  column-gap: 0.55em;
-  row-gap: 0.15em;
-  font-family: var(--font-display);
-  font-size: var(--hm-fs-h3);
-  font-weight: 500;
-  line-height: 1.15;
-  letter-spacing: -0.04em;
-  color: var(--ink);
+  display: grid;
+  border-top: 1px solid var(--line-strong);
 }
 
 .pt-roles__item {
-  display: inline-flex;
-  align-items: flex-start;
-  gap: 0.3em;
-  transition: color var(--t-med) var(--ease);
-}
-
-/* Slash separators between roles, drawn in the light taupe. */
-.pt-roles__item:not(:last-child)::after {
-  content: '/';
-  margin-left: 0.25em;
-  font-weight: 400;
-  color: var(--line-strong);
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  column-gap: var(--space-sm);
+  row-gap: var(--space-xs);
+  padding-block: var(--space-lg);
+  border-bottom: 1px solid var(--line-strong);
 }
 
 .pt-roles__num {
+  grid-row: span 2;
+  padding-top: 0.5em;
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  font-weight: 400;
+  font-size: var(--fs-label);
   letter-spacing: 0.04em;
   line-height: 1;
-  padding-top: 0.45em;
   color: var(--accent-ink);
 }
 
+.pt-roles__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 1.05rem + 1vw, 1.9rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  transition: color var(--t-med) var(--ease);
+}
+
+.pt-roles__text {
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.pt-aud__head {
+  display: grid;
+  gap: var(--space-lg);
+  align-content: start;
+}
+
+.pt-aud__lead {
+  max-width: 30rem;
+  color: var(--muted);
+  font-size: var(--fs-lead);
+}
+
+@media (min-width: 640px) {
+  .pt-roles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-2xl);
+  }
+}
+
 .pt-aud__highlight {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.6em;
-  padding-top: var(--space-lg);
-  border-top: 1px solid var(--line-strong);
+  padding-top: var(--space-md);
   font-family: var(--font-display);
   font-size: clamp(1.75rem, 1.2rem + 2.4vw, 3.25rem);
   font-weight: 500;
   line-height: 1.04;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.04em;
   color: var(--c-brown);
   text-wrap: balance;
-}
-
-.pt-aud__highlight .pt-roles__num {
-  padding-top: 0.6em;
 }
 
 .pt-aud__figure {
@@ -318,12 +330,8 @@ html.has-motion .pt-facts:not(.in-view)::before {
 }
 
 @media (hover: hover) {
-  .pt-roles:hover .pt-roles__item {
-    color: var(--muted);
-  }
-
-  .pt-roles .pt-roles__item:hover {
-    color: var(--ink);
+  .pt-roles__item:hover .pt-roles__title {
+    color: var(--c-deep);
   }
 }
 
@@ -348,7 +356,7 @@ html.has-motion .pt-facts:not(.in-view)::before {
 }
 
 .pt-why__lines {
-  font-size: var(--hm-fs-statement);
+  font-size: var(--fs-statement);
   line-height: 1.25;
   letter-spacing: -0.028em;
 }
@@ -437,7 +445,7 @@ html.has-motion .pt-reasons:not(.in-view)::before {
 
 .pt-reasons__num {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: var(--fs-label);
   letter-spacing: 0.06em;
   color: var(--accent-ink);
   margin-bottom: var(--space-sm);
@@ -505,7 +513,7 @@ html.has-motion .pt-reasons:not(.in-view)::before {
 
 .pt-get__item {
   display: flex;
-  align-items: baseline;
+  align-items: flex-start;
   gap: var(--space-lg);
   padding-block: clamp(1rem, 0.8rem + 0.8vw, 1.5rem);
   border-bottom: 1px solid var(--line-strong);
@@ -514,15 +522,32 @@ html.has-motion .pt-reasons:not(.in-view)::before {
 .pt-get__num {
   flex: none;
   width: 2.25em;
+  padding-top: 0.6em;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: var(--fs-label);
   letter-spacing: 0.06em;
   color: var(--accent-ink);
 }
 
+.pt-get__lead {
+  max-width: 26rem;
+  color: var(--muted);
+}
+
+.pt-get__body {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.pt-get__text {
+  max-width: 34ch;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
 .pt-get__name {
   font-family: var(--font-display);
-  font-size: var(--hm-fs-h3);
+  font-size: clamp(1.35rem, 1.05rem + 1vw, 1.9rem);
   font-weight: 500;
   line-height: 1.1;
   letter-spacing: -0.045em;
@@ -583,14 +608,14 @@ html.has-motion .pt-reasons:not(.in-view)::before {
   align-self: start;
   padding-top: 0.6em;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: var(--fs-label);
   letter-spacing: 0.06em;
   color: var(--accent-ink);
 }
 
 .pt-way__title {
   font-family: var(--font-display);
-  font-size: var(--hm-fs-h3);
+  font-size: var(--fs-title);
   font-weight: 500;
   line-height: 1.1;
   letter-spacing: -0.045em;
@@ -760,7 +785,7 @@ html.has-motion .pt-reasons:not(.in-view)::before {
 .pt-founder__name {
   font-size: clamp(3.5rem, 2rem + 7vw, 8.5rem);
   line-height: 0.9;
-  letter-spacing: -0.065em;
+  letter-spacing: -0.045em;
 }
 
 .pt-founder__role {
@@ -784,7 +809,7 @@ html.has-motion .pt-reasons:not(.in-view)::before {
 
 .pt-record__label {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: var(--fs-label);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--accent-ink);
@@ -853,7 +878,7 @@ html.has-motion .pt-reasons:not(.in-view)::before {
   scrollbar-width: none;
   border-bottom: 1px solid var(--line-strong);
   /* Room for focus rings inside the scroller. */
-  padding: 4px 4px 0;
+  padding: var(--space-2xs) var(--space-2xs) 0;
   margin: -4px -4px 0;
 }
 
@@ -865,10 +890,10 @@ html.has-motion .pt-reasons:not(.in-view)::before {
   position: relative;
   display: inline-flex;
   align-items: baseline;
-  gap: 8px;
+  gap: var(--space-xs);
   flex: none;
   padding: var(--space-sm) var(--space-md) var(--space-md);
-  font-size: 0.9375rem;
+  font-size: var(--fs-ui);
   font-weight: 500;
   color: var(--muted);
   white-space: nowrap;
@@ -901,7 +926,7 @@ html.has-motion .pt-reasons:not(.in-view)::before {
 }
 
 .ps__tab-num {
-  font-size: 0.6875rem;
+  font-size: var(--fs-label);
   color: var(--accent-ink);
 }
 
@@ -922,69 +947,76 @@ html.has-motion .pt-reasons:not(.in-view)::before {
   }
 }
 
-/* The story card: logo + status, the quote (or the empty state), and one result. */
+/* The testimonial card: the person's photo when there is one, then logo, quote and name. */
 .ps-card {
   display: grid;
-  gap: var(--space-2xl);
-  padding: var(--card-pad);
+  gap: var(--space-xl);
+  /* A quote card, not a form panel: tighter than --card-pad so the quote leads. */
+  padding: var(--space-xl);
   border-radius: var(--r-md);
   background: var(--white);
   border: 1px solid var(--line);
 }
 
-.ps-card__brand {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+.ps-card__media {
+  position: relative;
+  overflow: hidden;
+  width: min(100%, 15rem);
+  aspect-ratio: 4 / 5;
+  border-radius: var(--r-sm);
+  background: var(--stone);
+}
+
+.ps-card__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1);
+}
+
+.ps-card__body {
+  display: grid;
+  align-content: start;
   gap: var(--space-lg);
 }
 
 .ps-card__logo {
   width: auto;
-  height: clamp(22px, 1rem + 1vw, 30px);
-  max-width: min(200px, 55%);
+  height: clamp(20px, 0.9rem + 0.8vw, 26px);
+  max-width: min(180px, 55%);
   object-fit: contain;
   object-position: left center;
   filter: brightness(0);
   opacity: 0.85;
 }
 
-.ps-card__status {
-  flex: none;
-  white-space: nowrap;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--muted);
-  font-size: 0.6875rem;
-}
-
-.ps-card__status::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--c-gold);
-}
-
-.ps-card.is-empty .ps-card__status::before {
-  background: transparent;
-  border: 1px solid var(--line-strong);
-}
-
 .ps-card__quote p {
   font-family: var(--font-display);
-  font-size: var(--hm-fs-quote);
+  font-size: var(--fs-quote);
   font-weight: 500;
   line-height: 1.15;
   letter-spacing: -0.04em;
-  text-wrap: balance;
+  text-wrap: pretty;
+  max-width: 34em; /* ~70 characters at the long-quote size */
+}
+
+/* Without a photo the quote spans the card; keep the line length readable. */
+.ps-card:not(.has-photo) .ps-card__body {
+  max-width: 52rem;
+}
+
+/* Long quotes read better a size down. */
+.ps-card.is-long .ps-card__quote p {
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.4rem);
+  line-height: 1.4;
+  letter-spacing: -0.02em;
 }
 
 .ps-card__person {
   display: grid;
   gap: 2px;
-  margin-top: var(--space-xl);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--line);
 }
 
 .ps-card__name {
@@ -996,107 +1028,26 @@ html.has-motion .pt-reasons:not(.in-view)::before {
   font-size: var(--fs-small);
 }
 
-/* Empty state: says what is missing, with a skeleton of the fields to come. */
-.ps-card__empty {
-  display: grid;
-  gap: var(--space-sm);
-  justify-items: start;
-}
+@media (min-width: 768px) {
+  .ps-card.has-photo {
+    grid-template-columns: 13rem minmax(0, 1fr);
+    column-gap: var(--space-2xl);
+    align-items: start;
+  }
 
-.ps-card__empty-title {
-  font-family: var(--font-display);
-  font-size: var(--hm-fs-quote);
-  font-weight: 500;
-  line-height: 1.1;
-  letter-spacing: -0.045em;
-  color: var(--muted);
-}
-
-.ps-card__empty-text {
-  max-width: 34em;
-  color: var(--muted);
-  line-height: 1.55;
-}
-
-.ps-card__ghost {
-  display: grid;
-  gap: 10px;
-  width: min(100%, 420px);
-  margin-top: var(--space-lg);
-}
-
-.ps-card__ghost span {
-  height: 10px;
-  border-radius: 999px;
-  background: var(--stone);
-}
-
-.ps-card__ghost span:nth-child(2) {
-  width: 78%;
-}
-
-.ps-card__ghost span:nth-child(3) {
-  width: 40%;
-  margin-top: var(--space-sm);
-}
-
-.ps-card__result {
-  display: grid;
-  gap: var(--space-xs);
-  padding-top: var(--space-lg);
-  border-top: 1px solid var(--line);
-}
-
-.ps-card__result-label {
-  color: var(--accent-ink);
-  font-size: 0.6875rem;
-}
-
-.ps-card__result-value {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--space-md);
-}
-
-.ps-card__result-num {
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 1.5rem + 2vw, 3.25rem);
-  font-weight: 500;
-  letter-spacing: -0.06em;
-  line-height: 1;
-  color: var(--c-gold);
-}
-
-.ps-card__result-text {
-  color: var(--ink-soft);
-}
-
-.ps-card__result-pending {
-  color: var(--muted);
-  font-size: var(--fs-small);
+  .ps-card__media {
+    width: 100%;
+  }
 }
 
 @media (min-width: 992px) {
   .ps-card {
-    grid-template-columns: minmax(0, 1fr) 16rem;
-    grid-template-rows: auto 1fr;
+    padding: var(--space-2xl);
+  }
+
+  .ps-card.has-photo {
+    grid-template-columns: 16rem minmax(0, 1fr);
     column-gap: var(--space-3xl);
-    min-height: 380px;
-  }
-
-  .ps-card__brand {
-    grid-column: 1 / -1;
-  }
-
-  .ps-card__result {
-    align-self: end;
-    padding-top: 0;
-    padding-left: var(--space-xl);
-    border-top: 0;
-    border-left: 1px solid var(--line);
-    min-height: 120px;
-    align-content: end;
   }
 }
 
@@ -1186,7 +1137,7 @@ html.has-motion .pt-reasons:not(.in-view)::before {
 
 .pt-inq__alt-label {
   color: var(--muted);
-  font-size: 0.6875rem;
+  font-size: var(--fs-label);
 }
 
 .pt-inq__alt-label:not(:first-child) {
@@ -1250,7 +1201,7 @@ html.has-motion .pt-reasons:not(.in-view)::before {
 .fm-label {
   display: flex;
   align-items: baseline;
-  gap: 4px;
+  gap: var(--space-2xs);
   font-size: var(--fs-small);
   font-weight: 500;
   color: var(--ink);
@@ -1269,12 +1220,12 @@ html.has-motion .pt-reasons:not(.in-view)::before {
 .fm-input {
   width: 100%;
   min-height: 52px;
-  padding: 14px 16px;
+  padding: 14px var(--space-md);
   border-radius: var(--r-sm);
   border: 1px solid var(--line);
   background: var(--bg);
   font: inherit;
-  font-size: 1rem; /* 16px: no zoom on iOS focus */
+  font-size: var(--fs-body); /* 16px: no zoom on iOS focus */
   line-height: 1.4;
   color: var(--ink);
   transition:
@@ -1310,7 +1261,7 @@ html.has-motion .pt-reasons:not(.in-view)::before {
 .fm-error {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-2xs);
   font-size: var(--fs-small);
   color: #9b2c1f;
 }
@@ -1370,18 +1321,23 @@ html.has-motion .pt-reasons:not(.in-view)::before {
 .fm-chip span {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-xs);
   min-height: 44px;
   padding: 0 18px;
   border-radius: 999px;
   border: 1px solid var(--line);
   background: var(--bg);
-  font-size: 0.9375rem;
+  font-size: var(--fs-ui);
   color: var(--ink-soft);
   transition:
     background-color var(--t-fast) var(--ease),
     border-color var(--t-fast) var(--ease),
-    color var(--t-fast) var(--ease);
+    color var(--t-fast) var(--ease),
+    transform var(--t-press) var(--ease);
+}
+
+.fm-chip:active span {
+  transform: scale(0.97);
 }
 
 .fm-chip--check span::before {
@@ -1510,7 +1466,7 @@ html.has-motion .pt-reasons:not(.in-view)::before {
 
 .fm-done__title {
   font-family: var(--font-display);
-  font-size: var(--hm-fs-quote);
+  font-size: var(--fs-quote);
   font-weight: 500;
   line-height: 1.1;
   letter-spacing: -0.045em;
@@ -1548,4 +1504,52 @@ html.has-motion .pt-reasons:not(.in-view)::before {
   .pt-wall__logo {
     transition: none;
   }
+}
+
+/* ─── Partner inquiry: question groups (mirrors .iv-group in invite.css) ─── */
+
+.pt-fgroup + .pt-fgroup {
+  margin-top: var(--space-md);
+  padding-top: var(--space-xl);
+  border-top: 1px solid var(--line);
+}
+
+.pt-fgroup__title {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+  font-family: var(--font-display);
+  font-size: var(--fs-title);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+
+.pt-fgroup__num {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.06em;
+  color: var(--accent-ink);
+  transform: translateY(-0.35em);
+}
+
+/* Longer questions wrap as a sentence, keeping the asterisk and note with the last word. */
+.pt-form .fm-label {
+  display: block;
+}
+
+.pt-form .fm-req {
+  margin-left: 3px;
+}
+
+.pt-form .fm-optional {
+  white-space: nowrap;
+}
+
+/* A chip that cannot be picked because the limit is reached. */
+.pt-form .fm-chip input:disabled + span {
+  opacity: 0.45;
+  cursor: not-allowed;
 }

@@ -7,10 +7,13 @@ test.describe('events page', () => {
     const markers = [
       'We host the events people actually want to',
       'And keep coming back to.',
+      'We don’t do networking events.',
+      'The guest list comes first.',
       'One table. Fifteen people. One long dinner.',
       'By application.',
       'Something different every month.',
-      'Founders Padel',
+      'Learn it in a room, not from a thread.',
+      'Close the laptop. Come have a drink.',
       'Coming up.',
     ];
     const positions = markers.map((marker) => html.indexOf(marker));
@@ -30,9 +33,20 @@ test.describe('events page', () => {
     await expect(page.locator('#sidequests')).toHaveCount(1);
   });
 
-  test('the date of the first Sidequest stays a marked placeholder', async ({ page }) => {
+  test('each series shows its next date from Luma, or says it is to be announced', async ({ page }) => {
     await page.goto('/events');
-    await expect(page.locator('#sidequests .slot-text')).toHaveText('[date]');
+    for (const id of ['#sidequests', '#workshops', '#founders-after-five']) {
+      const ticket = page.locator(`${id} .ev-ticket`);
+      await expect(ticket).toHaveCount(1);
+      const text = (await ticket.locator('.ev-ticket__text').textContent()) ?? '';
+      // A Luma event links out; without one the ticket never shows a made-up date.
+      if ((await ticket.evaluate((el) => el.tagName)) === 'A') {
+        await expect(ticket).toHaveAttribute('href', /^https:\/\/luma\.com\//);
+      } else {
+        expect(text).toBe('To be announced soon.');
+      }
+      expect(text).not.toContain('[');
+    }
   });
 
   test('marks Events as the current page in the navigation', async ({ page }) => {

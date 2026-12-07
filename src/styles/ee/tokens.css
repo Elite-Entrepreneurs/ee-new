@@ -57,16 +57,22 @@
   /* Type */
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, 'SF Mono', Menlo, monospace;
-  --font-serif: var(--font-instrument), 'Iowan Old Style', Georgia, serif;
+  --font-serif: 'Iowan Old Style', Georgia, serif;
   --font-display: var(--font-inter-tight), var(--font-geist), ui-sans-serif, system-ui, sans-serif;
 
-  --fs-display: clamp(2.6rem, 1.6rem + 4.4vw, 5.6rem);
-  --fs-h2: clamp(2rem, 1.45rem + 2.3vw, 3.5rem);
-  --fs-h3: clamp(1.25rem, 1.1rem + 0.55vw, 1.6rem);
-  --fs-lead: clamp(1.075rem, 1rem + 0.3vw, 1.25rem);
+  /* One role scale for the whole site. Names describe the job, not the size. */
+  --fs-display: clamp(2.5rem, 1.35rem + 4.9vw, 5.75rem); /* page hero: ~92px at 1440 */
+  --fs-h2: clamp(2rem, 1.35rem + 2.6vw, 3.5rem); /* section heading: ~56px */
+  --fs-quote: clamp(1.5rem, 1.15rem + 1.5vw, 2.5rem); /* testimonial quote: ~38px */
+  --fs-title: clamp(1.5rem, 1.2rem + 1.1vw, 2.125rem); /* row and card titles: ~34px */
+  --fs-statement: clamp(1.25rem, 1.05rem + 0.8vw, 1.75rem); /* argument lines: ~28px */
+  --fs-h3: clamp(1.25rem, 1.1rem + 0.55vw, 1.6rem); /* small headings: ~24px */
+  --fs-large: 1.125rem; /* emphasised short text: footer tagline, list titles */
+  --fs-lead: clamp(1rem, 0.95rem + 0.2vw, 1.125rem); /* supporting copy: ~18px */
   --fs-body: 1rem;
+  --fs-ui: 0.9375rem; /* nav links, buttons, text links */
   --fs-small: 0.875rem;
-  --fs-label: 0.75rem;
+  --fs-label: 0.75rem; /* tags, uppercase labels */
 
   /* ── Spacing ─────────────────────────────────────────────────────────────────
    * One scale for everything. Fixed steps for components, fluid steps for layout.
@@ -85,9 +91,11 @@
   --space-2xl: 48px;
   --space-3xl: 64px;
 
-  --section-y: clamp(3rem, 2rem + 3.6vw, 5.5rem);
-  --head-gap: clamp(2.5rem, 2rem + 1.8vw, 3.75rem);
-  --block-gap: clamp(3.5rem, 2.5rem + 3.4vw, 6rem);
+  --hero-top: clamp(1.75rem, 1rem + 2.6vw, 3.5rem); /* nav → page hero */
+  --hero-gap: clamp(1.75rem, 1rem + 2.4vw, 3.25rem); /* hero heading → lead, actions, media */
+  --section-y: clamp(2.75rem, 1.75rem + 3vw, 4.5rem);
+  --head-gap: clamp(2rem, 1.5rem + 1.6vw, 3rem);
+  --block-gap: clamp(2.5rem, 2rem + 2.4vw, 4.25rem);
   --row-y: clamp(1.5rem, 1.2rem + 0.8vw, 2.25rem);
   --card-pad: clamp(1.5rem, 1rem + 2.4vw, 3.5rem);
   --col-gap: clamp(2.5rem, 1rem + 5vw, 6rem);
@@ -112,6 +120,7 @@
   /* Motion */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --t-press: 140ms; /* press feedback: instant, never sluggish */
   --t-fast: 180ms;
   --t-med: 380ms;
   --t-slow: 700ms;

@@ -13,6 +13,7 @@ export function Newsletter({ content, copy }: { content: NewsletterSectionConten
             <h2 id="newsletter-title" className="hm-h2 newsletter__title">
               <SlotText text={content.heading} />
             </h2>
+            {content.text ? <p className="newsletter__text">{content.text}</p> : null}
           </div>
           <div className="newsletter__form">
             <NewsletterForm copy={{ ...copy, submitLabel: content.submitLabel }} />

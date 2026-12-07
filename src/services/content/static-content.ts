@@ -12,10 +12,11 @@
  *  - `LINKS.youtube`: the YouTube channel URL (empty means "not live yet": the button renders
  *    disabled). `LINKS.lumaEmbed` is the public Luma calendar.
  *  - `ROUTES`: the Events, Partners and About pages from the brief.
- *  - `aboutPage.story.photos[0]`: a photo from an early Elite Entrepreneurs event (none on file).
+ *  - `aboutPage.story.photos`: an early EE event and the last summit.
  *  - `aboutPage.values.values`: the four values (not supplied yet).
  *  - `testimonials.items`: quotes, last names and companies are still to come.
  *  - `eventsPage.sidequests.next`: the date of Founders Padel ("[date]").
+ *  - `eventsPage.workshops` / `eventsPage.afterFive`: draft copy; the next topic, date and venue.
  *  - The Fifteen's "Apply" link: NEXT_PUBLIC_FIFTEEN_APPLY_URL (see config/site.ts).
  *  - `PODCAST_SHOW` / `PODCAST_EPISODES`: the podcast's description, hosts, launch date,
  *    artwork, platform links and episodes. Everything left empty stays off the page.
@@ -27,6 +28,7 @@ import type {
   EventsPageContent,
   HomePageContent,
   ImageAsset,
+  InvitePageContent,
   PartnersPageContent,
   PodcastEpisode,
   PodcastPageContent,
@@ -57,6 +59,7 @@ const ROUTES = {
   partners: '/partners',
   about: '/about',
   podcast: '/podcast',
+  invite: '/invite',
 } as const;
 
 const LINKS = {
@@ -234,9 +237,10 @@ const siteSettings: SiteSettings = {
       { label: 'Events', href: ROUTES.events },
       { label: 'Partners', href: ROUTES.partners },
       { label: 'About', href: ROUTES.about },
-      { label: 'Podcast', href: ROUTES.podcast },
+      // Podcast is hidden from the menu until the show launches; the /podcast page still works.
+      // { label: 'Podcast', href: ROUTES.podcast },
     ],
-    cta: { label: 'See what’s coming up', href: '#events' },
+    cta: { label: 'Request an Invite', href: ROUTES.invite },
   },
   contact: {
     email: CONTACT_EMAIL,
@@ -301,20 +305,14 @@ const homePage: HomePageContent = {
   hero: {
     headline: { text: 'Relationships drive', accent: 'business.' },
     lead: 'We curate the rooms where the right people meet and real relationships get built. Business follows.',
-    primaryCta: { label: 'See what’s coming up', href: ROUTES.events },
+    primaryCta: { label: 'Request an Invite', href: ROUTES.invite },
     secondaryCta: { label: 'Partner with us', href: ROUTES.partners },
     image: STOCK.crowd,
     inset: STOCK.toast,
   },
 
   proof: {
-    label: 'Elite Entrepreneurs in numbers',
-    stats: [
-      { value: '10+', label: 'Events' },
-      { value: '1,000+', label: 'Attendees' },
-      { value: '300+', label: 'At our last summit' },
-    ],
-    logosLabel: 'Partners',
+    label: 'Businesses in the room',
     logos: [
       SPONSORS.amex,
       SPONSORS.omnisend,
@@ -345,14 +343,18 @@ const homePage: HomePageContent = {
     forList: {
       title: 'For',
       items: [
-        'People serious about growing, who don’t take themselves too seriously.',
-        'People who believe in relationships and community.',
-        'People who want to meet other great people.',
+        'Founders and operators who believe relationships drive business.',
+        'People who want real, long-term relationships, not just more contacts.',
+        'Ambitious people who give first and want to grow together.',
       ],
     },
     notForList: {
       title: 'Not for',
-      items: ['Pretentious people.', 'Anyone only there to pitch.'],
+      items: [
+        'People who show up to pitch, not to connect.',
+        'People who lead with ego, status or a pretentious attitude.',
+        'People who only show up to take: leads, photos or free drinks.',
+      ],
     },
     faces: ['steven', 'tarun', 'dylan', 'aidan', 'jordan', 'umar'].map(face),
   },
@@ -427,27 +429,50 @@ const homePage: HomePageContent = {
   testimonials: {
     index: '05',
     heading: 'What people say.',
+    // Quotes supplied Nov 30 and Dec 7, 2026. Wiz of Ecom (Mogul Media) is on hold.
     items: [
-      { quote: '[Quote coming]', name: 'Eddie Malouf', company: '[Company]' },
       {
-        quote: '[Quote coming]',
+        quote:
+          'The Elite Entrepreneur Summit was a fantastic mix of people who are already crushing it and people who clearly have a very bright future ahead of them in business. The group, the venue, the content, the presentations and the meetups all balanced each other perfectly. I had a great time, made some great connections, and I definitely recommend it to anybody.',
+        name: 'Max Sturtevant',
+        company: 'Well Copy Email',
+        photo: img('speakers/max-sturtevant.jpg', 'Portrait of Max Sturtevant', 1080, 1350, '50% 30%'),
+      },
+      {
+        quote:
+          'This room is always filled with great entrepreneurs. It’s one of the few events where the audience is actually present and engaged. I’ve met partners and hired people I connected with in the room.',
+        name: 'Tarun Kamath',
+        company: 'Arcady',
+        photo: img('speakers/tarun-kamath.jpg', 'Portrait of Tarun Kamath', 1080, 1350, '50% 30%'),
+      },
+      {
+        quote:
+          'I’ve been a speaker, sponsor and attendee, and at every level it’s been valuable for me and my company. Some of our biggest partners have come through introductions made at Splash’s events. I’m always impressed by Splash and the room he brings together.',
+        name: 'Dylan Blyuss',
+        company: 'Publish Experts',
+        photo: img('attendees/dylan.jpg', 'Portrait of Dylan Blyuss', 400, 400, '50% 30%'),
+      },
+      {
+        quote:
+          'I’ve been to every Elite Entrepreneurs event so far, and each one has delivered, both in topics and the quality of people in the room.',
+        name: 'Umar S.',
+        company: 'Nest Marketing',
+        photo: img('attendees/umar.jpg', 'Portrait of Umar S.', 400, 400, '50% 30%'),
+      },
+      {
+        quote:
+          'Getting hundreds of high-agency people into one room sounds easy. It isn’t. Splash does it consistently, and his events are actually fun. He knows what makes a room worth being in. That’s why we brought him to Dubai to speak about events at Agency Founders.',
+        name: 'Eddie Maalouf',
+        company: 'Bad Marketing',
+        photo: img('speakers/eddie-malouf.jpg', 'Portrait of Eddie Maalouf', 447, 447, '50% 30%'),
+      },
+      {
+        quote:
+          'I speak at many events every year. Elite Entrepreneurs Summit was one of the best experiences I’ve had, both as a speaker and as an attendee. Even though I came to speak, I left having learned a great deal. That’s a reflection of the quality of people in the room.',
         name: 'Brandon Carter',
-        company: '[Company]',
+        company: 'HTT',
         photo: img('speakers/brandon-carter.jpg', 'Portrait of Brandon Carter', 1080, 1350, '50% 30%'),
       },
-      {
-        quote: '[Quote coming]',
-        name: 'Max [last name]',
-        company: '[Company]',
-        photo: img('speakers/max-sturtevant.jpg', 'Portrait of Max', 1080, 1350, '50% 30%'),
-      },
-      {
-        quote: '[Quote coming]',
-        name: 'Tarun [last name]',
-        company: '[Company]',
-        photo: img('speakers/tarun-kamath.jpg', 'Portrait of Tarun', 1080, 1350, '50% 30%'),
-      },
-      { quote: '[Quote coming]', name: '[Name]', company: '[Company]' },
     ],
   },
 
@@ -466,17 +491,17 @@ const homePage: HomePageContent = {
   },
 
   newsletter: {
-    label: 'Newsletter',
-    heading: '[Headline TBD]',
+    label: 'Splash’s Scripts',
+    heading: 'Join our newsletter.',
+    text: 'We’ll send you one email a week.',
     submitLabel: 'Join the list',
   },
 };
 
 // ─── Partners ─────────────────────────────────────────────────────────────────
 //
-// Copy follows the Partners brief word for word. Partner quotes, contacts and results are not
-// supplied yet: add `quote`, `person` and `result` to a story in `stories.stories` and it
-// renders in full; until then the story shows its "in progress" state.
+// Copy updated from the Nov 30 notes. Partner testimonials: add `quote` and `person` to an
+// entry in `stories.stories` and it appears; entries without a quote are not shown.
 
 const partnersPage: PartnersPageContent = {
   seo: {
@@ -501,14 +526,32 @@ const partnersPage: PartnersPageContent = {
       1295,
     ),
     insetCaption: 'Photographed on site at an Elite Entrepreneurs summit',
-    facts: homePage.proof.stats,
+    facts: [
+      { value: '10+', label: 'Events' },
+      { value: '1,000+', label: 'Attendees' },
+      { value: '100%', label: 'Sponsor satisfaction' },
+    ],
   },
 
   audience: {
     index: '01',
     label: 'Who’s in the room',
     heading: 'Who’s in the room.',
-    items: ['E-commerce founders', 'Agency owners', 'Marketers', 'Investors', 'Content creators'],
+    lead: 'Owners and decision makers. The people who choose the tools, the agencies and the partners their businesses run on.',
+    items: [
+      {
+        title: 'E-commerce founders',
+        text: 'Brands doing seven and eight figures a year, looking for their next growth lever.',
+      },
+      {
+        title: 'Agency owners',
+        text: 'Email, paid and creative agencies that pick the tools their clients use.',
+      },
+      { title: 'Marketers and operators', text: 'The people who run the budgets and sign off on spend.' },
+      { title: 'SaaS and tech founders', text: 'Builders making products for this exact audience.' },
+      { title: 'Investors', text: 'Angels and funds who back the founders in the room.' },
+      { title: 'Creators', text: 'Creators with real audiences who build and promote brands.' },
+    ],
     highlight: 'Founders running 7 to 9 figure businesses.',
     image: OG_IMAGE,
     caption: 'An Elite Entrepreneurs summit, Toronto',
@@ -532,7 +575,33 @@ const partnersPage: PartnersPageContent = {
     index: '03',
     label: 'What partners get',
     heading: 'What partners get.',
-    items: ['Branding', 'Exclusivity', 'Access to customers', 'Video', 'Photos', 'A seat in the ecosystem'],
+    lead: 'More than a logo on a banner. Partners get time, trust and introductions with the people they want as customers.',
+    items: [
+      {
+        title: 'Curated introductions',
+        text: 'Splash personally introduces you to the founders you want to meet, before the event and on the day.',
+      },
+      {
+        title: 'A room of buyers',
+        text: 'Founders, operators and agency owners who control budgets and actively buy tools, services and partners.',
+      },
+      {
+        title: 'Relationships, not just leads',
+        text: 'Informal settings where people drop their guard, so conversations turn into clients and long-term partners.',
+      },
+      {
+        title: 'The stage',
+        text: 'Speak, host a roundtable or run a workshop, and become the trusted name in your category.',
+      },
+      {
+        title: 'Content made for you',
+        text: 'Professional photos, video and recap content featuring your brand that keeps working for months.',
+      },
+      {
+        title: 'Year-round reach',
+        text: 'Visibility before, during and after every event across email, social and the EE community, plus post-event attendee data.',
+      },
+    ],
   },
 
   ways: {
@@ -569,12 +638,20 @@ const partnersPage: PartnersPageContent = {
       '50% 40%',
     ),
     credentials: [
-      { label: 'Founded', text: 'Mint Ave, an email marketing agency.', logo: SPONSORS.mintAve.logo },
       {
         label: 'Built',
-        text: 'Growth Writer, an email marketing community with 1,000+ students that produced some of the top agencies in the space.',
+        text: 'Growth Writer, a 1,000+ member email marketing community. Some of the top agencies in the space started there.',
       },
-      { label: 'Has spoken', text: 'In Dubai, Mexico and at Ecom North.' },
+      {
+        label: 'Runs',
+        text: 'Mint Ave, an email marketing agency for e-commerce brands.',
+        logo: SPONSORS.mintAve.logo,
+      },
+      {
+        label: 'Hosts',
+        text: 'Elite Entrepreneurs: 10+ events and 1,000+ attendees, with 300+ at the last summit.',
+      },
+      { label: 'Speaks', text: 'On stages in Dubai, Mexico and at Ecom North.' },
     ],
     links: [
       { label: 'Instagram', href: FOUNDER_INSTAGRAM, external: true },
@@ -584,18 +661,45 @@ const partnersPage: PartnersPageContent = {
 
   stories: {
     index: '06',
-    label: 'Partner stories',
-    heading: 'Partner stories.',
-    emptyState: {
-      title: 'Story in progress.',
-      text: 'The quote, contact and result will appear here once confirmed with the partner.',
-    },
+    label: 'Partner testimonials',
+    heading: 'What partners say.',
+    // Partners without an approved quote are kept here but not shown until one is added.
     stories: [
-      { partner: 'Omnisend', logo: SPONSORS.omnisend.logo },
-      { partner: 'American Express', logo: SPONSORS.amex.logo },
-      { partner: 'Commas', logo: SPONSORS.commas.logo },
+      {
+        partner: 'Omnisend',
+        logo: SPONSORS.omnisend.logo,
+        quote:
+          'Elite Entrepreneurs is one of those rare rooms where almost everyone is someone we genuinely want to know: agency owners, email marketers and founders building real businesses. A big part of that is Splash himself. He doesn’t just organize an event. He personally introduces you to the people who matter, and when he vouches for you, people listen. That’s because he’s selective: he only brings in partners he truly believes in, and he cares about everyone in his community succeeding. The first year, we spent a lot of time explaining who Omnisend is. By the second year, people came to our booth already knowing us, and creators from Splash’s community were walking new agencies over to introduce us. That kind of trust, passed from person to person, is worth more to a partnerships team than any booth placement.',
+        person: {
+          name: 'Adelė Grigūnaitė',
+          role: 'Influencer Marketing Team Lead',
+          photo: img('partners/adele-grigunaite.jpg', 'Portrait of Adelė Grigūnaitė', 400, 400, '50% 30%'),
+        },
+      },
+      {
+        partner: 'Commas',
+        logo: SPONSORS.commas.logo,
+        quote:
+          'One of the best guys to throw and curate events. A room full of the absolute biggest founders, savages out there in the market. The benefit he’s had for Commas has been honestly priceless. The amount of people he sends over that benefit from our payment processing.',
+        person: {
+          name: 'Skar Z.',
+          role: 'Enterprise',
+          photo: img('partners/skar-commas.jpg', 'Portrait of Skar Z.', 1024, 1024, '50% 35%'),
+        },
+      },
+      {
+        partner: 'CreoSocial',
+        logo: { ...SPONSORS.creo.logo, alt: 'CreoSocial' },
+        // Drafted from Steven's notes; approved by Steven on Dec 7, 2026.
+        quote:
+          'Every Elite Entrepreneurs event has paid for itself. We’ve picked up clients and real ROI at every one, and sponsoring and speaking has made Creo a name people trust in the space. On top of that, they’re events you actually want to go to.',
+        person: {
+          name: 'Steven Baterina',
+          photo: img('speakers/steven-baterina.jpg', 'Portrait of Steven Baterina', 1080, 1350, '50% 30%'),
+        },
+      },
       { partner: 'GoHighLevel', logo: { ...SPONSORS.highlevel.logo, alt: 'GoHighLevel' } },
-      { partner: 'CreoSocial', logo: { ...SPONSORS.creo.logo, alt: 'CreoSocial' } },
+      { partner: 'American Express', logo: SPONSORS.amex.logo },
     ],
   },
 
@@ -620,7 +724,7 @@ const partnersPage: PartnersPageContent = {
     label: 'Partnership inquiry',
     heading: 'Start the conversation.',
     intro: 'Tell us what you want to achieve. A few details help us come to the first call prepared.',
-    successMessage: 'Thanks. We’ll be in touch within [X] days.',
+    successMessage: 'Thanks. We’ll be in touch within 24 hours.',
     errorMessage: 'Your inquiry could not be sent. Please try again, or email us directly.',
     unavailableMessage: 'The inquiry form is not accepting submissions right now. Please email us directly.',
     submitLabel: 'Send inquiry',
@@ -629,9 +733,8 @@ const partnersPage: PartnersPageContent = {
 
 // ─── About ────────────────────────────────────────────────────────────────────
 //
-// Copy follows the About brief word for word. Photography is Elite's own; there is no photo of
-// an early event on file yet, so that slot stays empty (and says so) until one is supplied.
-// The four values have not been supplied: they stay bracketed placeholders.
+// Copy follows the About brief word for word. The four values have not been supplied: they stay
+// bracketed placeholders.
 
 const aboutPage: AboutPageContent = {
   seo: {
@@ -643,44 +746,67 @@ const aboutPage: AboutPageContent = {
 
   hero: {
     label: 'About Elite Entrepreneurs',
-    headline: { text: 'Business is', accent: 'human.' },
-    lead: 'Authentic relationships drive business. We curate the environments where they get built.',
-    image: { ...OG_IMAGE, focus: '50% 60%' },
+    headline: { text: 'Built in', accent: 'rooms.' },
+    lead: 'Everything we’ve built started with the right people in the right room. Now we build those rooms for founders and operators building online.',
+    image: img(
+      'event/summit-stage-applause.webp',
+      'Black-and-white photo of attendees on their feet applauding the speakers on stage at an Elite Entrepreneurs summit',
+      1920,
+      1080,
+      '50% 50%',
+    ),
     caption: 'An Elite Entrepreneurs summit, Toronto',
   },
 
   story: {
     index: '01',
     label: 'How it started',
-    heading: 'How it started.',
-    paragraphs: [
-      'In 2016 I went to an event hosted by Brandon Carter. It changed everything for me.',
-      'I started going to more events and saw what they did for my business. Real relationships, in a world that had moved online.',
-      'Events have shaped the direction of my life ever since. So I started hosting my own.',
-      'At the first one, people who met started working together. Some became business partners. I did another, and it happened again.',
-      'That’s when it clicked. Put the right people in the right room, and business takes care of itself.',
-      'Now we curate even harder, so the right people meet, build something real, and do business with someone they’ve actually looked in the eye.',
+    heading: 'Most business events are a waste of a night.',
+    beats: [
+      { lines: ['Name tags. Panels. Pitches from people you’ll never see again.'] },
+      { lines: ['And the one person who could change your year was in the room.'] },
+      { lines: ['You just never met them.'] },
+      { lines: ['I know. I’ve been to more of those nights than I can count.'] },
+      { lines: ['I’ve also seen the opposite.'] },
+      {
+        lines: [
+          'In 2016 I walked into an event hosted by Brandon Carter. [One line: who you met or what happened that night.]',
+        ],
+      },
+      { lines: ['That one room changed the direction of my life.'] },
+      { lines: ['Every big thing I’ve built since started with someone I met in person.'] },
+      { lines: ['Including Growth Writer.'] },
+      { lines: ['We grew it into a community of 1,000+ email marketers.'] },
+      { lines: ['Some of the top agencies in the space came out of it.'] },
+      { lines: ['And the biggest wins never came from the lessons. They came from who people met.'] },
+      { lines: ['So I started throwing my own events.'] },
+      { lines: ['One rule: the right people, or no event.'], turn: true },
+      { lines: ['[Name] met [Name] at [event]. [What came of it.]'] },
+      { lines: ['Introductions became clients. Conversations became partnerships. Some of them have done millions.'] },
+      { lines: ['10+ events. 1,000+ people. 300+ at our last summit.'] },
+      { lines: ['I’ve done this before.'] },
+      { lines: ['Now we’re doing it bigger.'] },
+      { lines: ['Elite Entrepreneurs is for founders and operators building online.'] },
+      { lines: ['People who take the work seriously, and themselves a little less.'] },
+      { lines: ['The one person who changes your year is out there.'] },
+      { lines: ['We’ll make sure you meet them.'] },
     ],
-    markers: { 0: '2016', 3: 'The first event', 5: 'Now' },
-    emphasisIndex: 4,
-    signature: { name: 'Splash', role: 'Founder, Elite Entrepreneurs' },
+    signOff: 'Splash, Founder',
     photos: [
       {
-        tag: 'Then',
-        caption: 'An early Elite Entrepreneurs event',
+        caption: 'An early EE event.',
         image: img(
           'event/mixer-guests-greenery.jpg',
-          'Attendees chatting in front of a wall of greenery at an Elite Entrepreneurs mixer',
+          'Attendees chatting in front of a wall of greenery at an Elite Entrepreneurs event',
           2000,
           1333,
         ),
       },
       {
-        tag: 'Now',
-        caption: 'A recent Elite Entrepreneurs summit',
+        caption: 'The last summit.',
         image: img(
           'event/summit-ballroom-speaker.jpg',
-          'A speaker at the podium addressing a full ballroom at an Elite Entrepreneurs summit',
+          'A speaker at the podium addressing a full ballroom at the last Elite Entrepreneurs summit',
           2000,
           1333,
         ),
@@ -818,8 +944,29 @@ const eventsPage: EventsPageContent = {
     ],
   },
 
-  fifteen: {
+  intro: {
     index: '01',
+    label: 'How we do events',
+    heading: 'We don’t do networking events.',
+    text: 'We’ve been to plenty. Name tags, panels, pitches from people you never see again. So we build the opposite: a curated guest list, something fun to do together, and room for real conversations. Each series below does that in its own way.',
+    principles: [
+      {
+        title: 'The guest list comes first.',
+        text: 'We choose the people before the venue. If the room isn’t right, we don’t run it.',
+      },
+      {
+        title: 'Do something together.',
+        text: 'Dinner, padel, a workshop, a drink after work. Shared experiences get past small talk fast.',
+      },
+      {
+        title: 'A room for every stage.',
+        text: 'From fifteen seats at one table to 300+ at the Summit, there’s a format for where you are.',
+      },
+    ],
+  },
+
+  fifteen: {
+    index: '02',
     label: 'The Fifteen',
     heading: 'The Fifteen',
     statement: 'One table. Fifteen people. One long dinner.',
@@ -832,23 +979,80 @@ const eventsPage: EventsPageContent = {
   },
 
   sidequests: {
-    index: '02',
+    index: '03',
     label: 'Sidequests',
     heading: 'Sidequests',
     statement: 'Something different every month.',
     text: 'Padel, a perfume-making workshop, whatever no one else is planning. Do something fun together and the conversation takes care of itself.',
     ideas: ['Padel', 'Perfume-making', 'Whatever no one else is planning'],
-    next: { label: 'First up', text: 'Founders Padel [date].' },
+    next: { label: 'Next up', match: 'side ?quests?|padel' },
     image: STOCK.padel,
     inset: { ...STOCK.greeting, focus: '50% 40%' },
   },
 
+  workshops: {
+    index: '04',
+    label: 'Workshops',
+    heading: 'Workshops',
+    statement: 'Learn it in a room, not from a thread.',
+    text: 'Small, hands-on sessions led by operators who have done the thing. Bring your laptop and your questions. You leave with something you can use on Monday.',
+    facts: ['Small groups', 'Hands-on', 'Led by operators'],
+    next: { label: 'Next up', match: 'workshop' },
+    image: { ...STOCK.speaker, focus: '45% 50%' },
+    caption: 'Bring a laptop · Leave with a plan',
+  },
+
+  afterFive: {
+    index: '05',
+    label: 'Founders After Five',
+    heading: 'Founders After Five',
+    statement: 'Close the laptop. Come have a drink.',
+    text: 'An easy evening after work for founders and operators. No stage, no agenda. Good people, good drinks and conversations that run long.',
+    next: { label: 'Next one', match: 'after five' },
+    image: img(
+      'event/boat-night-card-table.jpg',
+      'Guests with drinks around a card table on an Elite Entrepreneurs night on the water',
+      2000,
+      1321,
+      '55% 50%',
+    ),
+    inset: STOCK.mixer,
+  },
+
   calendar: {
-    index: '03',
+    index: '06',
     heading: 'Coming up.',
     calendarId: LINKS.lumaCalendarId,
     embedUrl: LINKS.lumaEmbed,
     link: { label: 'View on Luma', href: LUMA, external: true },
+  },
+};
+
+// ─── Invite ───────────────────────────────────────────────────────────────────
+
+const invitePage: InvitePageContent = {
+  seo: {
+    title: 'Request an Invite | Elite Entrepreneurs',
+    description:
+      'Tell us about you and your business, and we’ll invite you to the Elite Entrepreneurs events that fit.',
+    path: ROUTES.invite,
+    ogImage: OG_IMAGE,
+  },
+  label: 'Request an invite',
+  headline: { text: 'Get in the', accent: 'room.' },
+  lead: 'We curate every room, so who is in it matters. Tell us a little about you and your business. It takes about three minutes.',
+  steps: [
+    { title: 'You tell us about you.', text: 'Your business, what you’re working on and who you want to meet.' },
+    { title: 'We read it ourselves.', text: 'Every request is reviewed by our team, not a filter.' },
+    { title: 'You get the invite.', text: 'When there’s a room that fits, you hear from us first.' },
+  ],
+  note: 'Your answers stay with us. We only share your details with event partners if you say so.',
+  form: {
+    submitLabel: 'Request an Invite',
+    successTitle: 'You’re on the list.',
+    successText: 'We’ll read your request and reach out when there’s a room that fits.',
+    errorMessage: 'Your request could not be sent. Please try again, or email us directly.',
+    unavailableMessage: 'Invite requests are not open right now. Please email us directly.',
   },
 };
 
@@ -944,4 +1148,5 @@ export const staticContentProvider: ContentProvider = {
   getAboutPage: () => Promise.resolve(aboutPage),
   getEventsPage: () => Promise.resolve(eventsPage),
   getPodcastPage: () => Promise.resolve(podcastPage),
+  getInvitePage: () => Promise.resolve(invitePage),
 };

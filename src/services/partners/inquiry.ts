@@ -1,5 +1,14 @@
 import 'server-only';
-import { BUDGET_LABELS, EVENT_LABELS, type InquiryInput } from '@/features/partners/schema';
+import {
+  AUDIENCE_LABELS,
+  BUDGET_LABELS,
+  EXPERIENCE_LABELS,
+  OUTCOME_LABELS,
+  PARTNERSHIP_LABELS,
+  SOURCE_LABELS,
+  TIMING_LABELS,
+  type InquiryInput,
+} from '@/features/partners/schema';
 import { getInquiryIntegrations, type InquiryIntegrations } from './config';
 
 /**
@@ -88,6 +97,12 @@ async function post(name: string, url: string, body: unknown, headers?: Record<s
   }
 }
 
+const list = <K extends string>(keys: readonly K[], labels: Record<K, string>) =>
+  keys.map((key) => labels[key]).join(', ');
+
+/** LinkedIn and website answers may omit the protocol; links in the CRM and Slack need it. */
+const withProtocol = (value: string) => (value && !/^https?:\/\//i.test(value) ? `https://${value}` : value);
+
 /** Flat JSON, so any CRM workflow or automation tool can map the fields without code. */
 function crmPayload(input: InquiryInput, meta: InquiryMeta) {
   const [firstName, ...rest] = input.name.split(/\s+/);
@@ -102,11 +117,24 @@ function crmPayload(input: InquiryInput, meta: InquiryMeta) {
     email: input.email,
     company: input.company,
     role: input.role,
-    goals: input.goals,
+    linkedin: withProtocol(input.linkedin),
+    companyUrl: withProtocol(input.companyUrl),
+    partnershipType: PARTNERSHIP_LABELS[input.partnershipType],
+    partnershipTypeKey: input.partnershipType,
+    outcomes: list(input.outcomes, OUTCOME_LABELS),
+    outcomeKeys: input.outcomes,
+    audience: list(input.audience, AUDIENCE_LABELS),
+    audienceKeys: input.audience,
+    experience: EXPERIENCE_LABELS[input.experience],
+    experienceKey: input.experience,
     budget: BUDGET_LABELS[input.budget],
     budgetKey: input.budget,
-    events: input.events.map((key) => EVENT_LABELS[key]).join(', '),
-    eventKeys: input.events,
+    timing: TIMING_LABELS[input.timing],
+    timingKey: input.timing,
+    goals: input.goals,
+    heardFrom: SOURCE_LABELS[input.source],
+    heardFromKey: input.source,
+    referrer: input.referrer,
   };
 }
 
@@ -114,22 +142,34 @@ function crmPayload(input: InquiryInput, meta: InquiryMeta) {
 const esc = (value: string) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 function slackPayload(input: InquiryInput, meta: InquiryMeta, crmOk: boolean | null) {
-  const events = input.events.length ? input.events.map((key) => EVENT_LABELS[key]).join(', ') : 'None selected';
-  const field = (label: string, value: string) => ({ type: 'mrkdwn', text: `*${label}*\n${esc(value)}` });
+  const field = (label: string, value: string) => ({ type: 'mrkdwn', text: `*${label}*\n${esc(value || '–')}` });
   const blocks: unknown[] = [
     { type: 'header', text: { type: 'plain_text', text: 'New partnership inquiry', emoji: false } },
     {
       type: 'section',
       fields: [
         field('Name', input.name),
-        field('Company', input.company),
-        field('Role', input.role),
+        field('Company and role', `${input.company}, ${input.role}`),
         field('Work email', input.email),
+        field('LinkedIn', withProtocol(input.linkedin)),
+        field('Website', withProtocol(input.companyUrl) || 'Not answered'),
+        field('Partnership', PARTNERSHIP_LABELS[input.partnershipType]),
         field('Budget', BUDGET_LABELS[input.budget]),
-        field('Events of interest', events),
+        field('Timing', TIMING_LABELS[input.timing]),
       ],
     },
-    { type: 'section', text: { type: 'mrkdwn', text: `*What they want to achieve*\n${esc(input.goals)}` } },
+    {
+      type: 'section',
+      fields: [
+        field('Main outcomes', list(input.outcomes, OUTCOME_LABELS)),
+        field('Wants to reach', list(input.audience, AUDIENCE_LABELS)),
+        field('Event experience', EXPERIENCE_LABELS[input.experience]),
+        field('Found us through', SOURCE_LABELS[input.source] + (input.referrer ? ` (${input.referrer})` : '')),
+      ],
+    },
+    ...(input.goals
+      ? [{ type: 'section', text: { type: 'mrkdwn', text: `*Anything else*\n${esc(input.goals)}` } }]
+      : []),
     {
       type: 'context',
       elements: [{ type: 'mrkdwn', text: `Submission ${meta.submissionId} · ${meta.submittedAt.toISOString()}` }],

@@ -1,5 +1,5 @@
 /*
- * About page (/about). Built on the homepage system (`.hm-page` scale, index rail, Inter Tight
+ * About page (/about). Built on the homepage system (the shared token scale, index rail, Inter Tight
  * headlines, Geist Mono labels, hairlines, warm palette) and the Partners page's shared pieces
  * (`.pt-label`, `.pt-caption`). Each section has its own composition; none is a card grid.
  *
@@ -9,7 +9,7 @@
 /* ─── 1. Hero ─────────────────────────────────────────────────────────────── */
 
 .ab-hero {
-  padding-top: clamp(1.75rem, 1rem + 2.6vw, 3.5rem);
+  padding-top: var(--hero-top);
   padding-bottom: var(--section-y);
 }
 
@@ -28,7 +28,7 @@
 
 .ab-hero__lead {
   max-width: 24em;
-  font-size: var(--hm-fs-statement);
+  font-size: var(--fs-statement);
   line-height: 1.3;
   letter-spacing: -0.025em;
   color: var(--ink-soft);
@@ -133,7 +133,7 @@ html.has-motion .ab-story__rail:not(.in-view)::before {
 
 .ab-story__marker {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: var(--fs-label);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--accent-ink);
@@ -146,11 +146,11 @@ html.has-motion .ab-story__rail:not(.in-view)::before {
   text-wrap: pretty;
 }
 
-/* The first line opens the story; the turning point is set like a pull quote. */
+/* The first paragraph opens the story; the turning point is set like a pull quote. */
 .ab-story__step.is-first p,
 .ab-story__step.is-turn p {
   font-family: var(--font-display);
-  font-size: var(--hm-fs-statement);
+  font-size: var(--fs-statement);
   font-weight: 500;
   line-height: 1.25;
   letter-spacing: -0.03em;
@@ -169,30 +169,42 @@ html.has-motion .ab-story__rail:not(.in-view)::before {
   color: var(--c-brown);
 }
 
+/* The sign-off: the story's paragraph style, aligned with the text column. */
 .ab-story__sign {
-  display: grid;
-  gap: 2px;
   padding-left: clamp(1.5rem, 1rem + 1.6vw, 2.5rem);
+  font-size: var(--fs-lead);
+  line-height: 1.65;
+  color: var(--ink-soft);
 }
 
-.ab-story__sign-name {
-  font-family: var(--font-display);
-  font-size: 1.375rem;
-  font-weight: 500;
-  letter-spacing: -0.03em;
+/* Under the heading: two captioned pictures, the second overlapping the first. */
+.ab-story__aside {
+  display: grid;
+  gap: var(--space-2xl);
+  align-content: start;
 }
 
-.ab-story__sign-name::before {
-  content: '— ';
-  color: var(--line-strong);
+.ab-story__photos {
+  position: relative;
+  padding-bottom: clamp(4rem, 2rem + 8vw, 7rem);
 }
 
-.ab-story__sign-role {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--muted);
+.ab-story__photos .ab-slot:first-child {
+  width: 82%;
+}
+
+.ab-story__photo-inset {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 52%;
+  padding: 6px;
+  background: var(--bg);
+  border-radius: calc(var(--r-md) + 6px);
+}
+
+.ab-story__photo-inset .ab-slot__caption {
+  padding-inline: 2px;
 }
 
 @media (min-width: 992px) {
@@ -201,35 +213,14 @@ html.has-motion .ab-story__rail:not(.in-view)::before {
     column-gap: var(--col-gap);
   }
 
-  .ab-story__title {
+  .ab-story__aside {
     position: sticky;
     top: calc(var(--nav-h) + var(--space-xl));
     align-self: start;
+  }
+
+  .ab-story__title {
     max-width: 7em;
-  }
-}
-
-/* Then and now, side by side, set off from the story by a hairline. */
-.ab-story__photos {
-  display: grid;
-  gap: var(--space-xl);
-  margin-top: var(--block-gap);
-  padding-top: var(--space-xl);
-  border-top: 1px solid var(--line);
-}
-
-@media (min-width: 640px) {
-  .ab-story__photos {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: var(--space-lg);
-  }
-}
-
-/* Desktop: the pair sits under the reading column, kept close to the photos' native size. */
-@media (min-width: 992px) {
-  .ab-story__photos {
-    max-width: 1000px;
-    margin-left: auto;
   }
 }
 
@@ -247,15 +238,7 @@ html.has-motion .ab-story__rail:not(.in-view)::before {
   color: var(--muted);
 }
 
-.ab-slot__tag {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--accent-ink);
-}
-
-/* Empty slot: same frame, a quiet note and the monogram. No stand-in photo. */
+/* Picture placeholder: a neutral frame until a real photo is supplied. */
 .ab-slot__empty {
   display: grid;
   place-content: center;
@@ -270,15 +253,6 @@ html.has-motion .ab-story__rail:not(.in-view)::before {
 .ab-slot__mark {
   width: 28px;
   color: var(--line-strong);
-}
-
-.ab-slot__note {
-  max-width: 16em;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--muted);
 }
 
 /* ─── 3. What we believe ──────────────────────────────────────────────────── */
@@ -318,13 +292,13 @@ html.has-motion .ab-belief:not(.in-view)::before {
   font-size: clamp(2.25rem, 1.6rem + 2.4vw, 4rem);
   font-weight: 400;
   line-height: 0.9;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.04em;
   color: var(--c-gold);
 }
 
 .ab-belief__title {
   font-family: var(--font-display);
-  font-size: var(--hm-fs-h3);
+  font-size: var(--fs-title);
   font-weight: 500;
   line-height: 1.08;
   letter-spacing: -0.04em;
@@ -354,8 +328,8 @@ html.has-motion .ab-belief:not(.in-view)::before {
 
 /* The last belief is the shortest: it closes as a statement. */
 .ab-belief.is-last .ab-belief__title {
-  font-size: var(--hm-fs-h2);
-  letter-spacing: -0.05em;
+  font-size: var(--fs-h2);
+  letter-spacing: -0.04em;
   max-width: 11em;
 }
 
@@ -367,7 +341,7 @@ html.has-motion .ab-belief:not(.in-view)::before {
 .ab-belief.is-last .ab-belief__text {
   color: var(--ink);
   font-family: var(--font-display);
-  font-size: var(--hm-fs-statement);
+  font-size: var(--fs-statement);
   letter-spacing: -0.03em;
   line-height: 1.3;
 }
@@ -443,13 +417,13 @@ html.has-motion .ab-belief:not(.in-view)::before {
 .ab-diff__num {
   padding-top: 0.45em;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: var(--fs-label);
   letter-spacing: 0.06em;
   color: var(--accent-ink);
 }
 
 .ab-diff__point p {
-  font-size: var(--hm-fs-statement);
+  font-size: var(--fs-statement);
   line-height: 1.3;
   letter-spacing: -0.028em;
   color: var(--ink);
@@ -500,7 +474,7 @@ html.has-motion .ab-belief:not(.in-view)::before {
   border-top: 1px solid var(--line-strong);
   font-size: clamp(2.75rem, 1.2rem + 6.4vw, 7.5rem);
   line-height: 0.95;
-  letter-spacing: -0.06em;
+  letter-spacing: -0.045em;
 }
 
 .ab-diff__closing .serif {
@@ -549,14 +523,14 @@ html.has-motion .ab-values__list:not(.in-view)::before {
 .ab-value__num {
   margin-bottom: var(--space-lg);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: var(--fs-label);
   letter-spacing: 0.06em;
   color: var(--accent-ink);
 }
 
 .ab-value__word {
   font-family: var(--font-display);
-  font-size: var(--hm-fs-h3);
+  font-size: var(--fs-title);
   font-weight: 500;
   line-height: 1.1;
   letter-spacing: -0.04em;
@@ -639,7 +613,7 @@ html.has-motion .ab-values__list:not(.in-view)::before {
   justify-content: space-between;
   padding-bottom: var(--space-sm);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: var(--fs-label);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--muted);
@@ -675,7 +649,7 @@ html.has-motion .ab-cities:not(.in-view)::before {
 .ab-city__num,
 .ab-city__coords {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: var(--fs-label);
   letter-spacing: 0.05em;
   color: var(--muted);
   white-space: nowrap;
@@ -690,7 +664,7 @@ html.has-motion .ab-cities:not(.in-view)::before {
   font-size: clamp(1.75rem, 1.3rem + 1.8vw, 3rem);
   font-weight: 500;
   line-height: 1;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.04em;
   transition:
     color var(--t-med) var(--ease),
     transform var(--t-med) var(--ease);
