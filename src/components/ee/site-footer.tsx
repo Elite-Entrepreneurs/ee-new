@@ -1,5 +1,6 @@
 import type { SiteSettings } from '@/services/content';
-import { BrandMark } from './primitives';
+import { ArrowUp } from 'lucide-react';
+import { BrandMark, ICON_STROKE } from './primitives';
 
 /** Light footer: brand, navigation, social, contact, legal. */
 export function SiteFooter({ settings }: { settings: SiteSettings }) {
@@ -62,7 +63,8 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
             <a href="#top" className="footer__link">
-              Back to top ↑
+              Back to top
+              <ArrowUp className="footer__top-icon" size={14} aria-hidden="true" {...ICON_STROKE} />
             </a>
           </div>
         </div>

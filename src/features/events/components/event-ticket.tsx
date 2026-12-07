@@ -1,3 +1,4 @@
+import { ArrowIcon } from '@/components/ee/primitives';
 import type { NextUp } from '@/features/events/next-up';
 
 /**
@@ -8,7 +9,10 @@ export function EventTicket({ next, className }: { next: NextUp; className?: str
   const body = (
     <>
       <span className="ev-ticket__label">{next.label}</span>
-      <span className="ev-ticket__text">{next.text}</span>
+      <span className="ev-ticket__text">
+        {next.text}
+        {next.href ? <ArrowIcon external className="ev-ticket__icon" /> : null}
+      </span>
     </>
   );
   return next.href ? (

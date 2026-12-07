@@ -23,11 +23,7 @@ export function EventsHero({ content }: { content: EventsHeroContent }) {
     <section className="ev-hero" aria-labelledby="ev-hero-title">
       <div className="wrap">
         <div className="ev-hero__head">
-          <p className="pt-label" data-hero-item>
-            <span className="pt-label__dot" aria-hidden="true" />
-            {content.label}
-          </p>
-          <h1 id="ev-hero-title" className="hm-display ev-hero__title" data-hero-title>
+          <h1 id="ev-hero-title" className="hm-display hm-display--long ev-hero__title" data-hero-title>
             <HeadlineText headline={content.headline} />
           </h1>
           <div className="ev-hero__side" data-hero-item>

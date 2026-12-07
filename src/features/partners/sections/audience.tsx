@@ -10,7 +10,7 @@ export function PartnersAudience({ content }: { content: PartnersAudienceContent
   return (
     <section id="audience" className="section pt-aud" aria-labelledby="pt-aud-title" tabIndex={-1}>
       <div className="wrap">
-        <SectionIndex index={content.index} label={content.label} />
+        <SectionIndex index={content.index} label={content.label} heading={content.heading} />
 
         <div className="pt-aud__layout">
           <div className="pt-aud__head">

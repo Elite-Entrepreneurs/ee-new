@@ -17,13 +17,10 @@ export function EventsAfterFive({ content, next }: { content: EventsAfterFiveCon
       tabIndex={-1}
     >
       <div className="wrap">
-        <SectionIndex index={content.index} label={content.label} />
+        <SectionIndex index={content.index} label={content.label} heading={content.heading} />
 
         <div className="ev-five__figure">
           <Photo image={content.image} sizes="(min-width: 992px) 80vw, 92vw" parallax className="ev-five__photo" />
-          <div className="ev-five__inset" data-drift="-40">
-            <Photo image={content.inset} sizes="(min-width: 992px) 18vw, 40vw" reveal="clip" />
-          </div>
         </div>
 
         <div className="ev-five__grid">

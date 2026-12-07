@@ -93,7 +93,7 @@
   text-transform: uppercase;
 }
 
-/* Section index: "01 — Label" on a hairline with small corner ticks. */
+/* Section marker: a hairline with small corner ticks, with an optional short label. */
 .sx {
   position: relative;
   display: flex;
@@ -135,8 +135,10 @@
   color: var(--ink);
 }
 
-.sx__num {
-  color: var(--accent-ink);
+/* No label: just the ruled line, sitting closer to the heading. */
+.sx--bare {
+  min-height: 0;
+  padding-top: 0;
 }
 
 /* Inline photo pill inside a headline. */
@@ -406,6 +408,20 @@
   transition: background-size var(--t-med) var(--ease);
 }
 
+/* Touch screens: a 44px tap area around text links, drawn outside the link so the underline and
+   spacing stay exactly as they are. */
+@media (pointer: coarse) {
+  .tlink {
+    position: relative;
+  }
+
+  .tlink::before {
+    content: '';
+    position: absolute;
+    inset: -9px -4px;
+  }
+}
+
 .tlink:hover {
   background-size: 0% 1px;
   background-position: 100% 100%;
@@ -530,7 +546,7 @@
   gap: var(--space-xs);
   padding: 6px;
   border-radius: 999px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-control);
   background: var(--white);
   transition:
     border-color var(--t-fast) var(--ease),

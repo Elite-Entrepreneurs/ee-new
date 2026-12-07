@@ -6,6 +6,7 @@ import { InviteForm } from '@/features/invite/components/invite-form';
 import { PageMotion } from '@/lib/motion/page-motion';
 import { SmoothScroll } from '@/lib/motion/smooth-scroll';
 import { buildPageMetadata } from '@/lib/seo/metadata';
+import { getInviteIntegrations } from '@/services/invites/config';
 import { settingsForSubpage } from '@/lib/site-links';
 import { getInvitePage, getSiteSettings } from '@/services/content';
 
@@ -23,6 +24,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function InvitePage() {
   const [baseSettings, page] = await Promise.all([getSiteSettings(), getInvitePage()]);
   const settings = settingsForSubpage(baseSettings);
+  const integrations = getInviteIntegrations();
 
   return (
     <>
@@ -31,10 +33,6 @@ export default async function InvitePage() {
         <section className="iv" aria-labelledby="iv-title">
           <div className="wrap iv__grid">
             <div className="iv__head">
-              <p className="pt-label" data-hero-item>
-                <span className="pt-label__dot" aria-hidden="true" />
-                {page.label}
-              </p>
               <h1 id="iv-title" className="hm-display iv__title" data-hero-title>
                 <HeadlineText headline={page.headline} />
               </h1>
@@ -59,7 +57,11 @@ export default async function InvitePage() {
             </div>
 
             <div className="iv__panel" data-hero-item>
-              <InviteForm content={page.form} contactEmail={settings.contact.email} />
+              <InviteForm
+                content={page.form}
+                contactEmail={settings.contact.email}
+                accepting={Boolean(integrations.crm || integrations.slack)}
+              />
             </div>
           </div>
         </section>

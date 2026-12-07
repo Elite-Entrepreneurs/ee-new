@@ -2,7 +2,8 @@
 
 import Image from 'next/image';
 import { useState, type KeyboardEvent } from 'react';
-import { BrandMark, SlotText } from '@/components/ee/primitives';
+import { Quote } from 'lucide-react';
+import { BrandMark, ICON_STROKE, SlotText } from '@/components/ee/primitives';
 import { cn } from '@/lib/utils';
 import type { Testimonial } from '@/services/content';
 
@@ -65,13 +66,8 @@ export function TestimonialStage({ items }: { items: Testimonial[] }) {
       </div>
 
       <figure key={index} className="tst__body" aria-live="polite">
-        <svg viewBox="0 0 40 32" className="tst__mark" aria-hidden="true">
-          <path
-            d="M0 32V19.6C0 8.8 6.1 2.2 16.4 0l1.5 4.3C11.6 6.3 8.6 10.2 8.4 16h8v16H0Zm22 0V19.6C22 8.8 28.1 2.2 38.4 0l1.5 4.3C33.6 6.3 30.6 10.2 30.4 16h8v16H22Z"
-            fill="currentColor"
-          />
-        </svg>
-        <blockquote className="tst__quote">
+        <Quote className="tst__mark" aria-hidden="true" fill="currentColor" {...ICON_STROKE} />
+        <blockquote className={cn('tst__quote', active.quote.length > 160 && 'tst__quote--long')}>
           <p>
             <SlotText text={active.quote} />
           </p>

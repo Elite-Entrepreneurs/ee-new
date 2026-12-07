@@ -13,7 +13,7 @@ export function AboutStory({ content }: { content: AboutStoryContent }) {
   return (
     <section id="story" className="section ab-story" aria-labelledby="ab-story-title" tabIndex={-1}>
       <div className="wrap">
-        <SectionIndex index={content.index} label={content.label} />
+        <SectionIndex index={content.index} label={content.label} heading={content.heading} />
 
         <div className="ab-story__grid">
           <div className="ab-story__aside">

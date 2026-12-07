@@ -9,7 +9,7 @@ export function PartnersBenefits({ content, bookCall }: { content: PartnersBenef
   return (
     <section id="benefits" className="section pt-get" aria-labelledby="pt-get-title" tabIndex={-1}>
       <div className="wrap">
-        <SectionIndex index={content.index} label={content.label} />
+        <SectionIndex index={content.index} label={content.label} heading={content.heading} />
 
         <div className="pt-get__layout">
           <div className="pt-get__head">

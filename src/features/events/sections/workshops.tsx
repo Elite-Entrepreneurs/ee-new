@@ -12,7 +12,7 @@ export function EventsWorkshops({ content, next }: { content: EventsWorkshopsCon
   return (
     <section id="workshops" className="section ev-shop" aria-labelledby="ev-shop-title" tabIndex={-1}>
       <div className="wrap">
-        <SectionIndex index={content.index} label={content.label} />
+        <SectionIndex index={content.index} label={content.label} heading={content.heading} />
 
         <div className="ev-shop__grid">
           <div className="ev-shop__copy">

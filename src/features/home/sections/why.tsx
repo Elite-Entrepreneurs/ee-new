@@ -7,11 +7,11 @@ import type { WhyContent } from '@/services/content';
  * the argument, one idea per line. The short lines fill in word by word on scroll.
  */
 export function Why({ content }: { content: WhyContent }) {
-  const [main, inset] = content.images;
+  const [main] = content.images;
   return (
     <section id="about" className="section hm-why" aria-labelledby="why-title" tabIndex={-1}>
       <div className="wrap">
-        <SectionIndex index={content.index} label={content.label} />
+        <SectionIndex index={content.index} label={content.label} heading={content.heading} />
         <h2 id="why-title" className="hm-h2 hm-why__title" data-reveal="lines">
           {content.heading}
         </h2>
@@ -19,9 +19,6 @@ export function Why({ content }: { content: WhyContent }) {
         <div className="hm-why__grid">
           <div className="hm-why__media">
             <Photo image={main} sizes="(min-width: 992px) 38vw, 80vw" parallax className="hm-why__main" />
-            <div className="hm-why__inset" data-drift="32">
-              <Photo image={inset} sizes="(min-width: 992px) 20vw, 44vw" />
-            </div>
           </div>
 
           <div className="hm-why__body">

@@ -23,6 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function AboutPage() {
   const [baseSettings, page] = await Promise.all([getSiteSettings(), getAboutPage()]);
+  const valuesReady = !page.values.values.some((value) => /\[.*\]/.test(value.word + value.text));
   const settings = settingsForSubpage(baseSettings);
 
   return (
@@ -34,8 +35,9 @@ export default async function AboutPage() {
         <AboutStory content={page.story} />
         <AboutBeliefs content={page.beliefs} />
         <AboutDifferent content={page.different} />
-        <AboutValues content={page.values} />
-        <AboutNext content={page.next} />
+        {/* Values stay hidden until the real words replace the [placeholders]. */}
+        {valuesReady ? <AboutValues content={page.values} /> : null}
+        <AboutNext content={valuesReady ? page.next : { ...page.next, index: page.values.index }} />
         <AboutCta content={page.cta} />
       </main>
       <SiteFooter settings={settings} />

@@ -1,5 +1,6 @@
 'use client';
 
+import { ArrowIcon, CheckIcon } from '@/components/ee/primitives';
 import { standardSchemaResolver } from '@hookform/resolvers/standard-schema';
 import { useEffect, useId, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
@@ -81,9 +82,7 @@ export function NotifyForm({ copy }: { copy: PodcastNotifyContent }) {
     return (
       <p ref={doneRef} className="pc-form__done" role="status" tabIndex={-1}>
         <span className="pc-form__done-icon" aria-hidden="true">
-          <svg viewBox="0 0 16 16" width="16" height="16">
-            <path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-          </svg>
+          <CheckIcon size={16} />
         </span>
         {copy.successMessage}
       </p>
@@ -120,13 +119,7 @@ export function NotifyForm({ copy }: { copy: PodcastNotifyContent }) {
         />
         <button type="submit" className="pc-form__submit" disabled={sending}>
           <span>{sending ? copy.submittingLabel : copy.submitLabel}</span>
-          {sending ? (
-            <span className="pc-form__spinner" aria-hidden="true" />
-          ) : (
-            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-              <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.5" />
-            </svg>
-          )}
+          {sending ? <span className="pc-form__spinner" aria-hidden="true" /> : <ArrowIcon />}
         </button>
       </div>
 

@@ -12,7 +12,7 @@ export function AboutValues({ content }: { content: AboutValuesContent }) {
   return (
     <section id="values" className="section ab-values" aria-labelledby="ab-values-title" tabIndex={-1}>
       <div className="wrap">
-        <SectionIndex index={content.index} label={content.label} />
+        <SectionIndex index={content.index} label={content.label} heading={content.heading} />
         <h2 id="ab-values-title" className="hm-h2 hm-head" data-reveal="lines">
           {content.heading}
         </h2>

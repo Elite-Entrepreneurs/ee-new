@@ -7,11 +7,11 @@ import type { PartnersWhyContent } from '@/services/content';
  * rule that draws in, not as cards.
  */
 export function PartnersWhy({ content }: { content: PartnersWhyContent }) {
-  const [main, inset] = content.images;
+  const [main] = content.images;
   return (
     <section id="why" className="section pt-why" aria-labelledby="pt-why-title" tabIndex={-1}>
       <div className="wrap">
-        <SectionIndex index={content.index} label={content.label} />
+        <SectionIndex index={content.index} label={content.label} heading={content.heading} />
         <h2 id="pt-why-title" className="hm-h2 pt-why__title" data-reveal="lines">
           {content.heading}
         </h2>
@@ -30,9 +30,6 @@ export function PartnersWhy({ content }: { content: PartnersWhyContent }) {
 
           <div className="pt-why__media">
             <Photo image={main} sizes="(min-width: 992px) 34vw, 70vw" parallax className="pt-why__main" />
-            <div className="pt-why__inset" data-drift="28">
-              <Photo image={inset} sizes="(min-width: 992px) 18vw, 40vw" />
-            </div>
           </div>
         </div>
 

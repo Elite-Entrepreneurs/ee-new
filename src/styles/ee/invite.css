@@ -67,7 +67,7 @@
   font-family: var(--font-mono);
   font-size: var(--fs-label);
   letter-spacing: 0.06em;
-  color: var(--accent-ink);
+  color: var(--muted);
 }
 
 .iv__note {
@@ -111,7 +111,7 @@
   font-family: var(--font-mono);
   font-size: var(--fs-label);
   letter-spacing: 0.06em;
-  color: var(--accent-ink);
+  color: var(--muted);
   transform: translateY(-0.35em);
 }
 

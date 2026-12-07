@@ -13,10 +13,6 @@ export function AboutHero({ content }: { content: AboutHeroContent }) {
     <section className="ab-hero" aria-labelledby="ab-hero-title">
       <div className="wrap">
         <div className="ab-hero__head">
-          <p className="pt-label" data-hero-item>
-            <span className="pt-label__dot" aria-hidden="true" />
-            {content.label}
-          </p>
           <h1 id="ab-hero-title" className="hm-display ab-hero__title" data-hero-title>
             <HeadlineText headline={content.headline} />
           </h1>

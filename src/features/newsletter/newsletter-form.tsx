@@ -1,5 +1,6 @@
 'use client';
 
+import { ArrowIcon, CheckIcon } from '@/components/ee/primitives';
 import { standardSchemaResolver } from '@hookform/resolvers/standard-schema';
 import { useId, useMemo } from 'react';
 import { useForm } from 'react-hook-form';
@@ -38,9 +39,7 @@ export function NewsletterForm({ copy }: { copy: NewsletterCopy }) {
   if (isSubmitSuccessful) {
     return (
       <p className="nl__done" role="status">
-        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-          <path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-        </svg>
+        <CheckIcon size={16} />
         {copy.successMessage}
       </p>
     );
@@ -65,9 +64,7 @@ export function NewsletterForm({ copy }: { copy: NewsletterCopy }) {
         />
         <button type="submit" className="nl__submit" disabled={isSubmitting}>
           {copy.submitLabel}
-          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-            <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.5" />
-          </svg>
+          <ArrowIcon />
         </button>
       </div>
       {emailError ? (

@@ -2,17 +2,17 @@ import { BrandMark, ButtonLink, Photo, TextLink } from '@/components/ee/primitiv
 import type { AboutCtaContent } from '@/services/content';
 
 /**
- * Closing call to action on a warm panel: the line and both actions on the left, the empty
- * ballroom of an Elite venue on the right, waiting for the room to fill.
+ * Closing call to action on a warm panel: the line and both actions on the left, a full room
+ * at an Elite event on the right. Used to close the About page and, for founders, the homepage.
  */
-export function AboutCta({ content }: { content: AboutCtaContent }) {
+export function AboutCta({ content, id = 'ab-cta-title' }: { content: AboutCtaContent; id?: string }) {
   return (
-    <section className="ab-cta" aria-labelledby="ab-cta-title">
+    <section className="ab-cta" aria-labelledby={id}>
       <div className="wrap">
         <div className="ab-cta__panel on-beige">
           <div className="ab-cta__copy">
             <BrandMark className="ab-cta__mark" />
-            <h2 id="ab-cta-title" className="hm-h2 ab-cta__title" data-reveal="lines">
+            <h2 id={id} className="hm-h2 ab-cta__title" data-reveal="lines">
               {content.heading}
             </h2>
             <div className="ab-cta__actions" data-reveal="fade">

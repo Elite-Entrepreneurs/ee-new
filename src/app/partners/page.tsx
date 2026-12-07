@@ -14,6 +14,7 @@ import { PartnersWhy } from '@/features/partners/sections/why';
 import { PageMotion } from '@/lib/motion/page-motion';
 import { SmoothScroll } from '@/lib/motion/smooth-scroll';
 import { buildPageMetadata } from '@/lib/seo/metadata';
+import { getInquiryIntegrations } from '@/services/partners/config';
 import { settingsForSubpage } from '@/lib/site-links';
 import type { Link } from '@/services/content';
 import { getPartnersPage, getSiteSettings } from '@/services/content';
@@ -30,12 +31,14 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function PartnersPage() {
   const [baseSettings, page] = await Promise.all([getSiteSettings(), getPartnersPage()]);
   const settings = settingsForSubpage(baseSettings);
+  const integrations = getInquiryIntegrations();
 
-  // "Book a call" uses the configured scheduling link; until one is set, it leads to the form.
+  // "Book a call" uses the configured scheduling link. Until one is set, the button says what it
+  // actually does ("Send an inquiry") and leads to the form, and the duplicate text link is hidden.
   const booking: Link | null = siteConfig.partnerBookingUrl
     ? { label: page.bookCallLabel, href: siteConfig.partnerBookingUrl, external: true }
     : null;
-  const bookCall: Link = booking ?? { label: page.bookCallLabel, href: INQUIRY_HREF };
+  const bookCall: Link = booking ?? { label: 'Send an inquiry', href: INQUIRY_HREF };
 
   return (
     <>
@@ -50,7 +53,12 @@ export default async function PartnersPage() {
         <PartnersFounder content={page.founder} />
         <PartnersStories content={page.stories} />
         <PartnersPast content={page.pastPartners} />
-        <PartnersInquiry content={page.inquiry} bookCall={booking} contactEmail={settings.contact.email} />
+        <PartnersInquiry
+          content={page.inquiry}
+          bookCall={booking}
+          contactEmail={settings.contact.email}
+          accepting={Boolean(integrations.crm || integrations.slack)}
+        />
       </main>
       <SiteFooter settings={settings} />
       <SmoothScroll />

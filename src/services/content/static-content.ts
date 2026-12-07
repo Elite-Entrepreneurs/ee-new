@@ -254,10 +254,10 @@ const siteSettings: SiteSettings = {
         title: 'Explore',
         links: [
           { label: 'Events', href: ROUTES.events },
+          { label: 'Partners', href: ROUTES.partners },
           { label: 'About', href: ROUTES.about },
-          { label: 'Speakers', href: '#speakers' },
-          { label: 'Community', href: '#community' },
-          { label: 'Newsletter', href: '#newsletter' },
+          { label: 'Request an invite', href: ROUTES.invite },
+          { label: 'Newsletter', href: '/#newsletter' },
         ],
       },
       {
@@ -272,10 +272,7 @@ const siteSettings: SiteSettings = {
         title: 'Get involved',
         links: [
           { label: 'Apply to speak', href: `mailto:${CONTACT_EMAIL}?subject=Speaking%20at%20Elite%20Entrepreneurs` },
-          {
-            label: 'Partner with us',
-            href: `mailto:${CONTACT_EMAIL}?subject=Partnering%20with%20Elite%20Entrepreneurs`,
-          },
+          { label: 'Partner with us', href: ROUTES.partners },
           { label: 'General enquiries', href: `mailto:${CONTACT_EMAIL}` },
         ],
       },
@@ -482,6 +479,14 @@ const homePage: HomePageContent = {
     text: 'Conversations with entrepreneurs. New episodes soon on YouTube.',
     cta: { label: 'Subscribe on YouTube', href: LINKS.youtube, external: true },
     image: STOCK.podcast,
+  },
+
+  closing: {
+    heading: 'The best way to understand EE is to be in the room.',
+    primaryCta: { label: 'Request an invite', href: ROUTES.invite },
+    secondaryCta: { label: 'See what’s coming up', href: '#events' },
+    image: STOCK.mixer,
+    caption: 'An Elite Entrepreneurs rooftop mixer',
   },
 
   partnerBand: {
@@ -913,14 +918,8 @@ const aboutPage: AboutPageContent = {
     // Same targets as the site navigation: the homepage calendar and the Partners page.
     primaryCta: { label: 'See what’s coming up', href: '/#events' },
     secondaryCta: { label: 'Partner with us', href: ROUTES.partners },
-    image: img(
-      'event/venue-ballroom.jpg',
-      'The ballroom of the Omni King Edward hotel in Toronto, an Elite Entrepreneurs venue',
-      1800,
-      941,
-      '50% 55%',
-    ),
-    caption: 'Omni King Edward, Toronto',
+    image: STOCK.dinnerLaughing,
+    caption: 'An Elite Entrepreneurs mixer',
   },
 };
 
@@ -983,7 +982,10 @@ const eventsPage: EventsPageContent = {
     statement: 'One table. Fifteen people. One long dinner.',
     text: 'A curated group of founders. The right people in the right place, once a month.',
     detail: 'By application.',
-    cta: { label: 'Apply', href: siteConfig.fifteenApplyUrl ?? '', external: Boolean(siteConfig.fifteenApplyUrl) },
+    // Until The Fifteen has its own application form, the button leads to the invite request.
+    cta: siteConfig.fifteenApplyUrl
+      ? { label: 'Apply', href: siteConfig.fifteenApplyUrl, external: true }
+      : { label: 'Request an invite', href: ROUTES.invite },
     image: { ...STOCK.dinnerTable, focus: '50% 55%' },
     inset: STOCK.dinnerTalk,
     caption: 'Once a month · Fifteen seats',

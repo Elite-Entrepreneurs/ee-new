@@ -3,12 +3,10 @@ import { ArrowIcon, SectionIndex, TextLink } from '@/components/ee/primitives';
 import type { CalendarContent } from '@/services/content';
 import type { UpcomingEvent } from '@/services/events/luma';
 
-const pad = (n: number) => String(n).padStart(2, '0');
-
 function formatWhen(event: UpcomingEvent) {
   const start = new Date(event.startsAt);
+  const weekday = new Intl.DateTimeFormat('en-CA', { weekday: 'short', timeZone: event.timeZone }).format(start);
   const date = new Intl.DateTimeFormat('en-CA', {
-    weekday: 'short',
     month: 'short',
     day: 'numeric',
     timeZone: event.timeZone,
@@ -20,7 +18,7 @@ function formatWhen(event: UpcomingEvent) {
   })
     .format(start)
     .replace(/\s?([ap])\.?m\.?/i, (_, m: string) => ` ${m.toUpperCase()}M`);
-  return { date, time };
+  return { weekday, date, time };
 }
 
 /**
@@ -34,22 +32,23 @@ function cleanTitle(title: string): string {
 }
 
 /**
- * One upcoming event. Two halves split by the centre line: index chip and name on the left;
- * cover and detail pills on the right. Each part enters in turn as the row scrolls into view.
+ * One upcoming event. Two halves split by the centre line: the date leads, then the name, on
+ * the left; cover and detail pills on the right. Each part enters in turn as the row scrolls in.
  */
-function EventRow({ event, index }: { event: UpcomingEvent; index: number }) {
-  const { date, time } = formatWhen(event);
+function EventRow({ event }: { event: UpcomingEvent }) {
+  const { weekday, date, time } = formatWhen(event);
   const title = cleanTitle(event.title);
-  const tags = [date, time, event.place, event.soldOut ? 'Sold out' : event.price].filter((tag): tag is string =>
+  const tags = [time, event.place, event.soldOut ? 'Sold out' : event.price].filter((tag): tag is string =>
     Boolean(tag),
   );
 
   return (
     <li className="cal__row" data-stagger>
       <div className="cal__left">
-        <span className="cal__num" aria-hidden="true" data-stagger-item>
-          {pad(index + 1)}
-        </span>
+        <time className="cal__date" dateTime={event.startsAt} data-stagger-item>
+          <span className="cal__weekday">{weekday}</span>
+          <span className="cal__day">{date}</span>
+        </time>
         <h3 className="cal__title" data-stagger-item>
           <a href={event.href} className="cal__link" target="_blank" rel="noopener noreferrer">
             {title}
@@ -117,8 +116,8 @@ export function Calendar({
 
           {events.length > 0 ? (
             <ol className="cal__list">
-              {events.map((event, i) => (
-                <EventRow key={event.id} event={event} index={i} />
+              {events.map((event) => (
+                <EventRow key={event.id} event={event} />
               ))}
             </ol>
           ) : (

@@ -374,7 +374,7 @@ html:not(.has-motion) .ev-seats li {
   font-family: var(--font-mono);
   font-size: var(--fs-label);
   letter-spacing: 0.06em;
-  color: var(--accent-ink);
+  color: var(--muted);
   transform: translateY(-0.35em);
 }
 
@@ -415,8 +415,12 @@ html:not(.has-motion) .ev-seats li {
     transform var(--t-med) var(--ease);
 }
 
-.ev-ticket--link .ev-ticket__text::after {
-  content: ' ↗';
+.ev-ticket__icon {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-left: var(--space-2xs);
+  vertical-align: -1px;
   color: var(--accent-ink);
 }
 

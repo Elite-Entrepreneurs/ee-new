@@ -12,14 +12,11 @@ export function EventsFifteen({ content }: { content: EventsFifteenContent }) {
   return (
     <section id="the-fifteen" className="section ev-fifteen" aria-labelledby="ev-fifteen-title" tabIndex={-1}>
       <div className="wrap">
-        <SectionIndex index={content.index} label={content.label} />
+        <SectionIndex index={content.index} label={content.label} heading={content.heading} />
 
         <div className="ev-fifteen__grid">
           <figure className="ev-fifteen__figure">
             <Photo image={content.image} sizes="(min-width: 992px) 60vw, 92vw" parallax className="ev-fifteen__photo" />
-            <div className="ev-fifteen__inset" data-drift="-40">
-              <Photo image={content.inset} sizes="(min-width: 992px) 16vw, 36vw" reveal="clip" />
-            </div>
             <figcaption className="pt-caption">{content.caption}</figcaption>
           </figure>
 

@@ -7,11 +7,11 @@ import type { AboutDifferentContent } from '@/services/content';
  * section ends on "Amazing people. Having fun." set at display size across the band.
  */
 export function AboutDifferent({ content }: { content: AboutDifferentContent }) {
-  const [main, inset] = content.images;
+  const [main] = content.images;
   return (
     <section id="different" className="section ab-diff on-beige" aria-labelledby="ab-diff-title" tabIndex={-1}>
       <div className="wrap">
-        <SectionIndex index={content.index} label={content.label} />
+        <SectionIndex index={content.index} label={content.label} heading={content.heading} />
 
         <div className="ab-diff__grid">
           <div className="ab-diff__copy">
@@ -32,9 +32,6 @@ export function AboutDifferent({ content }: { content: AboutDifferentContent }) 
 
           <div className="ab-diff__media">
             <Photo image={main} sizes="(min-width: 992px) 30vw, 70vw" parallax className="ab-diff__main" />
-            <div className="ab-diff__inset" data-drift="24">
-              <Photo image={inset} sizes="(min-width: 992px) 16vw, 40vw" />
-            </div>
           </div>
         </div>
 

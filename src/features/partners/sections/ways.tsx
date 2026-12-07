@@ -19,7 +19,7 @@ export function PartnersWays({
   return (
     <section id="ways" className="section pt-ways" aria-labelledby="pt-ways-title" tabIndex={-1}>
       <div className="wrap">
-        <SectionIndex index={content.index} label={content.label} />
+        <SectionIndex index={content.index} label={content.label} heading={content.heading} />
         <h2 id="pt-ways-title" className="hm-h2 pt-ways__title" data-reveal="lines">
           {content.heading}
         </h2>
@@ -54,7 +54,9 @@ export function PartnersWays({
 
         <div className="pt-ways__cta" data-reveal="fade">
           <ButtonLink link={bookCall} />
-          <TextLink link={{ label: 'Or send an inquiry', href: inquiryHref }} />
+          {bookCall.href !== inquiryHref ? (
+            <TextLink link={{ label: 'Or send an inquiry', href: inquiryHref }} />
+          ) : null}
         </div>
       </div>
     </section>

@@ -43,6 +43,7 @@
   --line: #ddd0bf;
   --line-soft: #e9e0d4;
   --line-strong: var(--c-taupe);
+  --line-control: #9a7d60; /* form control edges: 3:1 or better on ivory and raised */
 
   /* Accent: brown */
   --accent: var(--c-brown);

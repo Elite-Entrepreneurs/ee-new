@@ -28,6 +28,12 @@
   letter-spacing: -0.045em;
 }
 
+/* A hero line that runs to a full sentence steps down, so it never fills a third of the screen. */
+.hm-display--long {
+  font-size: clamp(2.25rem, 1.2rem + 3.6vw, 4.5rem);
+  line-height: 1;
+}
+
 .hm-h2 {
   font-size: var(--fs-h2);
   line-height: 1.02;
@@ -231,7 +237,6 @@
 /* Tall photo with a smaller one overlapping its lower right corner. */
 .hm-why__media {
   position: relative;
-  padding-bottom: 14%;
 }
 
 @media (max-width: 991px) {
@@ -241,7 +246,7 @@
 }
 
 .hm-why__main {
-  width: 68%;
+  width: 100%;
   aspect-ratio: 4 / 5;
 }
 
@@ -278,8 +283,6 @@
 
 .hm-why__turn {
   text-wrap: balance;
-  padding-left: var(--space-lg);
-  border-left: 2px solid var(--c-gold);
   font-weight: 500;
 }
 
@@ -676,23 +679,33 @@ html.has-motion .hm-aud__col--not:not(.in-view) .hm-aud__strike {
 .cal__left {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  gap: var(--space-md);
+  gap: var(--space-lg);
   align-items: start;
 }
 
-.cal__num {
-  justify-self: start;
-  display: inline-grid;
-  place-items: center;
-  height: 28px;
-  padding-inline: 10px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: rgba(48, 40, 32, 0.05);
+/* The date leads each row: weekday as a small label, the day set large. */
+.cal__date {
+  display: grid;
+  gap: var(--space-2xs);
+  min-width: 5.5rem;
+}
+
+.cal__weekday {
   font-family: var(--font-mono);
   font-size: var(--fs-label);
-  letter-spacing: 0.04em;
-  color: var(--c-deep);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.cal__day {
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  color: var(--ink);
 }
 
 .cal__title {
@@ -846,8 +859,7 @@ html.has-motion .hm-aud__col--not:not(.in-view) .hm-aud__strike {
   }
 
   .cal__left {
-    grid-template-columns: 45% minmax(0, 1fr);
-    gap: 0;
+    gap: var(--space-xl);
   }
 
   .cal__title {
@@ -991,6 +1003,7 @@ html.has-motion .hm-aud__col--not:not(.in-view) .hm-aud__strike {
 
 .recap__disc svg {
   width: 30%;
+  height: auto;
   margin-left: 6%;
 }
 
@@ -1173,6 +1186,7 @@ html.has-motion .hm-aud__col--not:not(.in-view) .hm-aud__strike {
 
 .tst__mark {
   width: 34px;
+  height: 34px;
   color: var(--c-gold);
 }
 
@@ -1184,6 +1198,13 @@ html.has-motion .hm-aud__col--not:not(.in-view) .hm-aud__strike {
   line-height: 1.12;
   letter-spacing: -0.045em;
   text-wrap: pretty;
+}
+
+/* Long quotes step down a size so they read as a paragraph, not a wall of display type. */
+.tst__quote--long {
+  font-size: var(--fs-statement);
+  line-height: 1.25;
+  letter-spacing: -0.03em;
 }
 
 .tst__person {
@@ -1265,6 +1286,56 @@ html.has-motion .hm-aud__col--not:not(.in-view) .hm-aud__strike {
   font-family: var(--font-mono);
   font-size: var(--fs-label);
   letter-spacing: 0.06em;
+}
+
+/* Phones: the people come first as a row of faces, so a tap changes the quote right below it. */
+@media (max-width: 991px) {
+  .tst__portrait {
+    display: none;
+  }
+
+  .tst__people {
+    order: -1;
+    display: flex;
+    gap: var(--space-md);
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: var(--space-2xs);
+    margin: calc(-1 * var(--space-2xs));
+    border-top: 0;
+  }
+
+  .tst__people::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tst__pick {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: var(--space-xs);
+    width: auto;
+    min-width: 64px;
+    padding: 0;
+    border-bottom: 0;
+    text-align: center;
+  }
+
+  .tst__pick.is-active {
+    padding-left: 0;
+  }
+
+  .tst__avatar {
+    width: 52px;
+  }
+
+  .tst__pick-name {
+    font-size: var(--fs-small);
+    white-space: nowrap;
+  }
+
+  .tst__pick-num {
+    display: none;
+  }
 }
 
 @media (min-width: 992px) {

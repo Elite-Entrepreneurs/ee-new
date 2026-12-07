@@ -386,7 +386,7 @@ html.has-motion .ab-belief:not(.in-view)::before {
 
 .ab-belief.is-last .ab-belief__title,
 .ab-belief.is-last .ab-belief__num {
-  color: var(--c-brown);
+  color: var(--muted);
 }
 
 .ab-belief.is-last .ab-belief__text {
@@ -470,7 +470,7 @@ html.has-motion .ab-belief:not(.in-view)::before {
   font-family: var(--font-mono);
   font-size: var(--fs-label);
   letter-spacing: 0.06em;
-  color: var(--accent-ink);
+  color: var(--muted);
 }
 
 .ab-diff__point p {
@@ -484,12 +484,11 @@ html.has-motion .ab-belief:not(.in-view)::before {
 /* Two stills, offset: a larger one right, a smaller one cut into its lower left. */
 .ab-diff__media {
   position: relative;
-  padding-bottom: 14%;
   max-width: 560px;
 }
 
 .ab-diff__main {
-  width: 78%;
+  width: 100%;
   margin-left: auto;
   aspect-ratio: 4 / 5;
 }
@@ -576,7 +575,7 @@ html.has-motion .ab-values__list:not(.in-view)::before {
   font-family: var(--font-mono);
   font-size: var(--fs-label);
   letter-spacing: 0.06em;
-  color: var(--accent-ink);
+  color: var(--muted);
 }
 
 .ab-value__word {
@@ -656,7 +655,7 @@ html.has-motion .ab-values__list:not(.in-view)::before {
 }
 
 .ab-next__line + .ab-next__line {
-  color: var(--c-brown);
+  color: var(--ink);
 }
 
 .ab-next__list-label {
@@ -707,7 +706,7 @@ html.has-motion .ab-cities:not(.in-view)::before {
 }
 
 .ab-city__num {
-  color: var(--accent-ink);
+  color: var(--muted);
 }
 
 .ab-city__name {

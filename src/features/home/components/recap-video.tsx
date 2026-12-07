@@ -1,5 +1,7 @@
 'use client';
 
+import { Play } from 'lucide-react';
+import { ICON_STROKE } from '@/components/ee/primitives';
 import Image from 'next/image';
 import { useState } from 'react';
 import type { GalleryContent } from '@/services/content';
@@ -31,9 +33,7 @@ export function RecapVideo({ video }: { video: GalleryContent['video'] }) {
           />
           <button type="button" className="recap__play" onClick={() => setPlaying(true)} aria-label={video.playLabel}>
             <span className="recap__disc" aria-hidden="true">
-              <svg viewBox="0 0 24 24">
-                <path d="M9 6.5v11l9-5.5-9-5.5Z" fill="currentColor" />
-              </svg>
+              <Play fill="currentColor" {...ICON_STROKE} />
             </span>
           </button>
         </>

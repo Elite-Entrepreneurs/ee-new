@@ -259,7 +259,7 @@ html.has-motion .pt-facts:not(.in-view)::before {
   font-size: var(--fs-label);
   letter-spacing: 0.04em;
   line-height: 1;
-  color: var(--accent-ink);
+  color: var(--muted);
 }
 
 .pt-roles__title {
@@ -350,8 +350,7 @@ html.has-motion .pt-facts:not(.in-view)::before {
 .pt-why__body {
   display: grid;
   gap: var(--space-xl);
-  align-content: end;
-  padding-bottom: 12%;
+  align-content: start;
   max-width: 34rem;
 }
 
@@ -366,8 +365,6 @@ html.has-motion .pt-facts:not(.in-view)::before {
 }
 
 .pt-why__text {
-  padding-left: var(--space-lg);
-  border-left: 2px solid var(--c-gold);
   font-size: var(--fs-lead);
   line-height: 1.6;
   color: var(--ink-soft);
@@ -377,11 +374,10 @@ html.has-motion .pt-facts:not(.in-view)::before {
 /* Tall photo with a smaller one cut into its lower left corner. */
 .pt-why__media {
   position: relative;
-  padding-bottom: 12%;
 }
 
 .pt-why__main {
-  width: 72%;
+  width: 100%;
   margin-left: auto;
   aspect-ratio: 4 / 5;
 }
@@ -447,7 +443,7 @@ html.has-motion .pt-reasons:not(.in-view)::before {
   font-family: var(--font-mono);
   font-size: var(--fs-label);
   letter-spacing: 0.06em;
-  color: var(--accent-ink);
+  color: var(--muted);
   margin-bottom: var(--space-sm);
 }
 
@@ -526,7 +522,7 @@ html.has-motion .pt-reasons:not(.in-view)::before {
   font-family: var(--font-mono);
   font-size: var(--fs-label);
   letter-spacing: 0.06em;
-  color: var(--accent-ink);
+  color: var(--muted);
 }
 
 .pt-get__lead {
@@ -610,7 +606,7 @@ html.has-motion .pt-reasons:not(.in-view)::before {
   font-family: var(--font-mono);
   font-size: var(--fs-label);
   letter-spacing: 0.06em;
-  color: var(--accent-ink);
+  color: var(--muted);
 }
 
 .pt-way__title {
@@ -927,7 +923,25 @@ html.has-motion .pt-reasons:not(.in-view)::before {
 
 .ps__tab-num {
   font-size: var(--fs-label);
-  color: var(--accent-ink);
+  color: var(--muted);
+}
+
+/* Phones: three equal tabs that always fit, so no partner is cut off. */
+@media (max-width: 639px) {
+  .ps__tab {
+    flex: 1 1 0;
+    justify-content: center;
+    padding-inline: var(--space-xs);
+  }
+
+  .ps__tab::after {
+    left: var(--space-xs);
+    right: var(--space-xs);
+  }
+
+  .ps__tab-num {
+    display: none;
+  }
 }
 
 .ps__panel:focus-visible {
@@ -1176,6 +1190,31 @@ html.has-motion .pt-reasons:not(.in-view)::before {
   color: var(--muted);
 }
 
+/* Shown above the first field while the form has nowhere to send to. Plain text on the panel,
+   ruled off from the fields, so no box sits inside the form's card. */
+.fm-closed {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: flex-start;
+  padding-bottom: var(--space-lg);
+  border-bottom: 1px solid var(--line);
+  font-size: var(--fs-small);
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.fm-closed__icon {
+  flex: none;
+  margin-top: 2px;
+  color: var(--muted);
+}
+
+.fm-closed .tlink {
+  font-size: inherit;
+  font-weight: 500;
+  color: var(--ink);
+}
+
 .fm-grid {
   display: grid;
   gap: var(--space-lg);
@@ -1211,6 +1250,12 @@ html.has-motion .pt-reasons:not(.in-view)::before {
   color: var(--c-brown);
 }
 
+/* In a chip group, the hint ("Choose up to 3") sits on its own line under the question. */
+.fm-set .fm-optional {
+  display: block;
+  margin: var(--space-2xs) 0 0;
+}
+
 .fm-optional {
   margin-left: 6px;
   font-weight: 400;
@@ -1222,7 +1267,7 @@ html.has-motion .pt-reasons:not(.in-view)::before {
   min-height: 52px;
   padding: 14px var(--space-md);
   border-radius: var(--r-sm);
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-control);
   background: var(--bg);
   font: inherit;
   font-size: var(--fs-body); /* 16px: no zoom on iOS focus */
@@ -1235,7 +1280,7 @@ html.has-motion .pt-reasons:not(.in-view)::before {
 }
 
 .fm-input:hover {
-  border-color: var(--line-strong);
+  border-color: var(--c-deep);
 }
 
 .fm-input:focus {
@@ -1325,7 +1370,7 @@ html.has-motion .pt-reasons:not(.in-view)::before {
   min-height: 44px;
   padding: 0 18px;
   border-radius: 999px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-control);
   background: var(--bg);
   font-size: var(--fs-ui);
   color: var(--ink-soft);
@@ -1345,7 +1390,7 @@ html.has-motion .pt-reasons:not(.in-view)::before {
   width: 14px;
   height: 14px;
   border-radius: 4px;
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--line-control);
   background: var(--white) center / 10px no-repeat;
   flex: none;
   transition:
@@ -1354,7 +1399,7 @@ html.has-motion .pt-reasons:not(.in-view)::before {
 }
 
 .fm-chip:hover span {
-  border-color: var(--line-strong);
+  border-color: var(--c-deep);
 }
 
 .fm-chip input:checked + span {
@@ -1531,7 +1576,7 @@ html.has-motion .pt-reasons:not(.in-view)::before {
   font-family: var(--font-mono);
   font-size: var(--fs-label);
   letter-spacing: 0.06em;
-  color: var(--accent-ink);
+  color: var(--muted);
   transform: translateY(-0.35em);
 }
 

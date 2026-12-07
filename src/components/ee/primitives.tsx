@@ -1,3 +1,4 @@
+import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
 import Image from 'next/image';
 import type { ComponentPropsWithoutRef, ReactNode } from 'react';
 import type { Headline, ImageAsset, Link } from '@/services/content';
@@ -8,23 +9,19 @@ import { cn } from '@/lib/utils';
  * attached by `PageMotion` through `data-*` hooks, so nothing here ships client JS.
  */
 
+/**
+ * Every icon on the site comes from Lucide with one line weight: 1.5px at any size
+ * (`absoluteStrokeWidth`), so icons sized to small text and large chips read as one set.
+ */
+export const ICON_STROKE = { strokeWidth: 1.5, absoluteStrokeWidth: true } as const;
+
 export function ArrowIcon({ className, external }: { className?: string; external?: boolean }) {
-  return (
-    <svg viewBox="0 0 16 16" className={cn('btn__icon', className)} aria-hidden="true">
-      {external ? (
-        <path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-      ) : (
-        <path
-          d="M3 8h10M9 4l4 4-4 4"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      )}
-    </svg>
-  );
+  const Icon = external ? ArrowUpRight : ArrowRight;
+  return <Icon className={cn('btn__icon', className)} aria-hidden="true" {...ICON_STROKE} />;
+}
+
+export function CheckIcon({ className, size = 18 }: { className?: string; size?: number }) {
+  return <Check className={className} size={size} aria-hidden="true" {...ICON_STROKE} />;
 }
 
 const externalProps = (link: Link) =>
@@ -92,14 +89,34 @@ export function Eyebrow({ children, className }: { children: ReactNode; classNam
   return <p className={cn('eyebrow', className)}>{children}</p>;
 }
 
-/** Numbered section marker on a hairline with corner ticks, e.g. "01 About Elite". */
-export function SectionIndex({ index, label, aside }: { index: string; label?: string; aside?: ReactNode }) {
+const sameWords = (a: string, b: string) => {
+  const norm = (t: string) =>
+    t
+      .toLowerCase()
+      .replace(/[^\p{L}\p{N}]+/gu, ' ')
+      .trim();
+  return norm(a) === norm(b);
+};
+
+/**
+ * Section marker: a hairline with corner ticks, and a short label when it adds something the
+ * heading doesn't say. Labels that only repeat the heading are dropped. The section number is
+ * kept in content (`index`) for ordering but not shown: it carried no meaning for the reader.
+ */
+export function SectionIndex({
+  label,
+  heading,
+  aside,
+}: {
+  index?: string;
+  label?: string;
+  heading?: string;
+  aside?: ReactNode;
+}) {
+  const shown = label && !(heading && sameWords(label, heading)) ? label : undefined;
   return (
-    <div className="sx" data-reveal="fade">
-      <p className="sx__label">
-        <span className="sx__num">{index}</span>
-        {label}
-      </p>
+    <div className={cn('sx', !shown && !aside && 'sx--bare')} data-reveal="fade">
+      {shown ? <p className="sx__label">{shown}</p> : null}
       {aside ? <div className="sx__aside">{aside}</div> : null}
     </div>
   );

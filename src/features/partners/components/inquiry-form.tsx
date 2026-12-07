@@ -3,7 +3,8 @@
 import { standardSchemaResolver } from '@hookform/resolvers/standard-schema';
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { useForm, type FieldError, type UseFormRegisterReturn } from 'react-hook-form';
-import { ButtonLink, SlotText } from '@/components/ee/primitives';
+import { Mail } from 'lucide-react';
+import { ArrowIcon, ButtonLink, CheckIcon, ICON_STROKE, SlotText } from '@/components/ee/primitives';
 import {
   AUDIENCE_LABELS,
   AUDIENCE_OPTIONS,
@@ -104,6 +105,8 @@ function Chips<K extends string>({
     <fieldset className={cn('fm-span fm-set', error?.message && 'is-invalid')} aria-describedby={describedBy}>
       <legend className="fm-label">
         {legend}
+        {/* Word joiner: the asterisk never wraps away from the question. */}
+        {required ? '\u2060' : null}
         {required ? (
           <span className="fm-req" aria-hidden="true">
             *
@@ -163,10 +166,13 @@ export function InquiryForm({
   content,
   bookCall,
   contactEmail,
+  accepting = true,
 }: {
   content: InquiryContent;
   bookCall: Link | null;
   contactEmail: string;
+  /** False while no destination is configured: the email path is shown before the first field. */
+  accepting?: boolean;
 }) {
   const uid = useId();
   const id = (name: string) => `${uid}-${name}`;
@@ -247,9 +253,7 @@ export function InquiryForm({
     return (
       <div ref={doneRef} className="fm-done" role="status" tabIndex={-1}>
         <span className="fm-done__icon" aria-hidden="true">
-          <svg viewBox="0 0 16 16" width="18" height="18">
-            <path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-          </svg>
+          <CheckIcon />
         </span>
         <p className="fm-done__title">
           <SlotText text={content.successMessage} />
@@ -300,6 +304,18 @@ export function InquiryForm({
       aria-busy={busy}
       aria-labelledby="pt-inq-title"
     >
+      {accepting ? null : (
+        <p className="fm-closed" role="note">
+          <Mail className="fm-closed__icon" size={16} aria-hidden="true" {...ICON_STROKE} />
+          <span>
+            We’re not taking requests through this form just yet. Email us at{' '}
+            <a className="tlink" href={`mailto:${contactEmail}?subject=Partnering%20with%20Elite%20Entrepreneurs`}>
+              {contactEmail}
+            </a>{' '}
+            and we’ll get back to you.
+          </span>
+        </p>
+      )}
       <p className="fm-note">
         Fields marked <span aria-hidden="true">*</span>
         <span className="sr-only">with an asterisk</span> are required.
@@ -457,20 +473,7 @@ export function InquiryForm({
         <button type="submit" className="btn btn--primary fm-submit" disabled={busy} aria-disabled={busy}>
           <span className="btn__label">{busy ? 'Sending…' : content.submitLabel}</span>
           <span className="btn__chip" aria-hidden="true">
-            {busy ? (
-              <span className="fm-spinner" />
-            ) : (
-              <svg viewBox="0 0 16 16" className="btn__icon">
-                <path
-                  d="M3 8h10M9 4l4 4-4 4"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            )}
+            {busy ? <span className="fm-spinner" /> : <ArrowIcon />}
           </span>
         </button>
       </div>

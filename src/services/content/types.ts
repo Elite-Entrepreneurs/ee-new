@@ -213,6 +213,8 @@ export interface HomePageContent {
   gallery: GalleryContent;
   testimonials: TestimonialsContent;
   podcast: PodcastContent;
+  /** Closing invitation for founders, after the testimonials. */
+  closing: AboutCtaContent;
   partnerBand: PartnerBandContent;
   newsletter: NewsletterSectionContent;
 }

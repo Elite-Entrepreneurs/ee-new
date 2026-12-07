@@ -104,7 +104,8 @@ The look is settled. Work on this site refines it (spacing, type, states, polish
 - Big, tight Inter Tight headlines; Geist for reading; Geist Mono for small uppercase labels.
 - Real event photography in softly rounded frames, often overlapped.
 - Soft, inviting components: pill buttons, round arrow chips, gentle motion.
-- Hairlines and section index rails instead of boxes.
+- Hairlines and section rails instead of boxes.
+- One icon set: Lucide, 1.5px line at every size, only where it helps scanning.
 
 ## Colors
 
@@ -158,7 +159,7 @@ Mostly flat: depth comes from tonal bands (ivory, ivory band, stone, raised) and
 
 ## Shapes
 
-Softly rounded photo frames (16 to 24px), pill buttons, tags and nav, round arrow chips. Section index rails are a hairline with small tick marks at each end.
+Softly rounded photo frames (16 to 24px), pill buttons, tags and nav, round arrow chips. Section rails are a hairline with small tick marks at each end, carrying a short mono label only when it adds something the heading does not say (never a section number, never a repeat of the heading). Page heroes open straight on the headline, with no tag above it. The overlapping inset photo is kept for a few signature moments (home hero, Sidequests, About story), not every section.
 
 ## Components
 
@@ -173,7 +174,10 @@ Softly rounded photo frames (16 to 24px), pill buttons, tags and nav, round arro
 - Partner quote card: Raised, 16px radius, tighter padding (32 to 48px) than form panels so the quote leads. No card ever sits inside another card.
 
 ### Inputs / Fields
-- 52px tall, 10px radius, hairline border on the ivory ground; focus turns the border Accent Brown, lifts to Raised, and adds a soft brown ring. Errors use a deep red border and message.
+- 52px tall, 10px radius, a `--line-control` border (#9a7d60, 3:1 or better on ivory and raised) on the ivory ground; focus turns the border Accent Brown, lifts to Raised, and adds a soft brown ring. Errors use a deep red border and message.
+
+### Icons
+- Lucide only (`lucide-react`), through `ArrowIcon`, `CheckIcon` and `ICON_STROKE` in `src/components/ee/primitives.tsx`: 1.5px absolute stroke, sized to the text beside it. No emoji, no typed glyph arrows.
 
 ### Navigation
 - A floating raised pill, links centered, Request an Invite on the right. Hides on scroll down, returns on scroll up; becomes a full menu on mobile.

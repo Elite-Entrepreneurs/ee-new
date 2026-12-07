@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { SiteFooter } from '@/components/ee/site-footer';
 import { SiteNav } from '@/components/ee/site-nav';
+import { AboutCta } from '@/features/about/sections/cta';
 import { Audience } from '@/features/home/sections/audience';
 import { Calendar } from '@/features/home/sections/calendar';
 import { Gallery } from '@/features/home/sections/gallery';
@@ -42,6 +43,7 @@ export default async function HomePage() {
         <Calendar content={home.calendar} events={events} />
         <Gallery content={home.gallery} />
         <Testimonials content={home.testimonials} />
+        <AboutCta content={home.closing} id="hm-closing-title" />
         <PartnerBand content={home.partnerBand} />
         <Newsletter content={home.newsletter} copy={settings.newsletter} />
       </main>

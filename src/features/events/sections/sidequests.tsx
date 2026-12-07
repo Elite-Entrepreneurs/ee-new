@@ -18,7 +18,7 @@ export function EventsSidequests({ content, next }: { content: EventsSidequestsC
       tabIndex={-1}
     >
       <div className="wrap">
-        <SectionIndex index={content.index} label={content.label} />
+        <SectionIndex index={content.index} label={content.label} heading={content.heading} />
 
         <div className="ev-quests__grid">
           <div className="ev-quests__copy">

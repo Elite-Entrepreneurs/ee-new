@@ -68,11 +68,13 @@ export function PageMotion() {
 
       // Statement: words fill from grey to ink while the paragraph crosses the viewport.
       gsap.utils.toArray<HTMLElement>('[data-reveal="words"]').forEach((el) => {
-        const split = new SplitText(el, { type: 'words' });
+        // aria: 'none' keeps the words as ordinary text for screen readers. The default puts an
+        // aria-label on the <p>, which paragraphs may not carry, and hides every word.
+        const split = new SplitText(el, { type: 'words', aria: 'none' });
         splits.push(split);
         gsap.fromTo(
           split.words,
-          { color: '#cdbfae' } /* light taupe, before the words fill in */,
+          { color: '#735c47' } /* warm brown at 4.5:1 or better: readable before the words fill in to ink */,
           {
             color: (i, target: Element) => getComputedStyle(target.parentElement ?? el).color,
             ease: 'none',

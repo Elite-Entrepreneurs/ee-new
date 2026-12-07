@@ -21,10 +21,6 @@ export function PartnersHero({
   return (
     <section className="pt-hero" aria-labelledby="pt-hero-title">
       <div className="wrap">
-        <p className="pt-label" data-hero-item>
-          <span className="pt-label__dot" aria-hidden="true" />
-          {content.label}
-        </p>
         <h1 id="pt-hero-title" className="hm-display pt-hero__title" data-hero-title>
           <HeadlineText headline={content.headline} />
         </h1>
@@ -36,7 +32,9 @@ export function PartnersHero({
             </p>
             <div className="pt-hero__ctas" data-hero-item>
               <ButtonLink link={bookCall} />
-              <TextLink link={{ label: 'Send an inquiry', href: inquiryHref }} />
+              {bookCall.href !== inquiryHref ? (
+                <TextLink link={{ label: 'Send an inquiry', href: inquiryHref }} />
+              ) : null}
             </div>
           </div>
 

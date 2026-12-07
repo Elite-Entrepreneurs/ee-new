@@ -1,5 +1,7 @@
 'use client';
 
+import { Mail } from 'lucide-react';
+import { ArrowIcon, CheckIcon, ICON_STROKE } from '@/components/ee/primitives';
 import { standardSchemaResolver } from '@hookform/resolvers/standard-schema';
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { useForm, type FieldError, type UseFormRegisterReturn } from 'react-hook-form';
@@ -105,6 +107,8 @@ function Chips<K extends string>({
     <fieldset className={cn('fm-span fm-set', error?.message && 'is-invalid')} aria-describedby={describedBy}>
       <legend className="fm-label">
         {legend}
+        {/* Word joiner: the asterisk never wraps away from the question. */}
+        {required ? '\u2060' : null}
         {required ? (
           <span className="fm-req" aria-hidden="true">
             *
@@ -154,7 +158,16 @@ function Group({ index, title, children }: { index: string; title: string; child
  * disabled while a request is in flight, and every attempt from this form carries the same
  * submission id, which the server de-duplicates.
  */
-export function InviteForm({ content, contactEmail }: { content: InvitePageContent['form']; contactEmail: string }) {
+export function InviteForm({
+  content,
+  contactEmail,
+  accepting = true,
+}: {
+  content: InvitePageContent['form'];
+  contactEmail: string;
+  /** False while no destination is configured: the email path is shown before the first field. */
+  accepting?: boolean;
+}) {
   const uid = useId();
   const id = (name: string) => `${uid}-${name}`;
   const submissionId = useRef<string | null>(null);
@@ -241,9 +254,7 @@ export function InviteForm({ content, contactEmail }: { content: InvitePageConte
     return (
       <div ref={doneRef} className="fm-done" role="status" tabIndex={-1}>
         <span className="fm-done__icon" aria-hidden="true">
-          <svg viewBox="0 0 16 16" width="18" height="18">
-            <path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-          </svg>
+          <CheckIcon />
         </span>
         <p className="fm-done__title">{content.successTitle}</p>
         <p className="fm-done__text">{content.successText}</p>
@@ -279,6 +290,18 @@ export function InviteForm({ content, contactEmail }: { content: InvitePageConte
       aria-busy={busy}
       aria-labelledby="iv-title"
     >
+      {accepting ? null : (
+        <p className="fm-closed" role="note">
+          <Mail className="fm-closed__icon" size={16} aria-hidden="true" {...ICON_STROKE} />
+          <span>
+            We’re not taking requests through this form just yet. Email us at{' '}
+            <a className="tlink" href={`mailto:${contactEmail}?subject=Invite%20request`}>
+              {contactEmail}
+            </a>{' '}
+            and we’ll get back to you.
+          </span>
+        </p>
+      )}
       <p className="fm-note">
         Fields marked <span aria-hidden="true">*</span>
         <span className="sr-only">with an asterisk</span> are required.
@@ -475,20 +498,7 @@ export function InviteForm({ content, contactEmail }: { content: InvitePageConte
         <button type="submit" className="btn btn--primary fm-submit" disabled={busy} aria-disabled={busy}>
           <span className="btn__label">{busy ? 'Sending…' : content.submitLabel}</span>
           <span className="btn__chip" aria-hidden="true">
-            {busy ? (
-              <span className="fm-spinner" />
-            ) : (
-              <svg viewBox="0 0 16 16" className="btn__icon">
-                <path
-                  d="M3 8h10M9 4l4 4-4 4"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            )}
+            {busy ? <span className="fm-spinner" /> : <ArrowIcon />}
           </span>
         </button>
       </div>

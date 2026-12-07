@@ -6,7 +6,7 @@ import type { Brand, ContactInfo, Navigation } from '@/services/content';
 import { gsap } from '@/lib/motion/gsap';
 import { getLenis } from '@/lib/motion/smooth-scroll';
 import { cn } from '@/lib/utils';
-import { BrandMark, ButtonLink } from './primitives';
+import { ArrowIcon, BrandMark, ButtonLink } from './primitives';
 
 /**
  * Sticky light navigation. Sits flush on the page at the top, gains a hairline border and a
@@ -215,15 +215,7 @@ export function SiteNav({
                 <li key={link.href} data-menu-item>
                   <a href={link.href} className="menu__link" onClick={() => close(false)}>
                     {link.label}
-                    <svg viewBox="0 0 16 16" aria-hidden="true">
-                      <path
-                        d="M3 8h10M9 4l4 4-4 4"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                        strokeLinecap="round"
-                      />
-                    </svg>
+                    <ArrowIcon />
                   </a>
                 </li>
               ))}

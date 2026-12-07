@@ -358,6 +358,15 @@
   color: var(--accent-ink);
 }
 
+/* Touch screens: a 44px tap area around each footer link, without changing the spacing. */
+@media (pointer: coarse) {
+  .footer__link {
+    display: inline-block;
+    padding-block: 12px;
+    margin-block: -12px;
+  }
+}
+
 .footer__email {
   overflow-wrap: anywhere;
 }
@@ -402,4 +411,10 @@
 .footer__legal-links {
   display: flex;
   gap: var(--space-lg);
+}
+
+.footer__top-icon {
+  display: inline-block;
+  margin-left: var(--space-2xs);
+  vertical-align: -2px;
 }
