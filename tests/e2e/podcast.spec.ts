@@ -31,9 +31,9 @@ test.describe('podcast page', () => {
     await expect(page.getByRole('navigation', { name: 'Listen on' })).toHaveCount(0);
   });
 
-  test('marks Podcast as the current page and the hero button reaches the sign-up', async ({ page }) => {
+  test('the hero button reaches the sign-up', async ({ page }) => {
     await page.goto('/podcast');
-    await expect(page.locator('.nav__links a[aria-current="page"]')).toHaveText('Podcast');
+    // Podcast is hidden from the menu until launch (static-content.ts), so no current-page link.
     await page.locator('.pc-hero').getByRole('link', { name: 'Keep me posted' }).click();
     await expect(page.locator('#stay-tuned')).toBeInViewport();
   });

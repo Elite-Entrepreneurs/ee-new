@@ -18,6 +18,9 @@ export default defineConfig([
     'build/**',
     'next-env.d.ts',
     '.reference/**',
+    // Agent and design tooling (Claude skills, Impeccable), not app code.
+    '.claude/**',
+    '.impeccable/**',
     'playwright-report/**',
     'test-results/**',
   ]),

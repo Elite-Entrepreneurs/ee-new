@@ -36,11 +36,15 @@ test.describe('homepage interactions', () => {
     const context = await browser.newContext({ reducedMotion: 'reduce', baseURL });
     const page = await context.newPage();
     await page.goto('/');
-    // Never scrolled into view, yet already in its final state.
-    await expect(page.locator('[data-reveal="fade"]').last()).toHaveCSS('opacity', '1');
+    // Below the fold a block only fades (opacity, no travel) once it is scrolled to.
+    const fade = page.locator('[data-reveal="fade"]').last();
+    await fade.scrollIntoViewIfNeeded();
+    await expect(fade).toHaveCSS('opacity', '1');
     await expect(page.locator('[data-reveal="mask"]').last()).toHaveCSS('clip-path', 'none');
-    await expect(page.locator('[data-count]').nth(1)).toHaveText('1,000+');
     await expect(page.locator('[data-hero-title]')).toHaveCSS('opacity', '1');
+    // Counters (now on the Partners hero) show their final value at once.
+    await page.goto('/partners');
+    await expect(page.locator('[data-count]').filter({ hasText: '1,000' })).toHaveText('1,000+');
     await context.close();
   });
 

@@ -13,8 +13,8 @@ const chip = (form: Locator, text: string) =>
 /** Fills every required field of the partnership inquiry form with test values. */
 async function fillInquiry(page: Page) {
   const form = page.locator('#inquiry form');
-  await form.getByLabel('Name', { exact: true }).fill('Test Person');
-  await form.getByLabel('Company', { exact: true }).fill('Test Co');
+  await form.getByRole('textbox', { name: 'Name', exact: true }).fill('Test Person');
+  await form.getByRole('textbox', { name: 'Company', exact: true }).fill('Test Co');
   await form.getByLabel('Role').fill('Head of Growth');
   await form.getByLabel('Work email').fill('test@example.test');
   await form.getByRole('textbox', { name: 'LinkedIn' }).fill('linkedin.com/in/testperson');
@@ -86,7 +86,7 @@ test.describe('partners page', () => {
     await page.goto('/partners');
     await page.locator('#inquiry').getByRole('button', { name: 'Send inquiry' }).click();
     await expect(page.locator('#inquiry .fm-error')).toHaveCount(12);
-    await expect(page.locator('#inquiry form').getByLabel('Name', { exact: true })).toBeFocused();
+    await expect(page.locator('#inquiry form').getByRole('textbox', { name: 'Name', exact: true })).toBeFocused();
   });
 
   test('inquiry form limits the main outcomes to three', async ({ page }) => {

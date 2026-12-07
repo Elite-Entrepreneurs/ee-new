@@ -6,3 +6,8 @@ test-results
 package-lock.json
 # Verbatim third-party stylesheet kept byte-for-byte for visual parity.
 src/styles/legacy/webflow.css
+
+# Agent and design tooling (Claude skills, Impeccable), kept as shipped.
+.claude
+.impeccable
+DESIGN.md

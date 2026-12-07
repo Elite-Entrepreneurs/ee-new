@@ -18,7 +18,7 @@ async function fillRequired(form: Locator) {
   await form.getByLabel('Email').fill('Alex@Example.com');
   await form.getByRole('textbox', { name: 'LinkedIn' }).fill('linkedin.com/in/alexfounder');
   await form.getByLabel('City').fill('Toronto');
-  await form.getByLabel('Company', { exact: true }).fill('Acme');
+  await form.getByRole('textbox', { name: 'Company', exact: true }).fill('Acme');
   await form.getByLabel('Your role').fill('Founder');
   await chip(form, 'E-commerce');
   await chip(form, '$1M to $5M');
@@ -61,7 +61,7 @@ test.describe('invite page', () => {
     for (const label of ['Getting customers', 'Hiring the right people', 'Cash flow']) {
       await chip(form, label);
     }
-    await expect(form.getByRole('checkbox', { name: 'Product' })).toBeDisabled();
+    await expect(form.getByRole('checkbox', { name: 'Product', exact: true })).toBeDisabled();
   });
 
   test('shows success only after the server accepts it, and sends once', async ({ page }) => {
