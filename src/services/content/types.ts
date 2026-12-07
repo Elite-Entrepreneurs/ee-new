@@ -370,6 +370,8 @@ export interface AboutStoryBeat {
   lines: string[];
   /** Set the paragraph apart as the turning point (pull-quote style). */
   turn?: boolean;
+  /** A row of figures shown above the paragraph ("10+" Events). Numbers count up on entry. */
+  stats?: { value: string; label: string }[];
 }
 
 export interface AboutStoryContent {
@@ -378,7 +380,7 @@ export interface AboutStoryContent {
   heading: string;
   /** The story, one stop on the rail per paragraph. The first is set larger as the opener. */
   beats: AboutStoryBeat[];
-  /** Sign-off line at the end of the story. */
+  /** Sign-off at the end of the story: "Name, Role". */
   signOff: string;
   photos: [AboutStoryPhoto, AboutStoryPhoto];
 }

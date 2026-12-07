@@ -169,12 +169,63 @@ html.has-motion .ab-story__rail:not(.in-view)::before {
   color: var(--c-brown);
 }
 
-/* The sign-off: the story's paragraph style, aligned with the text column. */
+/* Figures inside the story: three short facts on hairlines, above their paragraph. */
+.ab-story__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-md);
+  margin-bottom: var(--space-xs);
+}
+
+.ab-story__stat {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: var(--space-2xs);
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--line-strong);
+}
+
+.ab-story__stat dd {
+  font-family: var(--font-display);
+  font-size: var(--fs-title);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.ab-story__stat dt {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* The sign-off: the name set like a signature, the role as a small label, aligned with the text. */
 .ab-story__sign {
+  display: grid;
+  gap: var(--space-2xs);
   padding-left: clamp(1.5rem, 1rem + 1.6vw, 2.5rem);
-  font-size: var(--fs-lead);
-  line-height: 1.65;
-  color: var(--ink-soft);
+}
+
+.ab-story__sign-name {
+  font-family: var(--font-display);
+  font-size: var(--fs-title);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+
+.ab-story__sign-role {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
 /* Under the heading: two captioned pictures, the second overlapping the first. */

@@ -4,8 +4,9 @@ import { cn } from '@/lib/utils';
 
 /**
  * How it started: the story in a narrow reading column beside a thin rail that draws down as it
- * comes into view, one dot per paragraph; a paragraph can carry a small marker. The opener and
- * the turning point are set larger, and a sign-off closes it in the story's paragraph style.
+ * comes into view, one dot per paragraph. A paragraph can carry a small marker (a year, a name)
+ * or a row of figures. The opener and the turning points are set larger, and a signature
+ * (name, then role) closes it.
  * Two captioned pictures sit under the heading, the second overlapping the first.
  */
 export function AboutStory({ content }: { content: AboutStoryContent }) {
@@ -54,6 +55,16 @@ export function AboutStory({ content }: { content: AboutStoryContent }) {
                   data-reveal="fade"
                 >
                   {beat.marker ? <span className="ab-story__marker">{beat.marker}</span> : null}
+                  {beat.stats ? (
+                    <dl className="ab-story__stats">
+                      {beat.stats.map((stat) => (
+                        <div key={stat.label} className="ab-story__stat">
+                          <dt>{stat.label}</dt>
+                          <dd data-count>{stat.value}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  ) : null}
                   <p>
                     <SlotText text={beat.lines.join(' ')} />
                   </p>
@@ -61,12 +72,21 @@ export function AboutStory({ content }: { content: AboutStoryContent }) {
               ))}
             </ol>
 
-            <p className="ab-story__sign" data-reveal="fade">
-              {content.signOff}
-            </p>
+            <SignOff text={content.signOff} />
           </div>
         </div>
       </div>
     </section>
+  );
+}
+
+/** "Splash, Founder": the name set like a signature, the role as a small label under it. */
+function SignOff({ text }: { text: string }) {
+  const [name, ...role] = text.split(', ');
+  return (
+    <p className="ab-story__sign" data-reveal="fade">
+      <span className="ab-story__sign-name">{name}</span>
+      {role.length ? <span className="ab-story__sign-role">{role.join(', ')}</span> : null}
+    </p>
   );
 }
