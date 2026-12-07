@@ -574,7 +574,7 @@
 }
 
 .nl__input[aria-invalid='true'] {
-  color: #9b2c1f;
+  color: var(--c-error);
 }
 
 .nl__submit {
@@ -621,7 +621,7 @@
 .nl__error {
   padding-left: 18px;
   font-size: var(--fs-small);
-  color: #9b2c1f;
+  color: var(--c-error);
 }
 
 .nl__done {
@@ -665,4 +665,15 @@
 
 .not-found__text {
   color: var(--muted);
+}
+
+/* Grid columns may shrink below their content's widest word, so the page never scrolls sideways
+   when someone enlarges text in their browser settings. */
+.iv__grid > *,
+.pt-inq__grid > *,
+.newsletter__inner > *,
+.ab-cta__panel > *,
+.cal__right > *,
+.nl {
+  min-width: 0;
 }

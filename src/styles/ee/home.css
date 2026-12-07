@@ -356,7 +356,7 @@
   transition: filter var(--t-med) var(--ease);
 }
 
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .hm-faces:hover .hm-faces__item {
     margin-left: -6px;
   }
@@ -759,7 +759,7 @@ html.has-motion .hm-aud__col--not:not(.in-view) .hm-aud__strike {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 1.2s var(--ease);
+  transition: transform var(--t-slow) var(--ease); /* hover zoom: slow enough to feel soft, not sluggish */
 }
 
 .cal__tags {
@@ -767,7 +767,7 @@ html.has-motion .hm-aud__col--not:not(.in-view) .hm-aud__strike {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-xs);
-  max-width: 17rem;
+  max-width: min(17rem, 100%);
 }
 
 .cal__tag {
@@ -782,7 +782,7 @@ html.has-motion .hm-aud__col--not:not(.in-view) .hm-aud__strike {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink-soft);
-  white-space: nowrap;
+  max-width: 100%;
 }
 
 .cal__go {
@@ -873,7 +873,7 @@ html.has-motion .hm-aud__col--not:not(.in-view) .hm-aud__strike {
   }
 
   .cal__tags {
-    max-width: 16rem;
+    max-width: min(16rem, 100%);
   }
 
   .cal__go {
@@ -881,7 +881,7 @@ html.has-motion .hm-aud__col--not:not(.in-view) .hm-aud__strike {
   }
 }
 
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .cal__row:hover .cal__title {
     transform: translateX(10px);
   }
@@ -1058,10 +1058,10 @@ html.has-motion .hm-aud__col--not:not(.in-view) .hm-aud__strike {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 1.2s var(--ease);
+  transition: transform var(--t-slow) var(--ease); /* hover zoom: slow enough to feel soft, not sluggish */
 }
 
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .hm-gal__tile:hover img {
     transform: scale(1.05);
   }

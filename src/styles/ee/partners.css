@@ -329,7 +329,7 @@ html.has-motion .pt-facts:not(.in-view)::before {
   }
 }
 
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .pt-roles__item:hover .pt-roles__title {
     color: var(--c-deep);
   }
@@ -571,7 +571,7 @@ html.has-motion .pt-reasons:not(.in-view)::before {
   }
 }
 
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .pt-get__item:hover .pt-get__name {
     transform: translateX(6px);
     color: var(--c-deep);
@@ -1107,7 +1107,7 @@ html.has-motion .pt-reasons:not(.in-view)::before {
   }
 }
 
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .pt-wall__cell:hover .pt-wall__logo {
     opacity: 1;
     transform: scale(1.04);
@@ -1296,7 +1296,7 @@ html.has-motion .pt-reasons:not(.in-view)::before {
 }
 
 .fm-field.is-invalid .fm-input {
-  border-color: #9b2c1f;
+  border-color: var(--c-error);
 }
 
 .fm-field.is-invalid .fm-input:focus {
@@ -1308,7 +1308,7 @@ html.has-motion .pt-reasons:not(.in-view)::before {
   align-items: center;
   gap: var(--space-2xs);
   font-size: var(--fs-small);
-  color: #9b2c1f;
+  color: var(--c-error);
 }
 
 .fm-error::before {
@@ -1318,7 +1318,7 @@ html.has-motion .pt-reasons:not(.in-view)::before {
   width: 15px;
   height: 15px;
   border-radius: 50%;
-  background: #9b2c1f;
+  background: var(--c-error);
   color: #fff;
   font-size: 0.625rem;
   font-weight: 600;
@@ -1439,7 +1439,7 @@ html.has-motion .pt-reasons:not(.in-view)::before {
   border-radius: var(--r-sm);
   border: 1px solid rgba(155, 44, 31, 0.3);
   background: rgba(155, 44, 31, 0.05);
-  color: #7c2318;
+  color: var(--c-error-ink);
   font-size: var(--fs-small);
 }
 
@@ -1448,7 +1448,7 @@ html.has-motion .pt-reasons:not(.in-view)::before {
 }
 
 .fm-alert .tlink {
-  color: #7c2318;
+  color: var(--c-error-ink);
   font-size: var(--fs-small);
 }
 

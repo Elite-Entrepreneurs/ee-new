@@ -43,6 +43,8 @@
   --line: #ddd0bf;
   --line-soft: #e9e0d4;
   --line-strong: var(--c-taupe);
+  --c-error: #9b2c1f; /* error borders, marks and text on light surfaces */
+  --c-error-ink: #7c2318; /* error text inside the tinted alert */
   --line-control: #9a7d60; /* form control edges: 3:1 or better on ivory and raised */
 
   /* Accent: brown */
@@ -123,7 +125,7 @@
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --t-press: 140ms; /* press feedback: instant, never sluggish */
   --t-fast: 180ms;
-  --t-med: 380ms;
+  --t-med: 260ms; /* hover and state changes: UI motion stays under 300ms */
   --t-slow: 700ms;
 
   color-scheme: light;

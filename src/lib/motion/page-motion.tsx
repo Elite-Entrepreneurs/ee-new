@@ -47,7 +47,10 @@ export function PageMotion() {
       const once = { start: 'top 88%', toggleActions: 'play none none none' } as const;
 
       const splitLines = (el: Element) => {
-        const split = new SplitText(el, { type: 'lines', mask: 'lines', linesClass: 'split-line' });
+        // Headings may carry an aria-label, so they keep SplitText's default (label on the heading,
+        // lines hidden). Paragraphs may not: their lines stay as plain, readable text.
+        const aria = /^H[1-6]$/.test(el.tagName) ? 'auto' : 'none';
+        const split = new SplitText(el, { type: 'lines', mask: 'lines', linesClass: 'split-line', aria });
         splits.push(split);
         gsap.set(el, { opacity: 1 });
         return split.lines;

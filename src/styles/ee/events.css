@@ -362,7 +362,7 @@ html:not(.has-motion) .ev-seats li {
   content: '…';
 }
 
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .ev-quests__idea:hover {
     padding-left: var(--space-sm);
     color: var(--c-brown);
