@@ -1354,10 +1354,10 @@
 /* The formats on one dark band: a small label, then ruled rows. The first stands open. */
 .hm-eco {
   --ink: var(--c-ivory);
-  --muted: rgba(245, 240, 232, 0.72);
-  --line: rgba(245, 240, 232, 0.22);
-  --accent-ink: var(--c-gold-light);
-  background: var(--c-espresso);
+  --muted: rgba(245, 240, 232, 0.78);
+  --line: rgba(245, 240, 232, 0.24);
+  --accent-ink: var(--c-beige);
+  background: var(--c-deep);
   color: var(--c-ivory);
 }
 
@@ -1365,7 +1365,7 @@
   margin-bottom: var(--head-gap);
   font-size: var(--fs-large);
   font-weight: 400;
-  color: var(--c-gold-light);
+  color: var(--c-beige);
 }
 
 .eco {
@@ -1400,7 +1400,7 @@
   font-weight: 400;
   font-size: 1.08em;
   letter-spacing: -0.015em;
-  color: var(--c-gold-light);
+  color: var(--c-beige);
 }
 
 .eco__text {
@@ -1513,7 +1513,7 @@
 
 /* The open row's name lights up. */
 .eco__row.is-active .eco__name {
-  color: var(--c-gold-light);
+  color: var(--c-beige);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1526,7 +1526,7 @@
 
 @media (hover: hover) and (pointer: fine) {
   .eco:not(.is-scrolling) .eco__row:hover .eco__name {
-    color: var(--c-gold-light);
+    color: var(--c-beige);
   }
 }
 
@@ -1543,5 +1543,39 @@
 
   .eco__go {
     grid-column: 3;
+  }
+}
+
+/*
+ * Held program (wide, tall screens): the list sticks to the viewport while the page scrolls the
+ * spacer's distance, one format per step. Compact rows and a photo sized from the viewport keep the
+ * whole list on screen. Elsewhere the list simply scrolls and the rows open as it passes.
+ */
+.hm-eco__spacer {
+  display: none;
+}
+
+@media (min-width: 768px) and (min-height: 700px) {
+  .hm-eco__pin {
+    position: sticky;
+    top: var(--space-xl);
+  }
+
+  .hm-eco__spacer {
+    display: block;
+    height: calc(var(--eco-steps, 4) * 42svh);
+  }
+
+  .hm-eco__label {
+    margin-bottom: var(--space-lg);
+  }
+
+  .hm-eco .eco__row {
+    padding-block: clamp(0.75rem, 2.4svh, 1.5rem);
+  }
+
+  .hm-eco .eco__media {
+    height: clamp(9rem, calc(100svh - 36.5rem), 24rem);
+    margin-top: var(--space-sm);
   }
 }

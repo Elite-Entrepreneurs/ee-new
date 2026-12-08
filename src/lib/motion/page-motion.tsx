@@ -199,32 +199,60 @@ export function PageMotion() {
         );
       });
 
-      // The program: one format opens at a time as the scroll moves through the list. The active
-      // row follows the list's own scroll progress (not the rows' positions), so opening one
-      // never shifts what the next scroll step picks. Hover pauses while scrolling.
+      // The program: one format opens at a time. On wide, tall screens the list is held (sticky)
+      // while the scroll steps through it; elsewhere it follows the list's progress as it scrolls
+      // past. Either way the choice comes from scroll progress, not from the rows' positions, so
+      // opening one never shifts what the next step picks. The open row also steps one at a time
+      // with a short dwell, so a fast scroll cannot flick past formats. Hover pauses while scrolling.
       const eco = document.querySelector<HTMLElement>('.eco');
       const ecoRows = eco ? Array.from(eco.querySelectorAll<HTMLElement>('.eco__row')) : [];
       if (eco && ecoRows.length > 1) {
+        const stage = eco.closest<HTMLElement>('.hm-eco__stage');
+        const spacer = stage?.querySelector<HTMLElement>('.hm-eco__spacer') ?? null;
+        const held = window.matchMedia('(min-width: 768px) and (min-height: 700px)').matches && !!stage && !!spacer;
+        const DWELL = 650;
         let active = 0;
+        let target = 0;
+        let changedAt = 0;
+        let stepTimer = 0;
         let idle = 0;
         const activate = (index: number) => {
-          if (index === active) return;
           active = index;
+          changedAt = performance.now();
           ecoRows.forEach((row, i) => row.classList.toggle('is-active', i === index));
         };
-        ScrollTrigger.create({
-          trigger: eco,
-          start: 'top 62%',
-          end: 'bottom 50%',
-          onUpdate: (self) => {
-            activate(Math.min(ecoRows.length - 1, Math.floor(self.progress * ecoRows.length)));
-            eco.classList.add('is-scrolling');
-            window.clearTimeout(idle);
-            idle = window.setTimeout(() => eco.classList.remove('is-scrolling'), 220);
-          },
-        });
+        const step = () => {
+          if (active === target) return;
+          const wait = DWELL - (performance.now() - changedAt);
+          if (wait > 0) {
+            stepTimer = window.setTimeout(step, wait);
+            return;
+          }
+          activate(active + Math.sign(target - active));
+          if (active !== target) stepTimer = window.setTimeout(step, DWELL);
+        };
+        ScrollTrigger.create(
+          held
+            ? {
+                trigger: stage,
+                start: () => `top ${parseFloat(getComputedStyle(eco.closest('.hm-eco__pin')!).top) || 0}px`,
+                end: () => `+=${spacer!.offsetHeight}`,
+                invalidateOnRefresh: true,
+                onUpdate: (self) => update(self.progress),
+              }
+            : { trigger: eco, start: 'top 62%', end: 'bottom 50%', onUpdate: (self) => update(self.progress) },
+        );
+        function update(progress: number) {
+          target = Math.min(ecoRows.length - 1, Math.floor(progress * ecoRows.length));
+          window.clearTimeout(stepTimer);
+          step();
+          eco!.classList.add('is-scrolling');
+          window.clearTimeout(idle);
+          idle = window.setTimeout(() => eco!.classList.remove('is-scrolling'), 220);
+        }
         restores.push(() => {
           window.clearTimeout(idle);
+          window.clearTimeout(stepTimer);
           eco.classList.remove('is-scrolling');
           ecoRows.forEach((row, i) => row.classList.toggle('is-active', i === 0));
         });
