@@ -191,6 +191,10 @@
   position: relative;
 }
 
+.hm-hero__pin {
+  position: relative;
+}
+
 .hm-hero__media {
   height: clamp(18rem, 43vw, 38.75rem);
   border-radius: 0;

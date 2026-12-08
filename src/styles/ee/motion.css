@@ -29,10 +29,26 @@ html.has-motion:not(.motion-fallback) [data-expand] {
   clip-path: inset(0% 2.5% 0% 2.5% round 20px);
 }
 
-/* The hero photo's frame starts as an inset, rounded shape (wide screens, until the scroll opens it). */
+/*
+ * The hero photo (wide screens): the stage is taller than the screen and its frame sticks to the
+ * viewport while the page scrolls past; PageMotion opens the frame from an inset rounded card to
+ * the whole screen over that distance.
+ */
 @media (min-width: 768px) {
   html.has-motion:not(.motion-fallback) [data-hero-photo] {
-    clip-path: inset(0% 3% 0% 3% round 28px);
+    height: 180svh;
+  }
+
+  html.has-motion:not(.motion-fallback) .hm-hero__pin {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    clip-path: inset(9% 7% 9% 7% round 28px);
+  }
+
+  html.has-motion:not(.motion-fallback) .hm-hero__pin .hm-hero__media,
+  html.has-motion:not(.motion-fallback) .hm-hero__pin .media {
+    height: 100%;
   }
 }
 
