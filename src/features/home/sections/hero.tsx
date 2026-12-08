@@ -10,7 +10,8 @@ const series = (title: string) => title.split(':')[0]!.trim();
  * beneath it and, when Luma has one, the next event on a hairline to the right. A wide photo
  * runs full-bleed underneath with its caption.
  *
- * Motion hooks (lib/motion/page-motion.tsx): data-hero-title, data-hero-item, data-parallax.
+ * Motion hooks (lib/motion/page-motion.tsx): data-hero-title, data-hero-item, data-hero-photo
+ * (the photo opens from an inset frame and zooms out while it drifts, tied to the scroll).
  */
 export function Hero({ content, next }: { content: HeroContent; next?: UpcomingEvent }) {
   const date = next
@@ -56,7 +57,7 @@ export function Hero({ content, next }: { content: HeroContent; next?: UpcomingE
         </div>
       </div>
 
-      <figure className="hm-hero__stage" data-hero-item>
+      <figure className="hm-hero__stage" data-hero-photo>
         <Photo image={content.image} sizes="100vw" priority parallax reveal={false} className="hm-hero__media" />
         <figcaption className="hm-hero__caption wrap">{content.caption}</figcaption>
       </figure>

@@ -29,6 +29,13 @@ html.has-motion:not(.motion-fallback) [data-expand] {
   clip-path: inset(0% 2.5% 0% 2.5% round 20px);
 }
 
+/* The hero photo's frame starts as an inset, rounded shape (wide screens, until the scroll opens it). */
+@media (min-width: 768px) {
+  html.has-motion:not(.motion-fallback) [data-hero-photo] {
+    clip-path: inset(0% 3% 0% 3% round 28px);
+  }
+}
+
 /* Parallax images are drawn slightly larger than their frame so the drift never shows an edge. */
 html.has-motion [data-parallax] {
   scale: 1.14;

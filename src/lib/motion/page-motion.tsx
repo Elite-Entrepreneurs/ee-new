@@ -236,7 +236,33 @@ export function PageMotion() {
       // Subtle parallax on large images, larger screens only.
       const mm = gsap.matchMedia();
       mm.add('(min-width: 768px)', () => {
+        // The hero photo gets a fuller treatment: the frame opens from an inset, rounded shape to
+        // full width, and the picture eases from a deeper zoom while it drifts inside the frame.
+        // Zoom (1.3 -> 1.14; GSAP takes over the CSS scale) and drift (-12% -> 6%) are paired so
+        // the picture always overscans its frame: no edge ever shows.
+        gsap.utils.toArray<HTMLElement>('[data-hero-photo]').forEach((figure) => {
+          const trigger = { trigger: figure, start: 'top bottom', end: 'bottom top', scrub: true };
+          gsap.fromTo(
+            figure,
+            { clipPath: 'inset(0% 3% 0% 3% round 28px)' },
+            {
+              clipPath: 'inset(0% 0% 0% 0% round 0px)',
+              ease: 'none',
+              scrollTrigger: { trigger: figure, start: 'top 98%', end: 'top 18%', scrub: true },
+            },
+          );
+          const img = figure.querySelector<HTMLElement>('[data-parallax]');
+          if (img) {
+            gsap.fromTo(
+              img,
+              { yPercent: -12, scale: 1.3 },
+              { yPercent: 6, scale: 1.14, ease: 'none', force3D: true, scrollTrigger: trigger },
+            );
+          }
+        });
+
         gsap.utils.toArray<HTMLElement>('[data-parallax]').forEach((img) => {
+          if (img.closest('[data-hero-photo]')) return;
           const frame = img.parentElement ?? img;
           gsap.fromTo(
             img,
