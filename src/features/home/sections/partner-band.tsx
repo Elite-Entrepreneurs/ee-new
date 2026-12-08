@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { Rings } from '@/components/ee/graphics';
 import { BrandMark, ButtonLink } from '@/components/ee/primitives';
 import type { PartnerBandContent } from '@/services/content';
 
@@ -22,6 +23,7 @@ export function PartnerBand({ content }: { content: PartnerBandContent }) {
             data-parallax=""
           />
         </div>
+        <Rings corner="br" />
         <div className="wrap hm-band__inner">
           <BrandMark className="hm-band__mark" />
           <h2 id="band-title" className="hm-h2 hm-band__title" data-reveal="lines">

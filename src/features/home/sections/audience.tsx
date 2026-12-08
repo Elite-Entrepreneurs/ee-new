@@ -1,5 +1,6 @@
 import { Handshake, HeartHandshake, Sprout, Users, X } from 'lucide-react';
 import Image from 'next/image';
+import { Rings } from '@/components/ee/graphics';
 import { ICON_STROKE, SectionIndex } from '@/components/ee/primitives';
 import type { AudienceContent } from '@/services/content';
 
@@ -13,7 +14,8 @@ const FOR_ICONS = [Handshake, HeartHandshake, Sprout];
  */
 export function Audience({ content }: { content: AudienceContent }) {
   return (
-    <section id="community" className="section hm-aud" aria-labelledby="aud-title" tabIndex={-1}>
+    <section id="community" className="section hm-aud has-rings" aria-labelledby="aud-title" tabIndex={-1}>
+      <Rings corner="bl" />
       <div className="wrap">
         <SectionIndex index={content.index} icon={Users} />
 

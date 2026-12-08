@@ -1,3 +1,4 @@
+import { Rings } from '@/components/ee/graphics';
 import { BrandMark, ButtonLink, Photo, TextLink } from '@/components/ee/primitives';
 import type { AboutCtaContent } from '@/services/content';
 
@@ -9,7 +10,8 @@ export function AboutCta({ content, id = 'ab-cta-title' }: { content: AboutCtaCo
   return (
     <section className="ab-cta" aria-labelledby={id}>
       <div className="wrap">
-        <div className="ab-cta__panel on-beige">
+        <div className="ab-cta__panel on-beige has-rings">
+          <Rings />
           <div className="ab-cta__copy">
             <BrandMark className="ab-cta__mark" />
             <h2 id={id} className="hm-h2 ab-cta__title" data-reveal="lines">

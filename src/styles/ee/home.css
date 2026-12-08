@@ -1522,6 +1522,7 @@ html.has-motion .hm-aud__col--not:not(.in-view) .hm-aud__strike {
 }
 
 .hm-band__inner {
+  position: relative;
   display: grid;
   justify-items: start;
   gap: var(--space-2xl);
@@ -1615,5 +1616,54 @@ html.has-motion .hm-aud__col--not:not(.in-view) .hm-aud__strike {
   .hm-gal__tile img,
   .recap__disc {
     transition: none;
+  }
+}
+
+/* ─── Minimal graphics (components/ee/graphics.tsx) ───────────────────────── */
+
+/* Hero: a ring of text turning on the photo's top-left corner, cut out with a ring of page colour. */
+.hm-hero__inset {
+  position: relative;
+}
+
+.gfx-badge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: clamp(92px, 9vw, 128px);
+  aspect-ratio: 1;
+  translate: -50% -38%;
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--c-deep);
+}
+
+.gfx-badge__ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: gfx-spin 40s linear infinite;
+}
+
+.gfx-badge__ring text {
+  fill: currentColor;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  text-transform: uppercase;
+}
+
+@keyframes gfx-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gfx-badge__ring {
+    animation: none;
   }
 }

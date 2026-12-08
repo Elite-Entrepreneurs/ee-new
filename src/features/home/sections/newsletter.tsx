@@ -1,3 +1,4 @@
+import { Rings } from '@/components/ee/graphics';
 import { SlotText } from '@/components/ee/primitives';
 import { NewsletterForm } from '@/features/newsletter/newsletter-form';
 import type { NewsletterCopy, NewsletterSectionContent } from '@/services/content';
@@ -5,7 +6,8 @@ import type { NewsletterCopy, NewsletterSectionContent } from '@/services/conten
 /** Newsletter sign-up template, set between hairlines. */
 export function Newsletter({ content, copy }: { content: NewsletterSectionContent; copy: NewsletterCopy }) {
   return (
-    <section id="newsletter" className="newsletter" aria-labelledby="newsletter-title" tabIndex={-1}>
+    <section id="newsletter" className="newsletter has-rings" aria-labelledby="newsletter-title" tabIndex={-1}>
+      <Rings corner="bl" />
       <div className="wrap">
         <div className="newsletter__inner" data-reveal="fade">
           <div className="newsletter__copy">

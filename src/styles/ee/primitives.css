@@ -688,3 +688,53 @@
 .nl {
   min-width: 0;
 }
+
+/* Corner rings (components/ee/graphics.tsx): a quiet hairline motif behind the content. */
+.has-rings {
+  position: relative;
+  overflow: clip;
+}
+
+.has-rings > :not(.gfx-rings) {
+  position: relative;
+}
+
+.gfx-rings {
+  position: absolute;
+  width: clamp(160px, 24vw, 340px);
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 1;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.gfx-rings--br {
+  right: 0;
+  bottom: 0;
+}
+
+.gfx-rings--bl {
+  bottom: 0;
+  left: 0;
+  scale: -1 1;
+}
+
+.gfx-rings--tr {
+  top: 0;
+  right: 0;
+  scale: 1 -1;
+}
+
+.gfx-rings--tl {
+  top: 0;
+  left: 0;
+  scale: -1 -1;
+}
+
+/* On dark panels the rings go light. */
+.on-dark .gfx-rings,
+.hm-band .gfx-rings {
+  stroke: var(--c-ivory);
+  opacity: 0.18;
+}
