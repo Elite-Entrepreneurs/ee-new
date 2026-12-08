@@ -1579,3 +1579,206 @@
     margin-top: var(--space-sm);
   }
 }
+
+/* ─── The story (editorial pair) ──────────────────────────────────────────── */
+
+.hm-story__grid {
+  display: grid;
+  gap: var(--block-gap);
+  align-items: start;
+}
+
+.hm-story__title {
+  max-width: 10em;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 0.8rem + 5vw, 5.5rem);
+  font-weight: 500;
+  line-height: 0.96;
+  letter-spacing: -0.05em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.hm-story__title .serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.08em;
+  letter-spacing: -0.015em;
+  color: var(--c-brown);
+}
+
+.hm-story__body {
+  display: grid;
+  gap: var(--space-lg);
+  justify-items: start;
+}
+
+.hm-story__who {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  font-size: var(--fs-small);
+  color: var(--ink-soft);
+}
+
+.hm-story__avatar {
+  width: 5.25rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.hm-story__text {
+  max-width: 34ch;
+  font-size: clamp(1.125rem, 1rem + 0.35vw, 1.3rem);
+  line-height: 1.55;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+@media (min-width: 992px) {
+  .hm-story__grid {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    column-gap: var(--col-gap);
+  }
+}
+
+/* ─── Ways into the room (photo mosaic) ───────────────────────────────────── */
+
+.hm-ways__grid {
+  display: grid;
+  gap: var(--space-md);
+  list-style: none;
+}
+
+.hm-tile {
+  position: relative;
+  isolation: isolate;
+  min-height: 17rem;
+  overflow: hidden;
+  border-radius: var(--r-xs);
+  color: var(--c-ivory);
+}
+
+.hm-tile img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.1s var(--ease);
+}
+
+/* A flat wash, so white type reads on any photo. */
+.hm-tile::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(48, 40, 32, 0.44);
+}
+
+.hm-tile__text {
+  position: absolute;
+  inset: auto var(--space-lg) var(--space-lg);
+}
+
+.hm-tile__name {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1.2rem + 1.5vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.hm-tile--0 .hm-tile__name {
+  font-size: clamp(2.5rem, 1rem + 4vw, 4.75rem);
+  line-height: 0.95;
+}
+
+.hm-tile--0 .hm-tile__name .serif {
+  display: block;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.08em;
+  letter-spacing: -0.015em;
+}
+
+.hm-tile__desc {
+  margin-top: var(--space-xs);
+  max-width: 34ch;
+  font-size: var(--fs-ui);
+  line-height: 1.4;
+}
+
+/* The whole tile is the link. */
+.hm-tile__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.hm-tile__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.hm-tile:has(.hm-tile__link:focus-visible) {
+  outline: 2px solid var(--c-ivory);
+  outline-offset: -4px;
+}
+
+.hm-tile__link:focus-visible {
+  outline: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hm-tile:hover img {
+    transform: scale(1.04);
+  }
+}
+
+@media (min-width: 640px) {
+  .hm-ways__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hm-tile--0 {
+    grid-column: 1 / -1;
+    min-height: 26rem;
+  }
+}
+
+@media (min-width: 992px) {
+  .hm-ways__grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-auto-rows: clamp(15rem, 12rem + 8vw, 19rem);
+    gap: var(--space-lg);
+  }
+
+  .hm-tile {
+    min-height: 0;
+  }
+
+  .hm-tile--0 {
+    grid-column: span 7;
+    grid-row: span 2;
+    min-height: 0;
+  }
+
+  .hm-tile--1,
+  .hm-tile--2 {
+    grid-column: span 5;
+  }
+
+  .hm-tile--3 {
+    grid-column: span 5;
+  }
+
+  .hm-tile--4 {
+    grid-column: span 7;
+  }
+}

@@ -8,10 +8,9 @@ import { Gallery } from '@/features/home/sections/gallery';
 import { Hero } from '@/features/home/sections/hero';
 import { Newsletter } from '@/features/home/sections/newsletter';
 import { PartnerBand } from '@/features/home/sections/partner-band';
-import { Proof } from '@/features/home/sections/proof';
 import { Testimonials } from '@/features/home/sections/testimonials';
-import { Ecosystem } from '@/features/home/sections/ecosystem';
-import { Why } from '@/features/home/sections/why';
+import { Story } from '@/features/home/sections/story';
+import { WaysIn } from '@/features/home/sections/ways-in';
 import { PageMotion } from '@/lib/motion/page-motion';
 import { SmoothScroll } from '@/lib/motion/smooth-scroll';
 import { buildPageMetadata } from '@/lib/seo/metadata';
@@ -36,11 +35,13 @@ export default async function HomePage() {
     <>
       <SiteNav brand={settings.brand} navigation={settings.navigation} contact={settings.contact} />
       <main id="main-content" className="hm-page" tabIndex={-1}>
-        {/* Section order follows the content brief (Home, sections 1 to 11). */}
+        {/*
+          Kept in features/home/sections but not shown for now: Proof (logo strip), Why (story with
+          photos) and Ecosystem (the held, dark program list). Story and WaysIn replace them.
+        */}
         <Hero content={home.hero} next={events[0]} />
-        <Proof content={home.proof} />
-        <Why content={home.why} />
-        <Ecosystem content={home.ecosystem} />
+        <Story content={home.story} />
+        <WaysIn content={home.waysIn} />
         <Audience content={home.audience} />
         <Calendar content={home.calendar} events={events} />
         <Gallery content={home.gallery} />

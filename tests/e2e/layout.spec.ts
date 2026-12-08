@@ -17,10 +17,10 @@ test.describe('responsive layout', () => {
     const html = await (await request.get('/')).text();
     for (const text of [
       'Relationships drive',
-      'Businesses in the room',
       'Most business events are a',
       'waste of a night.',
       'So I started hosting events with one rule: the right people, or no event.',
+      'Ways into the room',
       'Who you’ll meet.',
       'People who show up to pitch, not to connect.',
       'Coming up.',

@@ -100,6 +100,21 @@ export interface ProofContent {
   logos: { name: string; logo: ImageAsset }[];
 }
 
+/** The founder's story as an editorial pair: a big headline, and the story beside it. */
+export interface StoryContent {
+  /** `accent` closes the headline in the italic serif. */
+  heading: Headline;
+  paragraphs: string[];
+  author: { name: string; photo: ImageAsset };
+  cta: Link;
+}
+
+/** The formats as a photo mosaic. The first tile is the large one. */
+export interface WaysInContent {
+  heading: string;
+  tiles: { name: string; text: string; href: string; image: ImageAsset }[];
+}
+
 export interface WhyContent {
   index: string;
   label: string;
@@ -210,6 +225,8 @@ export interface HomePageContent {
   hero: HeroContent;
   proof: ProofContent;
   why: WhyContent;
+  story: StoryContent;
+  waysIn: WaysInContent;
   audience: AudienceContent;
   ecosystem: EcosystemContent;
   calendar: CalendarContent;

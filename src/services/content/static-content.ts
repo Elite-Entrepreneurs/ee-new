@@ -338,6 +338,67 @@ const homePage: HomePageContent = {
     images: [STOCK.dinnerLaughing, STOCK.conversation],
   },
 
+  story: {
+    heading: { text: 'Most business events are a', accent: 'waste of a night.' },
+    paragraphs: [
+      'In 2016, I walked into an event hosted by Brandon Carter. That night introduced me to entrepreneurship and changed the direction of my life.',
+      'So I started hosting events with one rule: the right people, or no event.',
+    ],
+    author: {
+      name: 'Splash, founder',
+      photo: img(
+        'speakers/parikchhit-basnet.jpg',
+        'Portrait of Parikchhit “Splash” Basnet, founder of Elite Entrepreneurs',
+        1080,
+        1350,
+        '50% 30%',
+      ),
+    },
+    cta: { label: 'Our story', href: ROUTES.about },
+  },
+
+  waysIn: {
+    heading: 'Ways into the room',
+    tiles: [
+      {
+        name: 'The Fifteen',
+        text: 'One table, fifteen people, one long dinner. By application.',
+        href: `${ROUTES.events}#the-fifteen`,
+        image: stock(
+          'dinner-table',
+          'A long candlelit dinner table set for the guests of an Elite Entrepreneurs Fifteen',
+          1800,
+          1200,
+          '50% 62%',
+        ),
+      },
+      {
+        name: 'Sidequests',
+        text: 'Padel, workshops, whatever no one else is planning.',
+        href: `${ROUTES.events}#sidequests`,
+        image: { ...STOCK.padel, focus: '50% 40%' },
+      },
+      {
+        name: 'The Summit',
+        text: 'Our flagship. 300+ last time.',
+        href: ROUTES.events,
+        image: STOCK.summitStage,
+      },
+      {
+        name: 'Founders After Five',
+        text: 'The evening mixer for founders.',
+        href: `${ROUTES.events}#founders-after-five`,
+        image: STOCK.toast,
+      },
+      {
+        name: 'Workshops',
+        text: 'Learn it in a room, not from a thread.',
+        href: `${ROUTES.events}#workshops`,
+        image: { ...STOCK.speaker, focus: '45% 50%' },
+      },
+    ],
+  },
+
   audience: {
     index: '02',
     heading: 'Who you’ll meet.',
