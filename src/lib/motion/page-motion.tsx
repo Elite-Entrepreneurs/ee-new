@@ -238,15 +238,22 @@ export function PageMotion() {
       mm.add('(min-width: 768px)', () => {
         // The hero photo: its frame sticks to the viewport (CSS) while the stage scrolls past, and
         // opens from an inset rounded card to the whole screen as the picture zooms out. Zoom never
-        // drops below 1, so the picture always covers its frame.
+        // drops below 1, so the picture always covers its frame. It starts with the first scroll.
         gsap.utils.toArray<HTMLElement>('[data-hero-photo]').forEach((figure) => {
           const pin = figure.querySelector<HTMLElement>('.hm-hero__pin');
           const img = figure.querySelector<HTMLElement>('[data-parallax]');
           const caption = figure.querySelector<HTMLElement>('.hm-hero__caption');
           if (!pin) return;
+          // Runs from the very first pixel of scroll to the moment the frame is full screen and about
+          // to be released: the frame pushes outward while the picture pulls back (a dolly zoom).
           const tl = gsap.timeline({
-            defaults: { ease: 'power2.inOut' },
-            scrollTrigger: { trigger: figure, start: 'top top', end: 'bottom bottom', scrub: true },
+            defaults: { ease: 'power1.out' },
+            scrollTrigger: {
+              start: 0,
+              end: () => figure.getBoundingClientRect().top + window.scrollY + figure.offsetHeight - window.innerHeight,
+              scrub: true,
+              invalidateOnRefresh: true,
+            },
           });
           tl.fromTo(
             pin,
@@ -254,8 +261,8 @@ export function PageMotion() {
             { clipPath: 'inset(0% 0% 0% 0% round 0px)' },
             0,
           );
-          if (img) tl.fromTo(img, { scale: 1.3 }, { scale: 1, force3D: true }, 0);
-          if (caption) tl.fromTo(caption, { autoAlpha: 0 }, { autoAlpha: 1, ease: 'none' }, 0.5);
+          if (img) tl.fromTo(img, { scale: 1.4 }, { scale: 1, force3D: true }, 0);
+          if (caption) tl.fromTo(caption, { autoAlpha: 0 }, { autoAlpha: 1, ease: 'none' }, 0.6);
         });
 
         gsap.utils.toArray<HTMLElement>('[data-parallax]').forEach((img) => {

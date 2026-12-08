@@ -36,7 +36,7 @@ html.has-motion:not(.motion-fallback) [data-expand] {
  */
 @media (min-width: 768px) {
   html.has-motion:not(.motion-fallback) [data-hero-photo] {
-    height: 180svh;
+    height: 135svh;
   }
 
   html.has-motion:not(.motion-fallback) .hm-hero__pin {
