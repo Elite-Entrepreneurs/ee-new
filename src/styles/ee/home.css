@@ -90,7 +90,15 @@
 /* ─── 1. Hero ─────────────────────────────────────────────────────────────── */
 
 .hm-hero {
-  padding-top: var(--hero-top);
+  padding-top: calc(var(--hero-top) + var(--space-lg));
+}
+
+/* Headline left, lead and buttons beside it; room to breathe above the photo. */
+.hm-hero__top {
+  display: grid;
+  gap: var(--space-xl);
+  align-items: end;
+  margin-bottom: clamp(3.5rem, 2rem + 4vw, 5.5rem);
 }
 
 .hm-hero__title {
@@ -113,22 +121,16 @@
   color: var(--c-brown);
 }
 
-.hm-hero__row {
-  display: grid;
-  gap: var(--space-2xl);
-  align-items: end;
-  margin-block: clamp(2rem, 1.2rem + 2.4vw, 3rem);
-}
-
 .hm-hero__side {
   display: grid;
   gap: var(--space-xl);
   justify-items: start;
+  padding-bottom: var(--space-xs);
 }
 
 .hm-hero__lead {
-  max-width: 30ch;
-  font-size: clamp(1.25rem, 1rem + 0.8vw, 1.5rem);
+  max-width: 28ch;
+  font-size: clamp(1.1875rem, 1rem + 0.6vw, 1.375rem);
   line-height: 1.4;
   color: var(--ink-soft);
   text-wrap: pretty;
@@ -140,14 +142,30 @@
   gap: var(--space-sm);
 }
 
-/* The next event, from Luma, on a hairline: the quickest route from the first screen to a seat. */
+/* The next event, from Luma, as a ticket tucked over the photo's top-right corner (outside the
+   clipped frame, so it stays visible while the photo opens). */
+.hm-hero__ticket {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 3;
+  display: flex;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+
 .hm-next {
   display: grid;
   gap: var(--space-xs);
-  padding-top: var(--space-md);
-  border-top: 1px solid var(--ink);
+  width: min(100%, 20rem);
+  padding: var(--space-lg);
+  border-radius: var(--r-sm);
+  background: var(--white);
+  box-shadow: 0 18px 36px -22px rgba(48, 40, 32, 0.5);
   color: var(--ink);
   text-decoration: none;
+  pointer-events: auto;
+  /* Over the photo's top edge: about a third above it, the rest on the photo. */
+  translate: 0 -34%;
 }
 
 .hm-next__label {
@@ -157,10 +175,10 @@
 
 .hm-next__title {
   font-family: var(--font-display);
-  font-size: var(--fs-title);
+  font-size: clamp(1.375rem, 1.1rem + 0.8vw, 1.75rem);
   font-weight: 500;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
 }
 
 .hm-next__go {
@@ -174,14 +192,34 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .hm-next:hover .hm-next__title {
-    color: var(--c-brown);
+  .hm-next {
+    transition: translate var(--t-med) var(--ease);
+  }
+
+  .hm-next:hover {
+    translate: 0 -37%;
+  }
+}
+
+@media (max-width: 767px) {
+  /* Phones: the ticket sits under the photo instead of over it. */
+  .hm-hero__ticket {
+    position: static;
+    margin-top: var(--space-md);
+    justify-content: flex-start;
+  }
+
+  .hm-next {
+    translate: none;
+    width: 100%;
+    box-shadow: none;
+    border: 1px solid var(--line);
   }
 }
 
 @media (min-width: 992px) {
-  .hm-hero__row {
-    grid-template-columns: minmax(0, 1fr) 22.5rem;
+  .hm-hero__top {
+    grid-template-columns: minmax(0, 1fr) 24rem;
     column-gap: var(--col-gap);
   }
 }
@@ -205,6 +243,7 @@
   inset: auto 0 var(--space-md);
   font-size: var(--fs-small);
   color: var(--c-ivory);
+  text-align: right;
   pointer-events: none;
 }
 
