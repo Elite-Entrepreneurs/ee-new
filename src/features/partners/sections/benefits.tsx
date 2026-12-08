@@ -1,4 +1,4 @@
-import { ButtonLink, SectionIndex } from '@/components/ee/primitives';
+import { ButtonLink } from '@/components/ee/primitives';
 import type { Link, PartnersBenefitsContent } from '@/services/content';
 
 /**
@@ -9,8 +9,6 @@ export function PartnersBenefits({ content, bookCall }: { content: PartnersBenef
   return (
     <section id="benefits" className="section pt-get" aria-labelledby="pt-get-title" tabIndex={-1}>
       <div className="wrap">
-        <SectionIndex index={content.index} label={content.label} heading={content.heading} />
-
         <div className="pt-get__layout">
           <div className="pt-get__head">
             <h2 id="pt-get-title" className="hm-h2" data-reveal="lines">

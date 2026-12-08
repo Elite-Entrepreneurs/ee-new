@@ -1,4 +1,4 @@
-import { HeadlineText, Photo, SectionIndex } from '@/components/ee/primitives';
+import { HeadlineText, Photo } from '@/components/ee/primitives';
 import type { AboutDifferentContent } from '@/services/content';
 
 /**
@@ -11,8 +11,6 @@ export function AboutDifferent({ content }: { content: AboutDifferentContent }) 
   return (
     <section id="different" className="section ab-diff on-beige" aria-labelledby="ab-diff-title" tabIndex={-1}>
       <div className="wrap">
-        <SectionIndex index={content.index} label={content.label} heading={content.heading} />
-
         <div className="ab-diff__grid">
           <div className="ab-diff__copy">
             <h2 id="ab-diff-title" className="hm-h2 ab-diff__title" data-reveal="lines">

@@ -1,5 +1,4 @@
 import Image from 'next/image';
-import { SectionIndex } from '@/components/ee/primitives';
 import { RecapVideo } from '@/features/home/components/recap-video';
 import type { GalleryContent, ImageAsset } from '@/services/content';
 
@@ -31,7 +30,6 @@ export function Gallery({ content }: { content: GalleryContent }) {
   return (
     <section id="gallery" className="section hm-gal" aria-labelledby="gal-title" tabIndex={-1}>
       <div className="wrap">
-        <SectionIndex index={content.index} />
         <h2 id="gal-title" className="hm-h2 hm-head" data-reveal="lines">
           {content.heading}
         </h2>

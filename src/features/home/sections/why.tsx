@@ -1,4 +1,4 @@
-import { Photo, SectionIndex, TextLink } from '@/components/ee/primitives';
+import { Photo, TextLink } from '@/components/ee/primitives';
 import type { WhyContent } from '@/services/content';
 
 /**
@@ -11,7 +11,6 @@ export function Why({ content }: { content: WhyContent }) {
   return (
     <section id="about" className="section hm-why" aria-labelledby="why-title" tabIndex={-1}>
       <div className="wrap">
-        <SectionIndex index={content.index} label={content.label} heading={content.heading} />
         <h2 id="why-title" className="hm-h2 hm-why__title" data-reveal="lines">
           {content.heading}
         </h2>

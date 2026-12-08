@@ -1,4 +1,4 @@
-import { Photo, SectionIndex } from '@/components/ee/primitives';
+import { Photo } from '@/components/ee/primitives';
 import type { PartnersAudienceContent } from '@/services/content';
 
 /**
@@ -10,8 +10,6 @@ export function PartnersAudience({ content }: { content: PartnersAudienceContent
   return (
     <section id="audience" className="section pt-aud" aria-labelledby="pt-aud-title" tabIndex={-1}>
       <div className="wrap">
-        <SectionIndex index={content.index} label={content.label} heading={content.heading} />
-
         <div className="pt-aud__layout">
           <div className="pt-aud__head">
             <h2 id="pt-aud-title" className="hm-h2 pt-aud__title" data-reveal="lines">

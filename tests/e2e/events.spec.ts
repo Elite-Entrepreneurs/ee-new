@@ -33,19 +33,14 @@ test.describe('events page', () => {
     await expect(page.locator('#sidequests')).toHaveCount(1);
   });
 
-  test('each series shows its next date from Luma, or says it is to be announced', async ({ page }) => {
+  test('each series shows its next date from Luma, or no ticket at all', async ({ page }) => {
     await page.goto('/events');
     for (const id of ['#sidequests', '#workshops', '#founders-after-five']) {
       const ticket = page.locator(`${id} .ev-ticket`);
-      await expect(ticket).toHaveCount(1);
-      const text = (await ticket.locator('.ev-ticket__text').textContent()) ?? '';
-      // A Luma event links out; without one the ticket never shows a made-up date.
-      if ((await ticket.evaluate((el) => el.tagName)) === 'A') {
-        await expect(ticket).toHaveAttribute('href', /^https:\/\/luma\.com\//);
-      } else {
-        expect(text).toBe('To be announced soon.');
-      }
-      expect(text).not.toContain('[');
+      // A Luma event links out; without one nothing is shown, so a date is never made up.
+      if ((await ticket.count()) === 0) continue;
+      await expect(ticket).toHaveAttribute('href', /^https:\/\/luma\.com\//);
+      expect((await ticket.locator('.ev-ticket__text').textContent()) ?? '').not.toContain('[');
     }
   });
 

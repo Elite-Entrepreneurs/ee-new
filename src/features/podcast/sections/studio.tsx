@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import { Photo, SectionIndex } from '@/components/ee/primitives';
+import { Photo } from '@/components/ee/primitives';
 import type { PodcastStudioContent } from '@/services/content';
 
 /** Dial scale: 88 to 108, the end label sits where the needle settles. */
@@ -19,7 +19,6 @@ export function PodcastStudio({ content }: { content: PodcastStudioContent }) {
   return (
     <section className="section pc-studio" aria-labelledby="pc-studio-title">
       <div className="wrap">
-        <SectionIndex index={content.index} label={content.label} />
         <h2 id="pc-studio-title" className="sr-only">
           {content.label}
         </h2>

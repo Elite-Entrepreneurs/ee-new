@@ -1,4 +1,3 @@
-import { SectionIndex } from '@/components/ee/primitives';
 import type { EventsIntroContent } from '@/services/content';
 
 /**
@@ -14,8 +13,6 @@ export function EventsIntro({ content }: { content: EventsIntroContent }) {
       tabIndex={-1}
     >
       <div className="wrap">
-        <SectionIndex index={content.index} label={content.label} heading={content.heading} />
-
         <div className="ev-intro__grid">
           <div className="ev-intro__copy">
             <h2 id="ev-intro-title" className="hm-h2 ev-intro__title" data-reveal="lines">

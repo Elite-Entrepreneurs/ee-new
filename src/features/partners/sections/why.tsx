@@ -1,4 +1,4 @@
-import { Photo, SectionIndex } from '@/components/ee/primitives';
+import { Photo } from '@/components/ee/primitives';
 import type { PartnersWhyContent } from '@/services/content';
 
 /**
@@ -11,7 +11,6 @@ export function PartnersWhy({ content }: { content: PartnersWhyContent }) {
   return (
     <section id="why" className="section pt-why" aria-labelledby="pt-why-title" tabIndex={-1}>
       <div className="wrap">
-        <SectionIndex index={content.index} label={content.label} heading={content.heading} />
         <h2 id="pt-why-title" className="hm-h2 pt-why__title" data-reveal="lines">
           {content.heading}
         </h2>
@@ -32,15 +31,6 @@ export function PartnersWhy({ content }: { content: PartnersWhyContent }) {
             <Photo image={main} sizes="(min-width: 992px) 34vw, 70vw" parallax className="pt-why__main" />
           </div>
         </div>
-
-        <ol className="pt-reasons" data-inview data-stagger>
-          {content.benefits.map((benefit) => (
-            <li key={benefit.title} className="pt-reasons__item" data-stagger-item>
-              <h3 className="pt-reasons__title">{benefit.title}</h3>
-              {benefit.text ? <p className="pt-reasons__text">{benefit.text}</p> : null}
-            </li>
-          ))}
-        </ol>
       </div>
     </section>
   );

@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { Photo, SectionIndex, TextLink } from '@/components/ee/primitives';
+import { Photo, TextLink } from '@/components/ee/primitives';
 import type { FounderContent } from '@/services/content';
 
 /**
@@ -11,8 +11,6 @@ export function PartnersFounder({ content }: { content: FounderContent }) {
   return (
     <section id="founder" className="section pt-founder" aria-labelledby="pt-founder-title" tabIndex={-1}>
       <div className="wrap">
-        <SectionIndex index={content.index} label={content.label} />
-
         <div className="pt-founder__grid">
           <figure className="pt-founder__figure">
             <Photo

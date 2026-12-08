@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import { ButtonLink, Photo, SectionIndex } from '@/components/ee/primitives';
+import { ButtonLink, Photo } from '@/components/ee/primitives';
 import type { EventsFifteenContent } from '@/services/content';
 
 /**
@@ -12,8 +12,6 @@ export function EventsFifteen({ content }: { content: EventsFifteenContent }) {
   return (
     <section id="the-fifteen" className="section ev-fifteen" aria-labelledby="ev-fifteen-title" tabIndex={-1}>
       <div className="wrap">
-        <SectionIndex index={content.index} label={content.label} heading={content.heading} />
-
         <div className="ev-fifteen__grid">
           <figure className="ev-fifteen__figure">
             <Photo image={content.image} sizes="(min-width: 992px) 60vw, 92vw" parallax className="ev-fifteen__photo" />
@@ -21,7 +19,7 @@ export function EventsFifteen({ content }: { content: EventsFifteenContent }) {
           </figure>
 
           <div className="ev-fifteen__card">
-            <h2 id="ev-fifteen-title" className="hm-h2 ev-fifteen__title" data-reveal="lines">
+            <h2 id="ev-fifteen-title" className="hm-display ev-fifteen__title" data-reveal="lines">
               {content.heading}
             </h2>
             <ol className="ev-seats" aria-hidden="true" data-inview>

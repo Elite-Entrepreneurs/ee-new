@@ -46,12 +46,12 @@ export default async function PartnersPage() {
       <main id="main-content" className="hm-page pt-page" tabIndex={-1}>
         {/* Section order follows the Partners brief (sections 1 to 9). */}
         <PartnersHero content={page.hero} bookCall={bookCall} inquiryHref={INQUIRY_HREF} />
+        <PartnersStories content={page.stories} />
+        <PartnersFounder content={page.founder} />
         <PartnersAudience content={page.audience} />
         <PartnersWhy content={page.why} />
         <PartnersBenefits content={page.benefits} bookCall={bookCall} />
         <PartnersWays content={page.ways} bookCall={bookCall} inquiryHref={INQUIRY_HREF} />
-        <PartnersFounder content={page.founder} />
-        <PartnersStories content={page.stories} />
         <PartnersPast content={page.pastPartners} />
         <PartnersInquiry
           content={page.inquiry}

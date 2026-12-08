@@ -1,4 +1,4 @@
-import { Photo, SectionIndex } from '@/components/ee/primitives';
+import { Photo } from '@/components/ee/primitives';
 import { EventTicket } from '@/features/events/components/event-ticket';
 import type { NextUp } from '@/features/events/next-up';
 import type { EventsAfterFiveContent } from '@/services/content';
@@ -17,8 +17,6 @@ export function EventsAfterFive({ content, next }: { content: EventsAfterFiveCon
       tabIndex={-1}
     >
       <div className="wrap">
-        <SectionIndex index={content.index} label={content.label} heading={content.heading} />
-
         <div className="ev-five__figure">
           <Photo image={content.image} sizes="(min-width: 992px) 80vw, 92vw" parallax className="ev-five__photo" />
         </div>

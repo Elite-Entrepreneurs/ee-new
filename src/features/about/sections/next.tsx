@@ -1,4 +1,3 @@
-import { SectionIndex } from '@/components/ee/primitives';
 import type { AboutNextContent } from '@/services/content';
 
 /**
@@ -9,8 +8,6 @@ export function AboutNext({ content }: { content: AboutNextContent }) {
   return (
     <section id="next" className="section ab-next" aria-labelledby="ab-next-title" tabIndex={-1}>
       <div className="wrap">
-        <SectionIndex index={content.index} label={content.label} />
-
         <div className="ab-next__grid">
           <div className="ab-next__head">
             <h2 id="ab-next-title" className="sr-only">

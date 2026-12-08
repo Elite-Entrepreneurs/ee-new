@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { ArrowIcon, ButtonLink, SectionIndex, TextLink } from '@/components/ee/primitives';
+import { ArrowIcon, ButtonLink, TextLink } from '@/components/ee/primitives';
 import type { Link, PartnersWaysContent } from '@/services/content';
 
 /**
@@ -19,7 +19,6 @@ export function PartnersWays({
   return (
     <section id="ways" className="section pt-ways" aria-labelledby="pt-ways-title" tabIndex={-1}>
       <div className="wrap">
-        <SectionIndex index={content.index} label={content.label} heading={content.heading} />
         <h2 id="pt-ways-title" className="hm-h2 pt-ways__title" data-reveal="lines">
           {content.heading}
         </h2>

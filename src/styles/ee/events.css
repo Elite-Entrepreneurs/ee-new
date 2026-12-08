@@ -212,7 +212,7 @@
 .ev-fifteen__card {
   display: grid;
   align-content: start;
-  max-width: 30rem;
+  max-width: 36rem;
 }
 
 .ev-fifteen__title {
@@ -501,23 +501,11 @@ html:not(.has-motion) .ev-seats li {
   text-wrap: pretty;
 }
 
-/* The format's facts: a ruled row of mono tags, like a course listing. */
+/* The format's facts: one plain line under the description. */
 .ev-shop__facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-sm);
-  margin-top: var(--space-2xl);
-  padding-top: var(--space-lg);
-  border-top: 1px solid var(--line);
-  max-width: 32rem;
-}
-
-.ev-shop__fact {
-  padding: 0.45rem 0.85rem;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  color: var(--accent-ink);
+  margin-top: var(--space-lg);
   font-size: var(--fs-small);
+  color: var(--accent-ink);
 }
 
 .ev-shop__copy .ev-ticket {

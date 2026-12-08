@@ -1,30 +1,19 @@
 import { X } from 'lucide-react';
-import Image from 'next/image';
-import { ICON_STROKE, SectionIndex } from '@/components/ee/primitives';
+import { ICON_STROKE } from '@/components/ee/primitives';
 import type { AudienceContent } from '@/services/content';
 
 /**
- * Who you'll meet: set as type, not cards. The "For" list runs large ; the
- * "Not for" list sits beside it, quieter, and each line is struck through as it scrolls in.
- * A row of community faces closes the heading.
+ * Who you'll meet: set as type, not cards. The "For" list runs large; the
+ * "Not for" list sits beside it, quieter, each line marked with an X.
  */
 export function Audience({ content }: { content: AudienceContent }) {
   return (
     <section id="community" className="section hm-aud" aria-labelledby="aud-title" tabIndex={-1}>
       <div className="wrap">
-        <SectionIndex index={content.index} />
-
         <div className="hm-aud__head">
           <h2 id="aud-title" className="hm-h2" data-reveal="lines">
             {content.heading}
           </h2>
-          <ul className="hm-faces" aria-hidden="true" data-stagger>
-            {content.faces.map((face) => (
-              <li key={face.src} className="hm-faces__item" data-stagger-item>
-                <Image src={face.src} alt="" width={face.width} height={face.height} sizes="72px" />
-              </li>
-            ))}
-          </ul>
         </div>
 
         <div className="hm-aud__grid">
@@ -47,7 +36,7 @@ export function Audience({ content }: { content: AudienceContent }) {
                   <span className="hm-aud__icon--not" aria-hidden="true">
                     <X size={16} {...ICON_STROKE} />
                   </span>
-                  <span className="hm-aud__strike">{item}</span>
+                  <span>{item}</span>
                 </li>
               ))}
             </ul>
