@@ -102,6 +102,9 @@ async function post(name: string, url: string, body: unknown, headers?: Record<s
 const list = <K extends string>(keys: readonly K[], labels: Record<K, string>) =>
   keys.map((key) => labels[key]).join(', ');
 
+/** A label for an optional single choice; empty when it was not answered. */
+const pick = <K extends string>(key: K | null | undefined, labels: Record<K, string>) => (key ? labels[key] : '');
+
 /** "linkedin.com/in/x" → "https://linkedin.com/in/x", so the CRM and Slack get a working link. */
 const withProtocol = (value: string) => (value && !/^https?:\/\//i.test(value) ? `https://${value}` : value);
 
@@ -126,10 +129,10 @@ function crmPayload(input: InviteInput, meta: InviteMeta) {
     website: withProtocol(input.website),
     industry: INDUSTRY_LABELS[input.industry],
     industryKey: input.industry,
-    revenue: REVENUE_LABELS[input.revenue],
-    revenueKey: input.revenue,
-    teamSize: TEAM_LABELS[input.team],
-    teamSizeKey: input.team,
+    revenue: pick(input.revenue, REVENUE_LABELS),
+    revenueKey: input.revenue ?? '',
+    teamSize: pick(input.team, TEAM_LABELS),
+    teamSizeKey: input.team ?? '',
     obstacles: list(input.obstacles, OBSTACLE_LABELS),
     obstacleKeys: input.obstacles,
     challenge: input.challenge,
@@ -140,8 +143,8 @@ function crmPayload(input: InviteInput, meta: InviteMeta) {
     buyingKeys: input.buying,
     formats: list(input.formats, FORMAT_LABELS),
     formatKeys: input.formats,
-    heardFrom: SOURCE_LABELS[input.source],
-    heardFromKey: input.source,
+    heardFrom: pick(input.source, SOURCE_LABELS),
+    heardFromKey: input.source ?? '',
     referredBy: input.referrer,
     partnerConsent: input.partnerConsent,
   };
@@ -166,18 +169,18 @@ function slackPayload(input: InviteInput, meta: InviteMeta, crmOk: boolean | nul
         field('LinkedIn', withProtocol(input.linkedin)),
         field('City', input.city),
         field('Industry', INDUSTRY_LABELS[input.industry]),
-        field('Revenue', REVENUE_LABELS[input.revenue]),
-        field('Team', TEAM_LABELS[input.team]),
+        field('Revenue', pick(input.revenue, REVENUE_LABELS)),
+        field('Team', pick(input.team, TEAM_LABELS)),
       ],
     },
     {
       type: 'section',
       fields: [
-        field('Stuck on', list(input.obstacles, OBSTACLE_LABELS)),
+        field('Stuck on', list(input.obstacles, OBSTACLE_LABELS) || 'Not answered'),
         field('Wants to meet', list(input.meet, MEET_LABELS)),
         field('Buying in the next 6 months', list(input.buying, BUYING_LABELS) || 'Not answered'),
         field('Formats', list(input.formats, FORMAT_LABELS) || 'Not answered'),
-        field('Found us through', SOURCE_LABELS[input.source] + (input.referrer ? ` (${input.referrer})` : '')),
+        field('Found us through', pick(input.source, SOURCE_LABELS) + (input.referrer ? ` (${input.referrer})` : '')),
         field('OK to share with partners', input.partnerConsent ? 'Yes' : 'No'),
       ],
     },

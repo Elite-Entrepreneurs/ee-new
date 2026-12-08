@@ -1,15 +1,11 @@
 'use client';
 
-import { ArrowLeft, Mail } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { ArrowIcon, CheckIcon, ICON_STROKE } from '@/components/ee/primitives';
 import { standardSchemaResolver } from '@hookform/resolvers/standard-schema';
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { useForm, type FieldError, type UseFormRegisterReturn } from 'react-hook-form';
 import {
-  BUYING_LABELS,
-  BUYING_OPTIONS,
-  FORMAT_LABELS,
-  FORMAT_OPTIONS,
   INDUSTRY_LABELS,
   INDUSTRY_OPTIONS,
   MAX_OBSTACLES,
@@ -19,10 +15,6 @@ import {
   OBSTACLE_OPTIONS,
   REVENUE_LABELS,
   REVENUE_OPTIONS,
-  SOURCE_LABELS,
-  SOURCE_OPTIONS,
-  TEAM_LABELS,
-  TEAM_OPTIONS,
   inviteSchema,
   type InviteInput,
   type InviteResponse,
@@ -32,12 +24,15 @@ import type { InvitePageContent } from '@/services/content';
 
 const ENDPOINT = '/api/invite-request';
 
-/** The popup walks through the four groups one at a time; each step validates only its own fields. */
+/**
+ * Three short steps, one at a time, each validating only its own fields. Eight answers are
+ * required (name, email, LinkedIn, city, company, role, industry, who to meet); the rest of
+ * the last step is optional and only helps us seat guests well.
+ */
 const STEPS: readonly { title: string; fields: readonly (keyof InviteInput)[] }[] = [
-  { title: 'About you', fields: ['name', 'email', 'linkedin', 'city', 'phone', 'instagram'] },
-  { title: 'Your business', fields: ['company', 'role', 'website', 'industry', 'revenue', 'team'] },
-  { title: 'Right now', fields: ['obstacles', 'challenge', 'meet', 'offer', 'buying'] },
-  { title: 'Events', fields: ['formats', 'source', 'referrer', 'partnerConsent'] },
+  { title: 'About you', fields: ['name', 'email', 'linkedin', 'city'] },
+  { title: 'Your business', fields: ['company', 'role', 'industry'] },
+  { title: 'Your room', fields: ['meet', 'revenue', 'obstacles', 'offer', 'partnerConsent'] },
 ];
 const LAST_STEP = STEPS.length - 1;
 
@@ -306,6 +301,24 @@ export function InviteForm({
     }
   };
 
+  // Nothing is set up to receive requests: don't offer a long form that can only refuse at the end.
+  if (!accepting) {
+    return (
+      <div className="fm-closed" role="note">
+        <p className="fm-closed__title">Request your invite by email</p>
+        <p className="fm-closed__text">
+          Send us a line about you and what you build. We read every one and reply personally.
+        </p>
+        <a className="btn btn--primary" href={`mailto:${contactEmail}?subject=Invite%20request`}>
+          <span className="btn__label">Email {contactEmail}</span>
+          <span className="btn__chip" aria-hidden="true">
+            <ArrowIcon />
+          </span>
+        </a>
+      </div>
+    );
+  }
+
   if (status.kind === 'sent') {
     return (
       <div ref={doneRef} className="fm-done" role="status" tabIndex={-1}>
@@ -318,8 +331,8 @@ export function InviteForm({
     );
   }
 
-  type TextName = 'name' | 'email' | 'phone' | 'linkedin' | 'instagram' | 'city' | 'company' | 'role' | 'website';
-  const describedBy = (name: TextName | 'challenge' | 'offer' | 'referrer', hint = false) =>
+  type TextName = 'name' | 'email' | 'linkedin' | 'city' | 'company' | 'role';
+  const describedBy = (name: TextName | 'offer', hint = false) =>
     errors[name] ? `${id(name)}-error` : hint ? `${id(name)}-hint` : undefined;
   const input = (
     name: TextName,
@@ -377,18 +390,6 @@ export function InviteForm({
           </div>
         </div>
       ) : null}
-      {accepting ? null : (
-        <p className="fm-closed" role="note">
-          <Mail className="fm-closed__icon" size={16} aria-hidden="true" {...ICON_STROKE} />
-          <span>
-            We’re not taking requests through this form just yet. Email us at{' '}
-            <a className="tlink" href={`mailto:${contactEmail}?subject=Invite%20request`}>
-              {contactEmail}
-            </a>{' '}
-            and we’ll get back to you.
-          </span>
-        </p>
-      )}
       <p className="fm-note">
         Fields marked <span aria-hidden="true">*</span>
         <span className="sr-only">with an asterisk</span> are required.
@@ -412,12 +413,6 @@ export function InviteForm({
         <Field id={id('city')} label="City" error={errors.city}>
           {input('city', { autoComplete: 'address-level2' })}
         </Field>
-        <Field id={id('phone')} label="Phone" error={errors.phone} optional>
-          {input('phone', { type: 'tel', inputMode: 'tel', autoComplete: 'tel' })}
-        </Field>
-        <Field id={id('instagram')} label="Instagram" error={errors.instagram} optional>
-          {input('instagram', {})}
-        </Field>
       </Group>
 
       <Group title="Your business" {...grp(1)}>
@@ -427,11 +422,6 @@ export function InviteForm({
         <Field id={id('role')} label="Your role" error={errors.role}>
           {input('role', { autoComplete: 'organization-title' })}
         </Field>
-        <div className="fm-span">
-          <Field id={id('website')} label="Company website" error={errors.website} optional>
-            {input('website', { type: 'url', inputMode: 'url' })}
-          </Field>
-        </div>
         <Chips
           id={id('industry')}
           legend="Industry"
@@ -441,52 +431,9 @@ export function InviteForm({
           error={errors.industry}
           field={register('industry')}
         />
-        <Chips
-          id={id('revenue')}
-          legend="Annual revenue"
-          options={REVENUE_OPTIONS}
-          labels={REVENUE_LABELS}
-          required
-          hint="Kept private. It helps us put you in rooms with people at your stage."
-          error={errors.revenue}
-          field={register('revenue')}
-        />
-        <Chips
-          id={id('team')}
-          legend="Team size"
-          options={TEAM_OPTIONS}
-          labels={TEAM_LABELS}
-          required
-          error={errors.team}
-          field={register('team')}
-        />
       </Group>
 
-      <Group title="Right now" {...grp(2)}>
-        <Chips
-          id={id('obstacles')}
-          legend="What’s your biggest obstacle?"
-          note={`Choose up to ${MAX_OBSTACLES}`}
-          options={OBSTACLE_OPTIONS}
-          labels={OBSTACLE_LABELS}
-          multiple
-          required
-          error={errors.obstacles}
-          field={register('obstacles')}
-          isDisabled={(option) => obstaclesFull && !obstacles.includes(option)}
-        />
-        <div className="fm-span">
-          <Field id={id('challenge')} label="Tell us more about it" error={errors.challenge} optional>
-            <textarea
-              id={id('challenge')}
-              className="fm-input fm-textarea"
-              rows={3}
-              aria-invalid={errors.challenge ? true : undefined}
-              aria-describedby={describedBy('challenge')}
-              {...register('challenge')}
-            />
-          </Field>
-        </div>
+      <Group title="Your room" {...grp(2)}>
         <Chips
           id={id('meet')}
           legend="Who do you want to meet?"
@@ -497,6 +444,26 @@ export function InviteForm({
           required
           error={errors.meet}
           field={register('meet')}
+        />
+        <Chips
+          id={id('revenue')}
+          legend="Annual revenue"
+          options={REVENUE_OPTIONS}
+          labels={REVENUE_LABELS}
+          hint="Optional and kept private. It helps us put you in rooms with people at your stage."
+          error={errors.revenue}
+          field={register('revenue')}
+        />
+        <Chips
+          id={id('obstacles')}
+          legend="What’s your biggest obstacle right now?"
+          note={`Optional, choose up to ${MAX_OBSTACLES}`}
+          options={OBSTACLE_OPTIONS}
+          labels={OBSTACLE_LABELS}
+          multiple
+          error={errors.obstacles}
+          field={register('obstacles')}
+          isDisabled={(option) => obstaclesFull && !obstacles.includes(option)}
         />
         <div className="fm-span">
           <Field
@@ -513,48 +480,6 @@ export function InviteForm({
               aria-invalid={errors.offer ? true : undefined}
               aria-describedby={describedBy('offer', true)}
               {...register('offer')}
-            />
-          </Field>
-        </div>
-        <Chips
-          id={id('buying')}
-          legend="Planning to buy or hire for any of these in the next six months?"
-          note="Optional, choose any"
-          options={BUYING_OPTIONS}
-          labels={BUYING_LABELS}
-          multiple
-          field={register('buying')}
-        />
-      </Group>
-
-      <Group title="Events" {...grp(3)}>
-        <Chips
-          id={id('formats')}
-          legend="Which events interest you?"
-          note="Optional, choose any"
-          options={FORMAT_OPTIONS}
-          labels={FORMAT_LABELS}
-          multiple
-          field={register('formats')}
-        />
-        <Chips
-          id={id('source')}
-          legend="How did you hear about us?"
-          options={SOURCE_OPTIONS}
-          labels={SOURCE_LABELS}
-          required
-          error={errors.source}
-          field={register('source')}
-        />
-        <div className="fm-span">
-          <Field id={id('referrer')} label="Did someone refer you? Who?" error={errors.referrer} optional>
-            <input
-              id={id('referrer')}
-              className="fm-input"
-              type="text"
-              aria-invalid={errors.referrer ? true : undefined}
-              aria-describedby={describedBy('referrer')}
-              {...register('referrer')}
             />
           </Field>
         </div>

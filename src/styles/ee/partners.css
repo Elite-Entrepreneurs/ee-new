@@ -1079,29 +1079,27 @@ html.has-motion .pt-facts:not(.in-view)::before {
   color: var(--muted);
 }
 
-/* Shown above the first field while the form has nowhere to send to. Plain text on the panel,
-   ruled off from the fields, so no box sits inside the form's card. */
+/* No destination configured: the email path stands in for the form, so nobody fills in fields
+   that can only be refused at the end. */
 .fm-closed {
-  display: flex;
-  gap: var(--space-sm);
-  align-items: flex-start;
-  padding-bottom: var(--space-lg);
-  border-bottom: 1px solid var(--line);
-  font-size: var(--fs-small);
-  line-height: 1.55;
-  color: var(--ink-soft);
+  display: grid;
+  justify-items: start;
+  gap: var(--space-md);
+  padding-block: var(--space-lg);
 }
 
-.fm-closed__icon {
-  flex: none;
-  margin-top: 2px;
-  color: var(--muted);
-}
-
-.fm-closed .tlink {
-  font-size: inherit;
+.fm-closed__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-title);
   font-weight: 500;
-  color: var(--ink);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.fm-closed__text {
+  max-width: 28rem;
+  color: var(--muted);
+  line-height: 1.55;
 }
 
 .fm-grid {

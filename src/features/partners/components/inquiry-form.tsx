@@ -3,8 +3,7 @@
 import { standardSchemaResolver } from '@hookform/resolvers/standard-schema';
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { useForm, type FieldError, type UseFormRegisterReturn } from 'react-hook-form';
-import { Mail } from 'lucide-react';
-import { ArrowIcon, ButtonLink, CheckIcon, ICON_STROKE, SlotText } from '@/components/ee/primitives';
+import { ArrowIcon, ButtonLink, CheckIcon, SlotText } from '@/components/ee/primitives';
 import {
   AUDIENCE_LABELS,
   AUDIENCE_OPTIONS,
@@ -293,6 +292,27 @@ export function InquiryForm({
   );
   const busy = isSubmitting;
 
+  // Nothing is set up to receive inquiries: lead with the email path instead of a long form.
+  if (!accepting) {
+    return (
+      <div className="fm-closed" role="note">
+        <p className="fm-closed__title">Start the conversation by email</p>
+        <p className="fm-closed__text">
+          Tell us about your brand and what you want from the room. We reply personally.
+        </p>
+        <a
+          className="btn btn--primary"
+          href={`mailto:${contactEmail}?subject=Partnering%20with%20Elite%20Entrepreneurs`}
+        >
+          <span className="btn__label">Email {contactEmail}</span>
+          <span className="btn__chip" aria-hidden="true">
+            <ArrowIcon />
+          </span>
+        </a>
+      </div>
+    );
+  }
+
   return (
     <form
       className="fm pt-form"
@@ -301,18 +321,6 @@ export function InquiryForm({
       aria-busy={busy}
       aria-labelledby="pt-inq-title"
     >
-      {accepting ? null : (
-        <p className="fm-closed" role="note">
-          <Mail className="fm-closed__icon" size={16} aria-hidden="true" {...ICON_STROKE} />
-          <span>
-            We’re not taking requests through this form just yet. Email us at{' '}
-            <a className="tlink" href={`mailto:${contactEmail}?subject=Partnering%20with%20Elite%20Entrepreneurs`}>
-              {contactEmail}
-            </a>{' '}
-            and we’ll get back to you.
-          </span>
-        </p>
-      )}
       <p className="fm-note">
         Fields marked <span aria-hidden="true">*</span>
         <span className="sr-only">with an asterisk</span> are required.
