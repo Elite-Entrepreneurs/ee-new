@@ -33,11 +33,8 @@ export function EventsSidequests({ content, next }: { content: EventsSidequestsC
             </p>
 
             <ol className="ev-quests__ideas" data-stagger>
-              {content.ideas.map((idea, i) => (
+              {content.ideas.map((idea) => (
                 <li key={idea} className="ev-quests__idea" data-stagger-item>
-                  <span className="ev-quests__num" aria-hidden="true">
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
                   <span className="ev-quests__name">{idea}</span>
                 </li>
               ))}

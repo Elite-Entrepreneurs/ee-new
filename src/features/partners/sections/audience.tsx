@@ -1,9 +1,5 @@
-import { Briefcase, Clapperboard, Code, Megaphone, ShoppingBag, TrendingUp } from 'lucide-react';
-import { Ico, Photo, SectionIndex } from '@/components/ee/primitives';
+import { Photo, SectionIndex } from '@/components/ee/primitives';
 import type { PartnersAudienceContent } from '@/services/content';
-
-// Decorative, matched to the list by position.
-const ICONS = [ShoppingBag, Briefcase, Megaphone, Code, TrendingUp, Clapperboard];
 
 /**
  * Who's in the room: the heading and a line on who the room is, then a grid of the groups in
@@ -30,11 +26,8 @@ export function PartnersAudience({ content }: { content: PartnersAudienceContent
 
           <div className="pt-aud__body">
             <ul className="pt-roles" data-stagger>
-              {content.items.map((item, i) => (
+              {content.items.map((item) => (
                 <li key={item.title} className="pt-roles__item" data-stagger-item>
-                  <span className="pt-roles__num" aria-hidden="true">
-                    <Ico icon={ICONS[i % ICONS.length]!} />
-                  </span>
                   <h3 className="pt-roles__title">{item.title}</h3>
                   <p className="pt-roles__text">{item.text}</p>
                 </li>

@@ -1,9 +1,5 @@
-import { Mic, Star, Users } from 'lucide-react';
-import { HeadlineText, Ico, Photo, SectionIndex } from '@/components/ee/primitives';
+import { HeadlineText, Photo, SectionIndex } from '@/components/ee/primitives';
 import type { AboutDifferentContent } from '@/services/content';
-
-// Decorative, matched to the list by position.
-const ICONS = [Users, Mic, Star];
 
 /**
  * How we're different, on a warm beige band. The opening line is the heading; the three points
@@ -23,11 +19,8 @@ export function AboutDifferent({ content }: { content: AboutDifferentContent }) 
               {content.heading}
             </h2>
             <ol className="ab-diff__points">
-              {content.points.map((point, i) => (
+              {content.points.map((point) => (
                 <li key={point} className="ab-diff__point">
-                  <span className="ab-diff__num" aria-hidden="true">
-                    <Ico icon={ICONS[i % ICONS.length]!} />
-                  </span>
                   <p data-reveal="words">{point}</p>
                 </li>
               ))}

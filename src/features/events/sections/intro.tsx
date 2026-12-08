@@ -27,11 +27,8 @@ export function EventsIntro({ content }: { content: EventsIntroContent }) {
           </div>
 
           <ol className="ev-intro__list" data-stagger>
-            {content.principles.map((item, i) => (
+            {content.principles.map((item) => (
               <li key={item.title} className="ev-intro__item" data-stagger-item>
-                <span className="ev-intro__num" aria-hidden="true">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
                 <div>
                   <h3 className="ev-intro__name">{item.title}</h3>
                   <p className="ev-intro__desc">{item.text}</p>

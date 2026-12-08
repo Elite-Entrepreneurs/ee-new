@@ -24,7 +24,7 @@ export function Proof({ content }: { content: ProofContent }) {
   return (
     <section className="hm-proof" aria-labelledby="proof-title">
       <div className="wrap">
-        <h2 id="proof-title" className="mono hm-proof__label" data-reveal="fade">
+        <h2 id="proof-title" className="hm-proof__label" data-reveal="fade">
           {content.label}
         </h2>
       </div>

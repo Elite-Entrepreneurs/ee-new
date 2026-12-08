@@ -146,17 +146,8 @@
 
 .ev-intro__item {
   display: grid;
-  grid-template-columns: 2.5rem minmax(0, 1fr);
-  gap: var(--space-md);
   padding-block: var(--space-lg);
   border-bottom: 1px solid var(--line);
-}
-
-.ev-intro__num {
-  padding-top: 0.35rem;
-  font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  color: var(--muted);
 }
 
 .ev-intro__name {
@@ -282,11 +273,8 @@ html:not(.has-motion) .ev-seats li {
 }
 
 .ev-fifteen__detail {
-  font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--accent-ink);
+  font-size: var(--fs-small);
 }
 
 @media (min-width: 992px) {
@@ -367,15 +355,6 @@ html:not(.has-motion) .ev-seats li {
     padding-left: var(--space-sm);
     color: var(--c-brown);
   }
-}
-
-.ev-quests__num {
-  flex: none;
-  font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  letter-spacing: 0.06em;
-  color: var(--muted);
-  transform: translateY(-0.35em);
 }
 
 /* "First up": a torn-off ticket stub, a perforated edge between label and event. */
@@ -537,11 +516,8 @@ html:not(.has-motion) .ev-seats li {
   padding: 0.45rem 0.85rem;
   border: 1px solid var(--line-strong);
   border-radius: 999px;
-  font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--accent-ink);
+  font-size: var(--fs-small);
 }
 
 .ev-shop__copy .ev-ticket {

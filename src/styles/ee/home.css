@@ -166,11 +166,8 @@
 /* "Businesses in the room": the label that frames the logos below it. */
 .hm-proof__label {
   padding-top: var(--space-xl);
-  font-size: var(--fs-label);
-  font-weight: 400;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--muted);
+  font-size: var(--fs-small);
 }
 
 /* Partner logos on a slow loop, faded at both edges. */
@@ -381,12 +378,8 @@
 .hm-aud__title {
   padding-bottom: var(--space-md);
   border-bottom: 1px solid var(--ink);
-  font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  font-weight: 400;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--c-deep);
+  font-size: var(--fs-small);
 }
 
 .hm-aud__item {
@@ -396,41 +389,16 @@
 }
 
 .hm-aud__col--for .hm-aud__item {
-  display: grid;
-  grid-template-columns: 3.5rem minmax(0, 1fr);
-  align-items: center;
   font-size: var(--fs-title);
   line-height: 1.15;
   letter-spacing: -0.03em;
 }
 
-/* Hairline circle holding a 1.5px line icon; fills softly when the row is hovered. */
-.hm-aud__icon {
-  display: inline-grid;
-  place-items: center;
-  width: 2.5rem;
-  aspect-ratio: 1;
-  border: 1px solid var(--line-strong);
-  border-radius: 50%;
-  color: var(--c-deep);
-  transition:
-    background-color var(--t-med) var(--ease),
-    border-color var(--t-med) var(--ease);
-}
-
 .hm-aud__icon--not {
-  width: 1.75rem;
+  display: inline-block;
   margin-right: var(--space-sm);
-  border-color: var(--line);
   color: var(--muted);
   vertical-align: middle;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .hm-aud__col--for .hm-aud__item:hover .hm-aud__icon {
-    background: var(--stone);
-    border-color: var(--ink);
-  }
 }
 
 .hm-aud__col--not .hm-aud__title {
@@ -509,17 +477,6 @@ html.has-motion .hm-aud__col--not:not(.in-view) .hm-aud__strike {
   transition:
     transform var(--t-slow) var(--ease),
     color var(--t-med) var(--ease);
-}
-
-/* Index number as a superscript tucked against the name. */
-.eco__num {
-  margin-left: 0.18em;
-  vertical-align: top;
-  font-family: var(--font-sans);
-  font-size: var(--fs-label);
-  font-weight: 400;
-  letter-spacing: 0.02em;
-  color: var(--muted);
 }
 
 .eco__text {
@@ -799,12 +756,9 @@ html.has-motion .hm-aud__col--not:not(.in-view) .hm-aud__strike {
   padding: 0 14px;
   border-radius: 999px;
   background: rgba(48, 40, 32, 0.07);
-  font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--ink-soft);
   max-width: 100%;
+  font-size: var(--fs-small);
 }
 
 .cal__go {
@@ -1616,54 +1570,5 @@ html.has-motion .hm-aud__col--not:not(.in-view) .hm-aud__strike {
   .hm-gal__tile img,
   .recap__disc {
     transition: none;
-  }
-}
-
-/* ─── Minimal graphics (components/ee/graphics.tsx) ───────────────────────── */
-
-/* Hero: a ring of text turning on the photo's top-left corner, cut out with a ring of page colour. */
-.hm-hero__inset {
-  position: relative;
-}
-
-.gfx-badge {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  width: clamp(92px, 9vw, 128px);
-  aspect-ratio: 1;
-  translate: -50% -38%;
-  border-radius: 50%;
-  background: var(--bg);
-  color: var(--c-deep);
-}
-
-.gfx-badge__ring {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  animation: gfx-spin 40s linear infinite;
-}
-
-.gfx-badge__ring text {
-  fill: currentColor;
-  font-family: var(--font-mono);
-  font-size: 9.5px;
-  text-transform: uppercase;
-}
-
-@keyframes gfx-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .gfx-badge__ring {
-    animation: none;
   }
 }

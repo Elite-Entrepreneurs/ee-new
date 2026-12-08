@@ -1,4 +1,3 @@
-import { RotatingBadge } from '@/components/ee/graphics';
 import { ButtonLink, HeadlineText, Photo } from '@/components/ee/primitives';
 import type { HeroContent } from '@/services/content';
 
@@ -34,7 +33,6 @@ export function Hero({ content }: { content: HeroContent }) {
             <div data-drift="28">
               <Photo image={content.inset} sizes="(min-width: 992px) 22vw, 40vw" priority reveal={false} />
             </div>
-            <RotatingBadge />
           </div>
         </div>
       </div>

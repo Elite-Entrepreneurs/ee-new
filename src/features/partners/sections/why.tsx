@@ -1,9 +1,5 @@
-import { Camera, Infinity, Users } from 'lucide-react';
-import { Ico, Photo, SectionIndex } from '@/components/ee/primitives';
+import { Photo, SectionIndex } from '@/components/ee/primitives';
 import type { PartnersWhyContent } from '@/services/content';
-
-// Decorative, matched to the list by position.
-const ICONS = [Users, Camera, Infinity];
 
 /**
  * Why brands partner with EE: the headline runs wide; the argument sits beside a tall photo
@@ -38,11 +34,8 @@ export function PartnersWhy({ content }: { content: PartnersWhyContent }) {
         </div>
 
         <ol className="pt-reasons" data-inview data-stagger>
-          {content.benefits.map((benefit, i) => (
+          {content.benefits.map((benefit) => (
             <li key={benefit.title} className="pt-reasons__item" data-stagger-item>
-              <span className="pt-reasons__num" aria-hidden="true">
-                <Ico icon={ICONS[i % ICONS.length]!} />
-              </span>
               <h3 className="pt-reasons__title">{benefit.title}</h3>
               {benefit.text ? <p className="pt-reasons__text">{benefit.text}</p> : null}
             </li>

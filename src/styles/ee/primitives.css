@@ -128,22 +128,8 @@
   display: flex;
   align-items: baseline;
   gap: var(--space-sm);
-  font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--ink);
-}
-
-.sx__icon {
-  display: inline-grid;
-  place-items: center;
-  width: 2rem;
-  aspect-ratio: 1;
-  margin-right: auto;
-  border: 1px solid var(--line-strong);
-  border-radius: 50%;
-  color: var(--c-deep);
+  font-size: var(--fs-small);
 }
 
 /* No label: just the ruled line, sitting closer to the heading. */
@@ -687,72 +673,4 @@
 .cal__right > *,
 .nl {
   min-width: 0;
-}
-
-/* Corner rings (components/ee/graphics.tsx): a quiet hairline motif behind the content. */
-.has-rings {
-  position: relative;
-  overflow: clip;
-}
-
-.has-rings > :not(.gfx-rings) {
-  position: relative;
-}
-
-.gfx-rings {
-  position: absolute;
-  width: clamp(160px, 24vw, 340px);
-  fill: none;
-  stroke: var(--line-strong);
-  stroke-width: 1;
-  opacity: 0.5;
-  pointer-events: none;
-}
-
-.gfx-rings--br {
-  right: 0;
-  bottom: 0;
-}
-
-.gfx-rings--bl {
-  bottom: 0;
-  left: 0;
-  scale: -1 1;
-}
-
-.gfx-rings--tr {
-  top: 0;
-  right: 0;
-  scale: 1 -1;
-}
-
-.gfx-rings--tl {
-  top: 0;
-  left: 0;
-  scale: -1 -1;
-}
-
-/* On dark panels the rings go light. */
-.on-dark .gfx-rings,
-.hm-band .gfx-rings {
-  stroke: var(--c-ivory);
-  opacity: 0.18;
-}
-
-/* Icon chip: replaces list numbers (components/ee/primitives.tsx, `Ico`). */
-.ico {
-  display: inline-grid;
-  flex: none;
-  place-items: center;
-  width: 2.25rem;
-  aspect-ratio: 1;
-  border: 1px solid var(--line-strong);
-  border-radius: 50%;
-  color: var(--c-deep);
-  line-height: 1;
-  letter-spacing: 0;
-}
-
-.ico--lg {
-  width: 3.5rem;
 }

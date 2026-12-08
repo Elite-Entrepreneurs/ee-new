@@ -12,7 +12,7 @@ import type { EcosystemItem } from '@/services/content';
 export function EcosystemIndex({ items }: { items: EcosystemItem[] }) {
   return (
     <ol className="eco" data-stagger>
-      {items.map((item, i) => (
+      {items.map((item) => (
         <li key={item.name} className={cn('eco__row', item.href && 'is-link')} data-stagger-item>
           <div className="eco__media">
             <Image
@@ -34,9 +34,6 @@ export function EcosystemIndex({ items }: { items: EcosystemItem[] }) {
               ) : (
                 <SlotText text={item.name} />
               )}
-              <span className="eco__num" aria-hidden="true">
-                {String(i + 1).padStart(2, '0')}
-              </span>
             </h3>
             {item.text ? <p className="eco__text">{item.text}</p> : null}
           </div>

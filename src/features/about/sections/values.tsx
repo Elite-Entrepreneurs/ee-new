@@ -1,9 +1,5 @@
-import { Compass, Gem, Heart, Sparkles } from 'lucide-react';
-import { Ico, SectionIndex, SlotText } from '@/components/ee/primitives';
+import { SectionIndex, SlotText } from '@/components/ee/primitives';
 import type { AboutValuesContent } from '@/services/content';
-
-// Decorative, matched to the list by position.
-const ICONS = [Compass, Heart, Gem, Sparkles];
 
 const isPlaceholder = (text: string) => /^\[[^\]]+\]$/.test(text.trim());
 
@@ -24,9 +20,6 @@ export function AboutValues({ content }: { content: AboutValuesContent }) {
         <ol className="ab-values__list" data-inview data-stagger>
           {content.values.map((value, i) => (
             <li key={i} className={isPlaceholder(value.word) ? 'ab-value is-pending' : 'ab-value'} data-stagger-item>
-              <span className="ab-value__num" aria-hidden="true">
-                <Ico icon={ICONS[i % ICONS.length]!} />
-              </span>
               <h3 className="ab-value__word">
                 <SlotText text={value.word} />
               </h3>
