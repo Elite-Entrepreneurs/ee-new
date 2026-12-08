@@ -90,6 +90,8 @@ export interface HeroContent {
   /** Wide main photo and a small overlapping detail. */
   image: ImageAsset;
   inset: ImageAsset;
+  /** The formats, run as a strip of links under the photo. */
+  formats: Link[];
 }
 
 export interface ProofContent {

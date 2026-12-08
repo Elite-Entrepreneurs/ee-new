@@ -306,6 +306,13 @@ const homePage: HomePageContent = {
     secondaryCta: { label: 'Partner with us', href: ROUTES.partners },
     image: STOCK.crowd,
     inset: STOCK.toast,
+    formats: [
+      { label: 'The Fifteen', href: `${ROUTES.events}#the-fifteen` },
+      { label: 'Sidequests', href: `${ROUTES.events}#sidequests` },
+      { label: 'Workshops', href: `${ROUTES.events}#workshops` },
+      { label: 'Founders After Five', href: `${ROUTES.events}#founders-after-five` },
+      { label: 'The Summit', href: ROUTES.events },
+    ],
   },
 
   proof: {
