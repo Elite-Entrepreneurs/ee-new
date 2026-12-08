@@ -3,8 +3,10 @@ import type { ReactNode } from 'react';
 import { fontVariables } from './fonts';
 import './globals.css';
 import { siteConfig } from '@/config/site';
+import { InviteModal } from '@/features/invite/components/invite-modal';
 import { JsonLd } from '@/lib/seo/json-ld';
-import { getSiteSettings } from '@/services/content';
+import { getInvitePage, getSiteSettings } from '@/services/content';
+import { getInviteIntegrations } from '@/services/invites/config';
 
 export const metadata: Metadata = {
   metadataBase: siteConfig.url,
@@ -37,7 +39,8 @@ export const viewport: Viewport = {
 const HEAD_SCRIPT = `(function(w,d){var n=d.documentElement;n.classList.add('js');try{if(!w.matchMedia('(prefers-reduced-motion: reduce)').matches)n.classList.add('has-motion');}catch(e){}w.setTimeout(function(){if(!n.classList.contains('motion-ready'))n.classList.add('motion-fallback')},4000)})(window,document);`;
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
-  const { brand } = await getSiteSettings();
+  const [{ brand, contact }, invite] = await Promise.all([getSiteSettings(), getInvitePage()]);
+  const integrations = getInviteIntegrations();
   return (
     <html lang={siteConfig.language} className={fontVariables} suppressHydrationWarning>
       <head>
@@ -57,6 +60,13 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           }}
         />
         {children}
+        <InviteModal
+          title={invite.label}
+          lead={invite.lead}
+          form={invite.form}
+          contactEmail={contact.email}
+          accepting={Boolean(integrations.crm || integrations.slack)}
+        />
       </body>
     </html>
   );

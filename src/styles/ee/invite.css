@@ -165,3 +165,195 @@
     align-self: start;
   }
 }
+
+/* ─── Popup ───────────────────────────────────────────────────────────────── */
+
+html:has(.iv-modal[open]) {
+  overflow: hidden;
+}
+
+.iv-modal {
+  width: min(680px, calc(100vw - 1.5rem));
+  max-width: none;
+  max-height: min(92dvh, 880px);
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: 0 40px 80px -30px rgba(48, 40, 32, 0.5);
+}
+
+.iv-modal[open] {
+  display: flex;
+  flex-direction: column;
+  animation: iv-pop 0.35s var(--ease) both;
+}
+
+.iv-modal::backdrop {
+  background: rgba(34, 28, 22, 0.55);
+  backdrop-filter: blur(6px);
+}
+
+.iv-modal[open]::backdrop {
+  animation: iv-fade 0.35s var(--ease) both;
+}
+
+@keyframes iv-pop {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+}
+
+@keyframes iv-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.iv-modal__head {
+  display: flex;
+  flex: none;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-lg) var(--space-xl) var(--space-md);
+}
+
+.iv-modal__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-title);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+.iv-modal__lead {
+  max-width: 34em;
+  margin-top: var(--space-xs);
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.iv-modal__close {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 2.5rem;
+  aspect-ratio: 1;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  color: var(--c-deep);
+  transition: background-color var(--t-med) var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .iv-modal__close:hover {
+    background: var(--stone);
+  }
+}
+
+.iv-modal__body {
+  flex: 1;
+  min-height: 0;
+  padding: 0 var(--space-xl) var(--space-lg);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.iv-modal__loading {
+  padding-block: var(--space-xl);
+  color: var(--muted);
+}
+
+/* Progress: step count and name over a bar that fills as you go; stays in view while scrolling. */
+.iv-progress {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding-block: var(--space-sm) var(--space-md);
+  background: var(--white);
+}
+
+.iv-progress__meta {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--space-xs);
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.iv-progress__meta span:last-child {
+  color: var(--ink);
+}
+
+.iv-progress__bar {
+  height: 4px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--line);
+}
+
+.iv-progress__bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--c-brown);
+  transition: width 0.5s var(--ease);
+}
+
+/* One group at a time: no divider between them, and the title is a quiet heading. */
+.iv-form--stepped .iv-group {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.iv-form--stepped .iv-group__title {
+  font-size: var(--fs-lead);
+  outline: none;
+}
+
+/* Back / Continue stay pinned to the bottom edge of the popup. */
+.iv-form--stepped .fm-actions {
+  position: sticky;
+  bottom: calc(var(--space-lg) * -1);
+  z-index: 2;
+  margin-top: var(--space-xl);
+  padding-block: var(--space-md) var(--space-lg);
+  background: var(--white);
+}
+
+@media (max-width: 640px) {
+  .iv-modal {
+    width: 100vw;
+    max-width: none;
+    max-height: 100dvh;
+    height: 100dvh;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .iv-modal__head,
+  .iv-modal__body {
+    padding-inline: var(--space-md);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iv-modal[open],
+  .iv-modal[open]::backdrop {
+    animation: none;
+  }
+
+  .iv-progress__bar span {
+    transition: none;
+  }
+}

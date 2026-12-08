@@ -1,6 +1,6 @@
 'use client';
 
-import { Mail } from 'lucide-react';
+import { ArrowLeft, Mail } from 'lucide-react';
 import { ArrowIcon, CheckIcon, ICON_STROKE } from '@/components/ee/primitives';
 import { standardSchemaResolver } from '@hookform/resolvers/standard-schema';
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
@@ -31,6 +31,15 @@ import { cn } from '@/lib/utils';
 import type { InvitePageContent } from '@/services/content';
 
 const ENDPOINT = '/api/invite-request';
+
+/** The popup walks through the four groups one at a time; each step validates only its own fields. */
+const STEPS: readonly { title: string; fields: readonly (keyof InviteInput)[] }[] = [
+  { title: 'About you', fields: ['name', 'email', 'linkedin', 'city', 'phone', 'instagram'] },
+  { title: 'Your business', fields: ['company', 'role', 'website', 'industry', 'revenue', 'team'] },
+  { title: 'Right now', fields: ['obstacles', 'challenge', 'meet', 'offer', 'buying'] },
+  { title: 'Events', fields: ['formats', 'source', 'referrer', 'partnerConsent'] },
+];
+const LAST_STEP = STEPS.length - 1;
 
 type Status = { kind: 'idle' } | { kind: 'error'; message: string } | { kind: 'sent' };
 
@@ -137,12 +146,22 @@ function Chips<K extends string>({
   );
 }
 
-/** A numbered group of questions. */
-function Group({ index, title, children }: { index: string; title: string; children: ReactNode }) {
+/** A group of questions. Numbered on the page; in the stepped popup only the active one shows. */
+function Group({
+  index,
+  title,
+  hidden,
+  children,
+}: {
+  index?: string;
+  title: string;
+  hidden?: boolean;
+  children: ReactNode;
+}) {
   return (
-    <section className="iv-group" aria-label={title}>
-      <h2 className="iv-group__title">
-        <span className="iv-group__num">{index}</span>
+    <section className="iv-group" aria-label={title} hidden={hidden}>
+      <h2 className="iv-group__title" tabIndex={-1}>
+        {index ? <span className="iv-group__num">{index}</span> : null}
         {title}
       </h2>
       <div className="fm-grid">{children}</div>
@@ -162,7 +181,15 @@ export function InviteForm({
   content,
   contactEmail,
   accepting = true,
+  stepped = false,
+  labelledBy = 'iv-title',
+  onSent,
 }: {
+  /** One group at a time with a progress bar (the popup), instead of the whole form (the page). */
+  stepped?: boolean;
+  /** Id of the element that titles the form. */
+  labelledBy?: string;
+  onSent?: () => void;
   content: InvitePageContent['form'];
   contactEmail: string;
   /** False while no destination is configured: the email path is shown before the first field. */
@@ -174,11 +201,14 @@ export function InviteForm({
   const inFlight = useRef(false);
   const doneRef = useRef<HTMLDivElement>(null);
   const errorRef = useRef<HTMLDivElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
   const [status, setStatus] = useState<Status>({ kind: 'idle' });
+  const [step, setStep] = useState(0);
 
   const {
     register,
     handleSubmit,
+    trigger,
     watch,
     formState: { errors, isSubmitting },
   } = useForm<InviteInput>({
@@ -207,6 +237,32 @@ export function InviteForm({
 
   const obstacles = watch('obstacles');
   const obstaclesFull = (obstacles?.length ?? 0) >= MAX_OBSTACLES;
+
+  /** Moves to a step and puts focus on its title so screen readers announce it. */
+  const goTo = (next: number) => {
+    setStep(next);
+    requestAnimationFrame(() => {
+      const title = formRef.current?.querySelector<HTMLElement>('.iv-group:not([hidden]) .iv-group__title');
+      title?.focus({ preventScroll: true });
+      formRef.current?.closest<HTMLElement>('.iv-modal__body')?.scrollTo({ top: 0 });
+    });
+  };
+
+  const next = async () => {
+    const ok = await trigger([...STEPS[step]!.fields], { shouldFocus: true });
+    if (ok) goTo(step + 1);
+  };
+
+  /** A failed final submit jumps to the first step that holds an error. */
+  const onInvalid = (invalid: Record<string, unknown>) => {
+    if (!stepped) return;
+    const at = STEPS.findIndex((s) => s.fields.some((f) => f in invalid));
+    if (at >= 0 && at !== step) goTo(at);
+  };
+
+  useEffect(() => {
+    if (status.kind === 'sent') onSent?.();
+  }, [status.kind, onSent]);
 
   useEffect(() => {
     if (status.kind === 'sent') doneRef.current?.focus();
@@ -281,15 +337,46 @@ export function InviteForm({
     />
   );
   const busy = isSubmitting;
+  const grp = (i: number) => (stepped ? { hidden: step !== i } : { index: `0${i + 1}` });
 
   return (
     <form
-      className="fm iv-form"
+      ref={formRef}
+      className={cn('fm iv-form', stepped && 'iv-form--stepped')}
       noValidate
-      onSubmit={(event) => void handleSubmit(onValid)(event)}
+      onSubmit={(event) => {
+        // Enter inside a field moves to the next step instead of submitting early.
+        if (stepped && step < LAST_STEP) {
+          event.preventDefault();
+          void next();
+          return;
+        }
+        void handleSubmit(onValid, onInvalid)(event);
+      }}
       aria-busy={busy}
-      aria-labelledby="iv-title"
+      aria-labelledby={labelledBy}
     >
+      {stepped ? (
+        <div className="iv-progress">
+          <p className="iv-progress__meta">
+            <span>
+              Step {step + 1} of {STEPS.length}
+            </span>
+            <span>{STEPS[step]!.title}</span>
+          </p>
+          <div
+            className="iv-progress__bar"
+            role="progressbar"
+            aria-label="Form progress"
+            aria-valuemin={1}
+            aria-valuemax={STEPS.length}
+            aria-valuenow={step + 1}
+            aria-valuetext={`Step ${step + 1} of ${STEPS.length}: ${STEPS[step]!.title}`}
+          >
+            <span style={{ width: `${((step + 1) / STEPS.length) * 100}%` }} />
+          </div>
+        </div>
+      ) : null}
       {accepting ? null : (
         <p className="fm-closed" role="note">
           <Mail className="fm-closed__icon" size={16} aria-hidden="true" {...ICON_STROKE} />
@@ -307,7 +394,7 @@ export function InviteForm({
         <span className="sr-only">with an asterisk</span> are required.
       </p>
 
-      <Group index="01" title="About you">
+      <Group title="About you" {...grp(0)}>
         <Field id={id('name')} label="Full name" error={errors.name}>
           {input('name', { autoComplete: 'name' })}
         </Field>
@@ -333,7 +420,7 @@ export function InviteForm({
         </Field>
       </Group>
 
-      <Group index="02" title="Your business">
+      <Group title="Your business" {...grp(1)}>
         <Field id={id('company')} label="Company" error={errors.company}>
           {input('company', { autoComplete: 'organization' })}
         </Field>
@@ -375,7 +462,7 @@ export function InviteForm({
         />
       </Group>
 
-      <Group index="03" title="Right now">
+      <Group title="Right now" {...grp(2)}>
         <Chips
           id={id('obstacles')}
           legend="What’s your biggest obstacle?"
@@ -440,7 +527,7 @@ export function InviteForm({
         />
       </Group>
 
-      <Group index="04" title="Events">
+      <Group title="Events" {...grp(3)}>
         <Chips
           id={id('formats')}
           legend="Which events interest you?"
@@ -495,12 +582,33 @@ export function InviteForm({
       ) : null}
 
       <div className="fm-actions">
-        <button type="submit" className="btn btn--primary fm-submit" disabled={busy} aria-disabled={busy}>
-          <span className="btn__label">{busy ? 'Sending…' : content.submitLabel}</span>
-          <span className="btn__chip" aria-hidden="true">
-            {busy ? <span className="fm-spinner" /> : <ArrowIcon />}
-          </span>
-        </button>
+        {stepped && step > 0 ? (
+          <button type="button" className="btn btn--secondary" onClick={() => goTo(step - 1)} disabled={busy}>
+            <ArrowLeft className="btn__icon" size={16} aria-hidden="true" {...ICON_STROKE} />
+            <span className="btn__label">Back</span>
+          </button>
+        ) : null}
+        {stepped && step < LAST_STEP ? (
+          <button key="next" type="button" className="btn btn--primary fm-submit" onClick={() => void next()}>
+            <span className="btn__label">Continue</span>
+            <span className="btn__chip" aria-hidden="true">
+              <ArrowIcon />
+            </span>
+          </button>
+        ) : (
+          <button
+            key="submit"
+            type="submit"
+            className="btn btn--primary fm-submit"
+            disabled={busy}
+            aria-disabled={busy}
+          >
+            <span className="btn__label">{busy ? 'Sending…' : content.submitLabel}</span>
+            <span className="btn__chip" aria-hidden="true">
+              {busy ? <span className="fm-spinner" /> : <ArrowIcon />}
+            </span>
+          </button>
+        )}
       </div>
     </form>
   );
