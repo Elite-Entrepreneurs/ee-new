@@ -29,7 +29,6 @@ export function RecapVideo({ video }: { video: GalleryContent['video'] }) {
             quality={85}
             className="recap__poster"
             style={poster.focus ? { objectPosition: poster.focus } : undefined}
-            data-parallax=""
           />
           <button type="button" className="recap__play" onClick={() => setPlaying(true)} aria-label={video.playLabel}>
             <span className="recap__disc" aria-hidden="true">

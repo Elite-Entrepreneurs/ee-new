@@ -363,9 +363,10 @@
 
 /* ─── 4. Who you'll meet ──────────────────────────────────────────────────── */
 
-/* Plain ground: the page alternates plain and tinted sections (story, who, gallery, close plain; ways, calendar, voices tinted). */
+/* The page alternates tinted and plain sections: story, who, prints and the close are tinted; ways, calendar and voices plain. */
 .hm-aud {
-  background: transparent;
+  --accent-ink: var(--c-deep); /* AA on the tinted band */
+  background: var(--ivory);
 }
 
 .hm-aud__head {
@@ -430,8 +431,7 @@
 /* ─── 6. Coming up ────────────────────────────────────────────────────────── */
 
 .hm-cal {
-  --accent-ink: var(--c-deep); /* AA on the tinted band */
-  background: var(--ivory);
+  --accent-ink: var(--c-deep);
 }
 
 /* Two halves split by a centre hairline that draws down the section: heading and event name
@@ -890,8 +890,7 @@
 /* ─── 8. What people say ──────────────────────────────────────────────────── */
 
 .hm-tst {
-  --accent-ink: var(--c-deep); /* AA on the tinted band */
-  background: var(--ivory);
+  --accent-ink: var(--c-deep);
 }
 
 .tst {
@@ -1581,6 +1580,11 @@
 
 /* ─── The story (editorial pair) ──────────────────────────────────────────── */
 
+.hm-story {
+  --accent-ink: var(--c-deep); /* AA on the tinted band */
+  background: var(--ivory);
+}
+
 .hm-story__grid {
   display: grid;
   gap: var(--block-gap);
@@ -1643,11 +1647,6 @@
 }
 
 /* ─── Ways into the room (photo mosaic) ───────────────────────────────────── */
-
-.hm-ways {
-  --accent-ink: var(--c-deep); /* AA on the tinted band */
-  background: var(--ivory);
-}
 
 .hm-ways__grid {
   display: grid;
@@ -1784,5 +1783,242 @@
 
   .hm-tile--4 {
     grid-column: span 7;
+  }
+}
+
+/* ─── What it feels like (printed frames on a filmstrip) ─────────────────── */
+
+.hm-prints {
+  --accent-ink: var(--c-deep); /* AA on the tinted band */
+  --gh: 62vw; /* height of the video frame; every print is sized from it */
+  --prints-edge: calc(max(0px, (100vw - var(--container) - var(--gutter) * 2) / 2) + var(--gutter));
+  background: var(--ivory);
+  overflow: clip;
+}
+
+.hm-prints__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-md) var(--space-xl);
+  margin-bottom: var(--head-gap);
+}
+
+.hm-prints__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.hm-prints__title .serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.08em;
+  letter-spacing: -0.015em;
+  color: var(--c-brown);
+}
+
+.hm-prints__intro {
+  max-width: 30ch;
+  font-size: var(--fs-lead);
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+/* Swipeable by default (phones, short screens, no JS); held and slid by the scroll on wide screens. */
+.hm-prints__viewport {
+  overflow-x: auto;
+  padding-block: var(--space-md) var(--space-xl);
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--prints-edge);
+  scrollbar-width: none;
+}
+
+.hm-prints__viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.hm-prints__strip {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-lg);
+  width: max-content;
+  /* The first print lines up with the heading (the .wrap content edge). */
+  padding-inline: var(--prints-edge);
+  list-style: none;
+}
+
+.hm-print {
+  flex: none;
+  scroll-snap-align: start;
+}
+
+.hm-print figure {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.hm-print__mat {
+  padding: 12px;
+  border-radius: 4px;
+  background: var(--white);
+  box-shadow: 0 18px 36px -24px rgba(48, 40, 32, 0.45);
+}
+
+.hm-print__frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.hm-print__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hm-print figcaption {
+  padding-left: 2px;
+  font-size: var(--fs-small);
+  color: var(--ink-soft);
+}
+
+/* Sizes come from --gh so the strip scales with the screen. Phones get their own proportions. */
+.hm-print--video .hm-print__frame {
+  width: 82vw;
+  height: 56vw;
+}
+
+.hm-print--1 .hm-print__frame,
+.hm-print--3 .hm-print__frame {
+  width: 62vw;
+  height: 76vw;
+}
+
+.hm-print--2 .hm-print__frame,
+.hm-print--4 .hm-print__frame {
+  width: 72vw;
+  height: 54vw;
+}
+
+.hm-print--video .recap {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  border-radius: 0;
+}
+
+.hm-prints__progress {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .hm-prints {
+    --gh: clamp(15rem, 100svh - 27rem, 30rem);
+  }
+
+  .hm-print--video .hm-print__frame {
+    width: calc(var(--gh) * 1.65);
+    height: var(--gh);
+  }
+
+  .hm-print--1 .hm-print__frame {
+    width: calc(var(--gh) * 0.65);
+    height: calc(var(--gh) * 0.83);
+  }
+
+  .hm-print--2 .hm-print__frame {
+    width: calc(var(--gh) * 0.83);
+    height: calc(var(--gh) * 0.65);
+  }
+
+  .hm-print--3 .hm-print__frame {
+    width: calc(var(--gh) * 0.65);
+    height: calc(var(--gh) * 0.91);
+  }
+
+  .hm-print--4 .hm-print__frame {
+    width: calc(var(--gh) * 0.83);
+    height: calc(var(--gh) * 0.74);
+  }
+
+  /* Staggered like prints pinned at different heights. */
+  .hm-print--1 {
+    margin-top: calc(var(--gh) * 0.13);
+  }
+
+  .hm-print--2 {
+    margin-top: calc(var(--gh) * 0.26);
+  }
+
+  .hm-print--3 {
+    margin-top: calc(var(--gh) * 0.04);
+  }
+
+  .hm-print--4 {
+    margin-top: calc(var(--gh) * 0.2);
+  }
+
+  .hm-prints__strip {
+    gap: var(--space-xl);
+  }
+}
+
+/*
+ * Held (wide, tall screens): the stage is taller than the screen by the strip's overflow (set by
+ * PageMotion as --prints-dist); the pin sticks to the viewport while the strip slides sideways.
+ */
+@media (min-width: 768px) and (min-height: 640px) {
+  html.has-motion:not(.motion-fallback) .hm-prints {
+    padding-block: 0;
+  }
+
+  html.has-motion:not(.motion-fallback) .hm-prints__stage {
+    height: calc(100svh + var(--prints-dist, 0px));
+  }
+
+  html.has-motion:not(.motion-fallback) .hm-prints__pin {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100svh;
+  }
+
+  html.has-motion:not(.motion-fallback) .hm-prints__viewport {
+    overflow: hidden;
+    scroll-snap-type: none;
+    padding-bottom: var(--space-md);
+  }
+
+  html.has-motion:not(.motion-fallback) .hm-prints__strip {
+    will-change: transform;
+  }
+
+  html.has-motion:not(.motion-fallback) .hm-prints__progress {
+    display: block;
+  }
+
+  .hm-prints__bar {
+    display: block;
+    height: 2px;
+    background: rgba(48, 40, 32, 0.16);
+    transform-origin: left;
+  }
+
+  .hm-prints__bar::after {
+    content: '';
+    display: block;
+    height: 100%;
+    background: var(--c-brown);
+    transform-origin: left;
+    transform: scaleX(var(--prints-progress, 0.2));
   }
 }

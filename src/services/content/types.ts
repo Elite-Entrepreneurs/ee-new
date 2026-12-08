@@ -174,6 +174,12 @@ export interface GalleryContent {
   heading: string;
   video: { src: string; poster: ImageAsset; playLabel: string };
   photos: ImageAsset[];
+  /** The filmstrip version: `accent` closes the title in the italic serif. */
+  title: Headline;
+  intro: string;
+  videoCaption: string;
+  /** Photos set as printed frames, each with a short caption. */
+  prints: { image: ImageAsset; caption: string }[];
 }
 
 export interface Testimonial {

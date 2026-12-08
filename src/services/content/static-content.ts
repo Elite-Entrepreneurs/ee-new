@@ -498,6 +498,18 @@ const homePage: HomePageContent = {
       EVENT.networking,
       STOCK.dinnerTable,
     ],
+    title: { text: 'What it feels', accent: 'like.' },
+    intro: 'The people, the rooms and the nights, from our own events.',
+    videoCaption: 'The recap',
+    prints: [
+      { image: STOCK.dinnerEvent, caption: 'A night on the water' },
+      { image: STOCK.mixer, caption: 'Rooftop mixer' },
+      { image: STOCK.networking, caption: 'The Summit reception' },
+      { image: STOCK.dinnerTalk, caption: 'At a mixer' },
+      { image: STOCK.toast, caption: 'On deck, Toronto' },
+      { image: EVENT.backdropTalk, caption: 'Rooftop mixer' },
+      { image: EVENT.networking, caption: 'Between the booths at the Summit' },
+    ],
   },
 
   testimonials: {

@@ -25,7 +25,7 @@ test.describe('responsive layout', () => {
       'People who show up to pitch, not to connect.',
       'Coming up.',
       'luma.com',
-      'What it feels like.',
+      'What it feels',
       'Max Sturtevant',
       'Put your brand in the rooms where business actually happens.',
       'Join our newsletter.',

@@ -46,7 +46,7 @@ export default async function HomePage() {
         <Calendar content={home.calendar} events={events} />
         <Gallery content={home.gallery} />
         <Testimonials content={home.testimonials} />
-        <AboutCta content={home.closing} id="hm-closing-title" />
+        <AboutCta content={home.closing} id="hm-closing-title" tinted />
         <PartnerBand content={home.partnerBand} />
         <Newsletter content={home.newsletter} copy={settings.newsletter} />
       </main>

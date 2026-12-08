@@ -742,3 +742,13 @@ html.has-motion .ab-cities:not(.in-view)::before {
     transition: none;
   }
 }
+
+/* On a tinted ground (the homepage) the panel turns raised white so it still stands out. */
+.ab-cta.is-tinted {
+  --accent-ink: var(--c-deep);
+  background: var(--ivory);
+}
+
+.ab-cta.is-tinted .ab-cta__panel {
+  background: var(--white);
+}

@@ -199,6 +199,42 @@ export function PageMotion() {
         );
       });
 
+      // Printed frames: on wide, tall screens the pinned stage (CSS sticky) holds while the scroll
+      // slides the filmstrip sideways; the progress bar fills with it. Elsewhere it stays a native
+      // swipeable row.
+      const prints = document.querySelector<HTMLElement>('[data-prints]');
+      if (prints && window.matchMedia('(min-width: 768px) and (min-height: 640px)').matches) {
+        const viewport = prints.querySelector<HTMLElement>('.hm-prints__viewport');
+        const strip = prints.querySelector<HTMLElement>('.hm-prints__strip');
+        if (viewport && strip) {
+          const distance = () => Math.max(0, strip.scrollWidth - viewport.clientWidth);
+          const setDistance = () => prints.style.setProperty('--prints-dist', `${distance()}px`);
+          ScrollTrigger.addEventListener('refreshInit', setDistance);
+          setDistance();
+          gsap.to(strip, {
+            x: () => -distance(),
+            ease: 'none',
+            force3D: true,
+            scrollTrigger: {
+              trigger: prints,
+              start: 'top top',
+              end: () => `+=${distance()}`,
+              scrub: true,
+              invalidateOnRefresh: true,
+              onUpdate: (self) => {
+                const start = viewport.clientWidth / strip.scrollWidth;
+                prints.style.setProperty('--prints-progress', String(start + (1 - start) * self.progress));
+              },
+            },
+          });
+          restores.push(() => {
+            ScrollTrigger.removeEventListener('refreshInit', setDistance);
+            prints.style.removeProperty('--prints-dist');
+            prints.style.removeProperty('--prints-progress');
+          });
+        }
+      }
+
       // The program: one format opens at a time. On wide, tall screens the list is held (sticky)
       // while the scroll steps through it; elsewhere it follows the list's progress as it scrolls
       // past. Either way the choice comes from scroll progress, not from the rows' positions, so
