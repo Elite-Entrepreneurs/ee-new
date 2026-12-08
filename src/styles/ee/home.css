@@ -1445,7 +1445,9 @@
 }
 
 /* The photo opens like a drawer: the row's height eases open while the picture un-masks and
-   settles. One row is open at a time: the first by default, then whichever is hovered or focused. */
+   settles. One row is open at a time: the active one (first on load, then whichever the scroll
+   has reached), or the one hovered or focused. Hover pauses while the page scrolls (`is-scrolling`)
+   so rows moving under a still pointer cannot fight the scroll. */
 .eco__reveal {
   grid-column: 1 / -1;
   display: grid;
@@ -1475,42 +1477,43 @@
   transition: transform 1.1s var(--ease);
 }
 
-.eco__row.is-default .eco__reveal,
-.eco__row:hover .eco__reveal,
-.eco__row:focus-within .eco__reveal {
+.eco__row.is-active .eco__reveal,
+.eco__row:focus-within .eco__reveal,
+.eco:not(.is-scrolling) .eco__row:hover .eco__reveal {
   grid-template-rows: 1fr;
 }
 
-.eco__row.is-default .eco__media,
-.eco__row:hover .eco__media,
-.eco__row:focus-within .eco__media {
+.eco__row.is-active .eco__media,
+.eco__row:focus-within .eco__media,
+.eco:not(.is-scrolling) .eco__row:hover .eco__media {
   clip-path: inset(0 0 0 0);
 }
 
-.eco__row.is-default .eco__media img,
-.eco__row:hover .eco__media img,
-.eco__row:focus-within .eco__media img {
+.eco__row.is-active .eco__media img,
+.eco__row:focus-within .eco__media img,
+.eco:not(.is-scrolling) .eco__row:hover .eco__media img {
   transform: none;
 }
 
-/* While another row is hovered or focused, the default one closes. */
-.eco:has(.eco__row:not(.is-default):is(:hover, :focus-within))
-  .eco__row.is-default:not(:hover, :focus-within)
-  .eco__reveal {
+/* While another row is focused or hovered, the active one closes. */
+.eco:has(.eco__row:focus-within) .eco__row.is-active:not(:focus-within) .eco__reveal,
+.eco:not(.is-scrolling):has(.eco__row:hover) .eco__row.is-active:not(:hover):not(:focus-within) .eco__reveal {
   grid-template-rows: 0fr;
 }
 
-.eco:has(.eco__row:not(.is-default):is(:hover, :focus-within))
-  .eco__row.is-default:not(:hover, :focus-within)
-  .eco__media {
+.eco:has(.eco__row:focus-within) .eco__row.is-active:not(:focus-within) .eco__media,
+.eco:not(.is-scrolling):has(.eco__row:hover) .eco__row.is-active:not(:hover):not(:focus-within) .eco__media {
   clip-path: inset(0 0 100% 0);
 }
 
-.eco:has(.eco__row:not(.is-default):is(:hover, :focus-within))
-  .eco__row.is-default:not(:hover, :focus-within)
-  .eco__media
-  img {
+.eco:has(.eco__row:focus-within) .eco__row.is-active:not(:focus-within) .eco__media img,
+.eco:not(.is-scrolling):has(.eco__row:hover) .eco__row.is-active:not(:hover):not(:focus-within) .eco__media img {
   transform: scale(1.14);
+}
+
+/* The open row's name lights up. */
+.eco__row.is-active .eco__name {
+  color: var(--c-gold-light);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1522,7 +1525,7 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .eco__row:hover .eco__name {
+  .eco:not(.is-scrolling) .eco__row:hover .eco__name {
     color: var(--c-gold-light);
   }
 }

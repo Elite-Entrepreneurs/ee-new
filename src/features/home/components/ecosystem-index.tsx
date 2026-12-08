@@ -5,9 +5,9 @@ import type { EcosystemItem } from '@/services/content';
 
 /**
  * The program as an index of formats. Each is one hairline-ruled row: the name, a line on what it
- * is, an arrow. Every row holds its photo, closed. The first stands open by default; hovering or
- * tabbing to another row opens that one and closes the first. The whole row is the link. Pure CSS:
- * no client JS.
+ * is, an arrow. Every row holds its photo, closed. One row is open at a time (`is-active`): the first
+ * on load, then whichever the scroll has reached (PageMotion), or the one hovered or focused. The
+ * whole row is the link.
  */
 export function EcosystemIndex({ items }: { items: EcosystemItem[] }) {
   return (
@@ -24,7 +24,7 @@ export function EcosystemIndex({ items }: { items: EcosystemItem[] }) {
           item.name
         );
         return (
-          <li key={item.name} className={cn('eco__row', featured && 'is-default')} data-stagger-item>
+          <li key={item.name} className={cn('eco__row', featured && 'is-active')} data-stagger-item>
             <h3 className="eco__name">
               {item.href ? (
                 <a href={item.href} className="eco__link">

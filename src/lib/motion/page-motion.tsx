@@ -199,6 +199,37 @@ export function PageMotion() {
         );
       });
 
+      // The program: one format opens at a time as the scroll moves through the list. The active
+      // row follows the list's own scroll progress (not the rows' positions), so opening one
+      // never shifts what the next scroll step picks. Hover pauses while scrolling.
+      const eco = document.querySelector<HTMLElement>('.eco');
+      const ecoRows = eco ? Array.from(eco.querySelectorAll<HTMLElement>('.eco__row')) : [];
+      if (eco && ecoRows.length > 1) {
+        let active = 0;
+        let idle = 0;
+        const activate = (index: number) => {
+          if (index === active) return;
+          active = index;
+          ecoRows.forEach((row, i) => row.classList.toggle('is-active', i === index));
+        };
+        ScrollTrigger.create({
+          trigger: eco,
+          start: 'top 62%',
+          end: 'bottom 50%',
+          onUpdate: (self) => {
+            activate(Math.min(ecoRows.length - 1, Math.floor(self.progress * ecoRows.length)));
+            eco.classList.add('is-scrolling');
+            window.clearTimeout(idle);
+            idle = window.setTimeout(() => eco.classList.remove('is-scrolling'), 220);
+          },
+        });
+        restores.push(() => {
+          window.clearTimeout(idle);
+          eco.classList.remove('is-scrolling');
+          ecoRows.forEach((row, i) => row.classList.toggle('is-active', i === 0));
+        });
+      }
+
       // Rows that slide sideways with the scroll (gallery).
       gsap.utils.toArray<HTMLElement>('[data-scrub-x]').forEach((el) => {
         const amount = Number(el.dataset.scrubX) || 0;
