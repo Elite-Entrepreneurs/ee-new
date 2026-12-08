@@ -5,17 +5,18 @@ import type { EcosystemItem } from '@/services/content';
 
 /**
  * The program as an index of formats. Each is one hairline-ruled row: the name, a line on what it
- * is, an arrow. The first row stands open with its photo; the rest stay as plain rows. The whole
- * row is the link. Pure CSS: no client JS.
+ * is, an arrow. Every row holds its photo, closed. The first stands open by default; hovering or
+ * tabbing to another row opens that one and closes the first. The whole row is the link. Pure CSS:
+ * no client JS.
  */
 export function EcosystemIndex({ items }: { items: EcosystemItem[] }) {
   return (
     <ol className="eco" data-stagger>
       {items.map((item, index) => {
-        const open = index === 0;
+        const featured = index === 0;
         const words = item.name.split(' ');
         const last = words.pop();
-        const name = open ? (
+        const name = featured ? (
           <>
             {words.join(' ')} <span className="serif">{last}</span>
           </>
@@ -23,7 +24,7 @@ export function EcosystemIndex({ items }: { items: EcosystemItem[] }) {
           item.name
         );
         return (
-          <li key={item.name} className={cn('eco__row', open && 'is-open')} data-stagger-item>
+          <li key={item.name} className={cn('eco__row', featured && 'is-default')} data-stagger-item>
             <h3 className="eco__name">
               {item.href ? (
                 <a href={item.href} className="eco__link">
@@ -39,18 +40,22 @@ export function EcosystemIndex({ items }: { items: EcosystemItem[] }) {
                 <ArrowIcon external />
               </span>
             ) : null}
-            {open ? (
-              <div className="eco__media">
-                <Image
-                  src={item.image.src}
-                  alt=""
-                  width={item.image.width}
-                  height={item.image.height}
-                  sizes="(min-width: 1320px) 1320px, 92vw"
-                  style={item.image.focus ? { objectPosition: item.image.focus } : undefined}
-                />
+            <div className="eco__reveal" aria-hidden="true">
+              <div className="eco__clip">
+                <div className="eco__media">
+                  <Image
+                    src={item.image.src}
+                    alt=""
+                    width={item.image.width}
+                    height={item.image.height}
+                    sizes="(min-width: 1320px) 1320px, 92vw"
+                    loading="eager"
+                    fetchPriority="low"
+                    style={item.image.focus ? { objectPosition: item.image.focus } : undefined}
+                  />
+                </div>
               </div>
-            ) : null}
+            </div>
           </li>
         );
       })}

@@ -381,7 +381,7 @@ const homePage: HomePageContent = {
         name: 'Sidequests',
         text: 'Something different every month. Padel, workshops, the stuff no one else plans.',
         href: `${ROUTES.events}#sidequests`,
-        image: STOCK.padel,
+        image: { ...STOCK.padel, focus: '50% 64%' },
       },
       {
         name: 'Workshops',

@@ -1374,7 +1374,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) 2rem;
   align-items: center;
-  gap: var(--space-sm) var(--space-xl);
+  column-gap: var(--space-xl);
   padding-block: var(--space-xl);
   border-bottom: 1px solid var(--line);
 }
@@ -1402,6 +1402,7 @@
 .eco__text {
   grid-column: 1;
   grid-row: 2;
+  margin-top: var(--space-xs);
   max-width: 28rem;
   font-size: var(--fs-ui);
   line-height: 1.45;
@@ -1439,18 +1440,81 @@
   outline-offset: -2px;
 }
 
-.eco__media {
+/* The photo opens like a drawer: the row's height eases open while the picture un-masks and
+   settles. One row is open at a time: the first by default, then whichever is hovered or focused. */
+.eco__reveal {
   grid-column: 1 / -1;
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.8s var(--ease);
+}
+
+.eco__clip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.eco__media {
   height: clamp(12rem, 7rem + 18vw, 24rem);
   margin-top: var(--space-md);
   overflow: hidden;
   border-radius: var(--r-xs);
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.8s var(--ease);
 }
 
 .eco__media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transform: scale(1.14);
+  transition: transform 1.1s var(--ease);
+}
+
+.eco__row.is-default .eco__reveal,
+.eco__row:hover .eco__reveal,
+.eco__row:focus-within .eco__reveal {
+  grid-template-rows: 1fr;
+}
+
+.eco__row.is-default .eco__media,
+.eco__row:hover .eco__media,
+.eco__row:focus-within .eco__media {
+  clip-path: inset(0 0 0 0);
+}
+
+.eco__row.is-default .eco__media img,
+.eco__row:hover .eco__media img,
+.eco__row:focus-within .eco__media img {
+  transform: none;
+}
+
+/* While another row is hovered or focused, the default one closes. */
+.eco:has(.eco__row:not(.is-default):is(:hover, :focus-within))
+  .eco__row.is-default:not(:hover, :focus-within)
+  .eco__reveal {
+  grid-template-rows: 0fr;
+}
+
+.eco:has(.eco__row:not(.is-default):is(:hover, :focus-within))
+  .eco__row.is-default:not(:hover, :focus-within)
+  .eco__media {
+  clip-path: inset(0 0 100% 0);
+}
+
+.eco:has(.eco__row:not(.is-default):is(:hover, :focus-within))
+  .eco__row.is-default:not(:hover, :focus-within)
+  .eco__media
+  img {
+  transform: scale(1.14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eco__reveal,
+  .eco__media,
+  .eco__media img {
+    transition: none;
+  }
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -1467,6 +1531,7 @@
   .eco__text {
     grid-column: 2;
     grid-row: 1;
+    margin-top: 0;
   }
 
   .eco__go {
