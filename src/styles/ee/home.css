@@ -397,18 +397,40 @@
 
 .hm-aud__col--for .hm-aud__item {
   display: grid;
-  grid-template-columns: 2.75rem minmax(0, 1fr);
-  align-items: baseline;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  align-items: center;
   font-size: var(--fs-title);
   line-height: 1.15;
   letter-spacing: -0.03em;
 }
 
-.hm-aud__num {
-  font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  letter-spacing: 0.06em;
+/* Hairline circle holding a 1.5px line icon; fills softly when the row is hovered. */
+.hm-aud__icon {
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  aspect-ratio: 1;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
   color: var(--c-deep);
+  transition:
+    background-color var(--t-med) var(--ease),
+    border-color var(--t-med) var(--ease);
+}
+
+.hm-aud__icon--not {
+  width: 1.75rem;
+  margin-right: var(--space-sm);
+  border-color: var(--line);
+  color: var(--muted);
+  vertical-align: middle;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hm-aud__col--for .hm-aud__item:hover .hm-aud__icon {
+    background: var(--stone);
+    border-color: var(--ink);
+  }
 }
 
 .hm-aud__col--not .hm-aud__title {
@@ -1282,10 +1304,17 @@ html.has-motion .hm-aud__col--not:not(.in-view) .hm-aud__strike {
   letter-spacing: -0.01em;
 }
 
-.tst__pick-num {
-  font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  letter-spacing: 0.06em;
+.tst__pick-icon {
+  opacity: 0.45;
+  transition:
+    opacity var(--t-med) var(--ease),
+    transform var(--t-med) var(--ease);
+}
+
+.tst__pick:hover .tst__pick-icon,
+.tst__pick.is-active .tst__pick-icon {
+  opacity: 1;
+  transform: translateX(3px);
 }
 
 /* Phones: the people come first as a row of faces, so a tap changes the quote right below it. */
@@ -1333,7 +1362,7 @@ html.has-motion .hm-aud__col--not:not(.in-view) .hm-aud__strike {
     white-space: nowrap;
   }
 
-  .tst__pick-num {
+  .tst__pick-icon {
     display: none;
   }
 }

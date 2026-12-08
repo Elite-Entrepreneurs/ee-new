@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { useState, type KeyboardEvent } from 'react';
-import { Quote } from 'lucide-react';
+import { ChevronRight, Quote } from 'lucide-react';
 import { BrandMark, ICON_STROKE, SlotText } from '@/components/ee/primitives';
 import { cn } from '@/lib/utils';
 import type { Testimonial } from '@/services/content';
@@ -97,9 +97,7 @@ export function TestimonialStage({ items }: { items: Testimonial[] }) {
               <span className="tst__pick-name">
                 <SlotText text={item.name} />
               </span>
-              <span className="tst__pick-num" aria-hidden="true">
-                {String(i + 1).padStart(2, '0')}
-              </span>
+              <ChevronRight className="tst__pick-icon" size={18} aria-hidden="true" {...ICON_STROKE} />
             </button>
           </li>
         ))}

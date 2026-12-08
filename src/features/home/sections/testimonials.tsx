@@ -1,3 +1,4 @@
+import { Quote } from 'lucide-react';
 import { SectionIndex } from '@/components/ee/primitives';
 import { TestimonialStage } from '@/features/home/components/testimonial-stage';
 import type { TestimonialsContent } from '@/services/content';
@@ -7,7 +8,7 @@ export function Testimonials({ content }: { content: TestimonialsContent }) {
   return (
     <section id="speakers" className="section hm-tst" aria-labelledby="tst-title" tabIndex={-1}>
       <div className="wrap">
-        <SectionIndex index={content.index} />
+        <SectionIndex index={content.index} icon={Quote} />
         <h2 id="tst-title" className="hm-h2 hm-head" data-reveal="lines">
           {content.heading}
         </h2>

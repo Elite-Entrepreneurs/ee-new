@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, type LucideIcon } from 'lucide-react';
 import Image from 'next/image';
 import type { ComponentPropsWithoutRef, ReactNode } from 'react';
 import type { Headline, ImageAsset, Link } from '@/services/content';
@@ -107,15 +107,23 @@ export function SectionIndex({
   label,
   heading,
   aside,
+  icon: Icon,
 }: {
   index?: string;
+  /** Optional line icon shown in a hairline chip at the start of the marker. */
+  icon?: LucideIcon;
   label?: string;
   heading?: string;
   aside?: ReactNode;
 }) {
   const shown = label && !(heading && sameWords(label, heading)) ? label : undefined;
   return (
-    <div className={cn('sx', !shown && !aside && 'sx--bare')} data-reveal="fade">
+    <div className={cn('sx', !shown && !aside && !Icon && 'sx--bare')} data-reveal="fade">
+      {Icon ? (
+        <span className="sx__icon" aria-hidden="true">
+          <Icon size={16} {...ICON_STROKE} />
+        </span>
+      ) : null}
       {shown ? <p className="sx__label">{shown}</p> : null}
       {aside ? <div className="sx__aside">{aside}</div> : null}
     </div>
