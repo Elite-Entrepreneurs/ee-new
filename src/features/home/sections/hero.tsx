@@ -1,20 +1,31 @@
-import { ButtonLink, HeadlineText, Photo } from '@/components/ee/primitives';
+import { ArrowIcon, ButtonLink, HeadlineText, Photo } from '@/components/ee/primitives';
 import type { HeroContent } from '@/services/content';
+import type { UpcomingEvent } from '@/services/events/luma';
+
+/** "Side Quests: Founders Padel Night" → "Founders Padel Night". */
+const shortTitle = (title: string) => title.split(':').slice(1).join(':').trim() || title;
 
 /*
- * Hero: an oversized serif headline, then the lead and buttons on the left while a small
- * photo hangs off the right and overlaps the wide main image below it. The main image is
- * full-bleed: it starts as an inset, rounded frame and opens to the full width as the page
- * scrolls, with the photo drifting inside it.
+ * Hero: a full-bleed photograph under a flat espresso wash, the headline set huge across its
+ * lower edge, then the lead, the two buttons and, when Luma has one, a card for the next event.
+ * The nav floats over the top of the photo.
  *
- * Motion hooks (lib/motion/page-motion.tsx): data-hero-title, data-hero-item, data-expand,
- * data-parallax, data-drift.
+ * Motion hooks (lib/motion/page-motion.tsx): data-hero-title, data-hero-item, data-parallax.
  */
-export function Hero({ content }: { content: HeroContent }) {
+export function Hero({ content, next }: { content: HeroContent; next?: UpcomingEvent }) {
+  const date = next
+    ? new Intl.DateTimeFormat('en-CA', { weekday: 'short', month: 'short', day: 'numeric', timeZone: next.timeZone })
+        .format(new Date(next.startsAt))
+        .replace(',', '')
+    : null;
   return (
     <section className="hm-hero" aria-labelledby="hero-title">
-      <div className="wrap hm-hero__head">
-        <h1 id="hero-title" className="hm-display hm-hero__title" data-hero-title>
+      <div className="hm-hero__bg" aria-hidden="true">
+        <Photo image={content.image} sizes="100vw" priority parallax reveal={false} className="hm-hero__media" />
+      </div>
+
+      <div className="wrap hm-hero__inner">
+        <h1 id="hero-title" className="hm-hero__title" data-hero-title>
           <HeadlineText headline={content.headline} />
         </h1>
 
@@ -25,21 +36,22 @@ export function Hero({ content }: { content: HeroContent }) {
             </p>
             <div className="hm-hero__ctas" data-hero-item>
               <ButtonLink link={content.primaryCta} />
-              <ButtonLink link={content.secondaryCta} variant="secondary" icon={false} />
+              <ButtonLink link={content.secondaryCta} variant="light" icon={false} />
             </div>
           </div>
 
-          <div className="hm-hero__inset" data-hero-item>
-            <div data-drift="28">
-              <Photo image={content.inset} sizes="(min-width: 992px) 22vw, 40vw" priority reveal={false} />
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="hm-hero__stage" data-hero-item>
-        <div className="hm-hero__frame" data-expand="load">
-          <Photo image={content.image} sizes="100vw" priority parallax reveal={false} className="hm-hero__media" />
+          {next ? (
+            <a className="hm-next" href={next.href} target="_blank" rel="noopener noreferrer" data-hero-item>
+              <span className="hm-next__label">Next up{next.place ? ` · ${next.place}` : ''}</span>
+              <span className="hm-next__date">{date}</span>
+              <span className="hm-next__title">{shortTitle(next.title)}</span>
+              <span className="hm-next__go">
+                {next.soldOut ? 'Sold out, view event' : 'Reserve a seat'}
+                <ArrowIcon external />
+                <span className="sr-only"> (opens Luma in a new tab)</span>
+              </span>
+            </a>
+          ) : null}
         </div>
       </div>
     </section>

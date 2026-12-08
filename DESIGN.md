@@ -138,10 +138,11 @@ A warm, low-contrast-between-surfaces palette built from ivory, beige and brown,
 **Character:** A tight, confident display cut over a calm, neutral reading face, with a mono for small facts. Every size comes from one role scale in `src/styles/ee/tokens.css`: display, h2, quote, title, statement, h3, large, lead, body, ui, small, label.
 
 ### Hierarchy
-- **Display** (500, ~92px at 1440, 0.95): page hero headlines only.
-- **Headline** (500, ~56px, 1.02): section headings.
+- **Hero** (600, ~166px at 1440, 0.88): the homepage hero only, set over the full-bleed photo.
+- **Display** (500, ~102px at 1440, 0.95): subpage hero headlines.
+- **Headline** (500, ~74px at 1440, 1.02): section headings.
 - **Quote** (500, ~38px): testimonial quotes.
-- **Title** (500, ~34px): row and card titles.
+- **Title** (500, ~39px): row and card titles.
 - **Statement** (500, ~28px): argument lines and short statements.
 - **Body** (400, 16px, 1.6): reading copy, kept under ~70 characters per line.
 - **Label** (400, 12px, uppercase, +0.06em): mono indices, dates and metadata. Nothing on the site is smaller than 12px.

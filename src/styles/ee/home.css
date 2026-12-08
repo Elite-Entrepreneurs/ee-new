@@ -89,26 +89,80 @@
 
 /* ─── 1. Hero ─────────────────────────────────────────────────────────────── */
 
+/* Full-bleed photograph under a flat espresso wash; the nav floats over its top edge. */
 .hm-hero {
-  padding-top: var(--hero-top);
-  padding-bottom: var(--section-y);
-}
-
-.hm-hero__head {
+  --ink: var(--c-ivory);
+  --ink-soft: rgba(245, 240, 232, 0.86);
   position: relative;
-  z-index: 2;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(36rem, 100svh, 62rem);
+  margin-top: calc((var(--nav-h) + 12px) * -1);
+  padding-top: calc(var(--nav-h) + var(--space-3xl));
+  padding-bottom: clamp(2rem, 1rem + 3vw, 4rem);
+  overflow: clip;
+  background: var(--c-espresso);
+  color: var(--c-ivory);
 }
 
-/* Keeps the headline on its two original lines at the refined size. */
+.hm-hero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.hm-hero__bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(48, 40, 32, 0.58);
+}
+
+.hm-hero__media {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+
+.hm-hero__bg .media,
+.hm-hero__bg .media img {
+  height: 100%;
+}
+
+.hm-hero__inner {
+  width: 100%;
+}
+
 .hm-hero__title {
-  max-width: 8.5em;
+  font-family: var(--font-display);
+  font-size: var(--fs-hero);
+  font-weight: 600;
+  line-height: 0.88;
+  letter-spacing: -0.05em;
+  color: var(--c-ivory);
+  margin-left: -0.04em;
+  max-width: 6.6em;
+}
+
+.hm-hero .btn--light {
+  --btn-fg: var(--c-espresso);
+}
+
+.hm-hero__title .serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.08em;
+  letter-spacing: -0.015em;
+  color: var(--c-beige);
 }
 
 .hm-hero__row {
   display: grid;
   gap: var(--space-xl);
-  align-items: start;
-  margin-top: var(--hero-gap);
+  align-items: end;
+  margin-top: clamp(1.75rem, 1rem + 2.4vw, 3.25rem);
 }
 
 .hm-hero__side {
@@ -118,9 +172,9 @@
 }
 
 .hm-hero__lead {
-  max-width: 27em;
+  max-width: 28em;
   font-size: var(--fs-lead);
-  line-height: 1.55;
+  line-height: 1.5;
   color: var(--ink-soft);
   text-wrap: pretty;
 }
@@ -131,38 +185,59 @@
   gap: var(--space-sm);
 }
 
-/* Small photo hanging off the right edge, overlapping the main image below. */
-.hm-hero__inset {
-  display: none;
+/* The next event, from Luma: the quickest route from the first screen to a seat. */
+.hm-next {
+  display: grid;
+  gap: var(--space-xs);
+  padding: var(--space-lg);
+  border-radius: var(--r-sm);
+  background: var(--c-ivory);
+  color: var(--c-espresso);
+  text-decoration: none;
+  transition: transform var(--t-med) var(--ease);
 }
 
-.hm-hero__inset .media {
-  aspect-ratio: 4 / 5;
-  box-shadow:
-    0 0 0 6px var(--bg),
-    0 30px 60px -30px rgba(48, 40, 32, 0.45);
+.hm-next__label {
+  font-size: var(--fs-small);
+  color: var(--c-deep);
 }
 
-@media (min-width: 640px) {
+.hm-next__date {
+  font-family: var(--font-display);
+  font-size: var(--fs-title);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.hm-next__title {
+  font-size: var(--fs-large);
+  line-height: 1.25;
+  color: var(--c-deep);
+  text-wrap: balance;
+}
+
+.hm-next__go {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-top: var(--space-sm);
+  font-size: var(--fs-ui);
+  font-weight: 500;
+  color: var(--c-brown);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hm-next:hover {
+    transform: translateY(-3px);
+  }
+}
+
+@media (min-width: 992px) {
   .hm-hero__row {
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
     column-gap: var(--col-gap);
   }
-
-  .hm-hero__inset {
-    display: block;
-    width: clamp(130px, 15vw, 220px);
-    margin-bottom: calc(clamp(56px, 8vw, 120px) * -1);
-  }
-}
-
-.hm-hero__stage {
-  margin-top: clamp(2rem, 1.5rem + 1.5vw, 3rem);
-}
-
-.hm-hero__media {
-  height: clamp(280px, 40vw, 580px);
-  border-radius: 0;
 }
 
 /* ─── 2. Proof strip ──────────────────────────────────────────────────────── */
@@ -179,37 +254,24 @@
   font-size: var(--fs-small);
 }
 
-/* Partner logos on a slow loop, faded at both edges. */
+/* Partner logos: one calm row, no loop. */
 .hm-marquee {
-  --gap: clamp(3rem, 2rem + 4vw, 6rem);
+  --gap: clamp(2rem, 1.25rem + 3vw, 4.5rem);
   display: flex;
-  gap: var(--gap);
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-lg) var(--gap);
   margin-top: var(--space-md);
-  padding-block: var(--space-lg);
+  padding-block: var(--space-xl);
   border-block: 1px solid var(--line);
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
 }
 
 .hm-marquee__track {
-  display: flex;
-  flex: none;
-  align-items: center;
-  gap: var(--gap);
-  min-width: 100%;
-  justify-content: space-around;
-  animation: hm-marquee 42s linear infinite;
+  display: contents;
 }
 
-.hm-marquee:hover .hm-marquee__track {
-  animation-play-state: paused;
-}
-
-@keyframes hm-marquee {
-  to {
-    transform: translateX(calc(-100% - var(--gap)));
-  }
+.hm-marquee__track[aria-hidden='true'] {
+  display: none;
 }
 
 .hm-marquee__item {
@@ -218,7 +280,7 @@
 
 .hm-marquee__logo {
   width: auto;
-  height: 26px;
+  height: 28px;
   max-width: 150px;
   object-fit: contain;
   /* The supplied logos are white; tint them to ink. */
@@ -229,10 +291,21 @@
 /* ─── 3. Why we exist ─────────────────────────────────────────────────────── */
 
 .hm-why__title {
+  max-width: 11em;
   margin-bottom: var(--head-gap);
-  font-size: clamp(2.5rem, 1.4rem + 4.4vw, 4.75rem);
-  line-height: 0.98;
-  letter-spacing: -0.045em;
+  font-size: clamp(2.75rem, 1rem + 6.4vw, 7rem);
+  font-weight: 600;
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+}
+
+.hm-why__title .serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.08em;
+  letter-spacing: -0.015em;
+  color: var(--c-brown);
 }
 
 .hm-why__grid {
@@ -1426,6 +1499,7 @@
 
 .newsletter__inner {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-xl);
 }
 
@@ -1494,5 +1568,61 @@
   .hm-gal__tile img,
   .recap__disc {
     transition: none;
+  }
+}
+
+/* ─── The program (formats) on a dark band ────────────────────────────────── */
+
+.hm-eco {
+  --ink: var(--c-ivory);
+  --muted: rgba(245, 240, 232, 0.72);
+  --line: rgba(245, 240, 232, 0.22);
+  --line-strong: rgba(245, 240, 232, 0.42);
+  --accent-ink: var(--c-beige);
+  background: var(--c-espresso);
+  color: var(--c-ivory);
+}
+
+.hm-eco .hm-h2 {
+  font-weight: 600;
+  letter-spacing: -0.05em;
+}
+
+.hm-eco .eco__name {
+  font-weight: 600;
+}
+
+.hm-eco .eco__go {
+  color: var(--c-ivory);
+}
+
+.hm-eco .eco__media {
+  background: rgba(245, 240, 232, 0.08);
+}
+
+@media (min-width: 992px) {
+  .hm-eco .eco__row {
+    min-height: clamp(8rem, 5rem + 7vw, 11rem);
+  }
+
+  .hm-eco .eco__name {
+    font-size: clamp(3.5rem, 1rem + 6.4vw, 7.25rem);
+    line-height: 0.95;
+    letter-spacing: -0.055em;
+  }
+
+  .hm-eco .eco__main {
+    max-width: 62%;
+  }
+
+  .hm-eco .eco__media {
+    width: clamp(180px, 15vw, 270px);
+    aspect-ratio: 4 / 3;
+    right: 5rem;
+  }
+
+  .hm-eco .eco__row:hover .eco__name,
+  .hm-eco .eco__row:focus-within .eco__name {
+    color: var(--c-beige);
   }
 }

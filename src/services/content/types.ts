@@ -101,7 +101,8 @@ export interface ProofContent {
 export interface WhyContent {
   index: string;
   label: string;
-  heading: string;
+  /** `accent` closes the headline in the italic serif. */
+  heading: Headline;
   /** One idea per line. */
   lines: string[];
   /** The line given emphasis (the turn of the argument). */

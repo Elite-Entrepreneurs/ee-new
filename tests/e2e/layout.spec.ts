@@ -18,7 +18,8 @@ test.describe('responsive layout', () => {
     for (const text of [
       'Relationships drive',
       'Businesses in the room',
-      'Most business events are a waste of a night.',
+      'Most business events are a',
+      'waste of a night.',
       'So I started hosting events with one rule: the right people, or no event.',
       'Who you’ll meet.',
       'People who show up to pitch, not to connect.',

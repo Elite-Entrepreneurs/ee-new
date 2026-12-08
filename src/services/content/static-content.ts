@@ -325,7 +325,7 @@ const homePage: HomePageContent = {
   why: {
     index: '01',
     label: 'Why we exist',
-    heading: 'Most business events are a waste of a night.',
+    heading: { text: 'Most business events are a', accent: 'waste of a night.' },
     lines: [
       'In 2016, I walked into an event hosted by Brandon Carter.',
       'That night introduced me to entrepreneurship and changed the direction of my life.',

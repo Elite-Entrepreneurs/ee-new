@@ -9,7 +9,8 @@ export function Ecosystem({ content }: { content: EcosystemContent }) {
         <h2 id="eco-title" className="hm-h2 hm-head" data-reveal="lines">
           {content.heading}
         </h2>
-        <EcosystemIndex items={content.items} />
+        {/* Rows still carrying a bracketed placeholder name wait for the real name. */}
+        <EcosystemIndex items={content.items.filter((item) => !item.name.startsWith('['))} />
       </div>
     </section>
   );

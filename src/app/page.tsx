@@ -10,6 +10,7 @@ import { Newsletter } from '@/features/home/sections/newsletter';
 import { PartnerBand } from '@/features/home/sections/partner-band';
 import { Proof } from '@/features/home/sections/proof';
 import { Testimonials } from '@/features/home/sections/testimonials';
+import { Ecosystem } from '@/features/home/sections/ecosystem';
 import { Why } from '@/features/home/sections/why';
 import { PageMotion } from '@/lib/motion/page-motion';
 import { SmoothScroll } from '@/lib/motion/smooth-scroll';
@@ -36,9 +37,10 @@ export default async function HomePage() {
       <SiteNav brand={settings.brand} navigation={settings.navigation} contact={settings.contact} />
       <main id="main-content" className="hm-page" tabIndex={-1}>
         {/* Section order follows the content brief (Home, sections 1 to 11). */}
-        <Hero content={home.hero} />
+        <Hero content={home.hero} next={events[0]} />
         <Proof content={home.proof} />
         <Why content={home.why} />
+        <Ecosystem content={home.ecosystem} />
         <Audience content={home.audience} />
         <Calendar content={home.calendar} events={events} />
         <Gallery content={home.gallery} />

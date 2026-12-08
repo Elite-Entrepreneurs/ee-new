@@ -536,6 +536,7 @@
 .nl {
   display: grid;
   gap: var(--space-xs);
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .nl__field {
