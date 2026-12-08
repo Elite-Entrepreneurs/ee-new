@@ -3,8 +3,8 @@
 import { standardSchemaResolver } from '@hookform/resolvers/standard-schema';
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { useForm, type FieldError, type UseFormRegisterReturn } from 'react-hook-form';
-import { Mail } from 'lucide-react';
-import { ArrowIcon, ButtonLink, CheckIcon, ICON_STROKE, SlotText } from '@/components/ee/primitives';
+import { Handshake, Mail, MessageSquare, User, Wallet, type LucideIcon } from 'lucide-react';
+import { ArrowIcon, ButtonLink, CheckIcon, ICON_STROKE, Ico, SlotText } from '@/components/ee/primitives';
 import {
   AUDIENCE_LABELS,
   AUDIENCE_OPTIONS,
@@ -141,12 +141,12 @@ function Chips<K extends string>({
   );
 }
 
-/** A numbered group of questions. The section heading above is an h2, so groups are h3. */
-function Group({ index, title, children }: { index: string; title: string; children: ReactNode }) {
+/** A group of questions with a line icon. The section heading above is an h2, so groups are h3. */
+function Group({ icon, title, children }: { icon: LucideIcon; title: string; children: ReactNode }) {
   return (
     <section className="pt-fgroup" aria-label={title}>
       <h3 className="pt-fgroup__title">
-        <span className="pt-fgroup__num">{index}</span>
+        <Ico icon={icon} />
         {title}
       </h3>
       <div className="fm-grid">{children}</div>
@@ -321,7 +321,7 @@ export function InquiryForm({
         <span className="sr-only">with an asterisk</span> are required.
       </p>
 
-      <Group index="01" title="About you">
+      <Group icon={User} title="About you">
         <Field id={id('name')} label="Name" error={errors.name}>
           {input('name', { autoComplete: 'name', required: true })}
         </Field>
@@ -347,7 +347,7 @@ export function InquiryForm({
         </Field>
       </Group>
 
-      <Group index="02" title="The partnership">
+      <Group icon={Handshake} title="The partnership">
         <Chips
           id={id('partnershipType')}
           legend="What kind of partnership are you thinking about?"
@@ -391,7 +391,7 @@ export function InquiryForm({
         />
       </Group>
 
-      <Group index="03" title="Budget and timing">
+      <Group icon={Wallet} title="Budget and timing">
         <Chips
           id={id('budget')}
           legend="Budget"
@@ -412,7 +412,7 @@ export function InquiryForm({
         />
       </Group>
 
-      <Group index="04" title="Last few">
+      <Group icon={MessageSquare} title="Last few">
         <div className="fm-span">
           <Field
             id={id('goals')}

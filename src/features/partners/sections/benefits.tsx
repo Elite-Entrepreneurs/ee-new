@@ -1,5 +1,9 @@
-import { ButtonLink, SectionIndex } from '@/components/ee/primitives';
+import { Globe, HeartHandshake, Mic, UserRoundPlus, Users, Video } from 'lucide-react';
+import { ButtonLink, Ico, SectionIndex } from '@/components/ee/primitives';
 import type { Link, PartnersBenefitsContent } from '@/services/content';
+
+// Decorative, matched to the list by position.
+const ICONS = [UserRoundPlus, Users, HeartHandshake, Mic, Video, Globe];
 
 /**
  * What partners get: on the tinted band. The heading and a booking button hold the left
@@ -30,7 +34,7 @@ export function PartnersBenefits({ content, bookCall }: { content: PartnersBenef
             {content.items.map((item, i) => (
               <li key={item.title} className="pt-get__item" data-stagger-item>
                 <span className="pt-get__num" aria-hidden="true">
-                  {String(i + 1).padStart(2, '0')}
+                  <Ico icon={ICONS[i % ICONS.length]!} />
                 </span>
                 <div className="pt-get__body">
                   <h3 className="pt-get__name">{item.title}</h3>

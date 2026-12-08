@@ -738,3 +738,21 @@
   stroke: var(--c-ivory);
   opacity: 0.18;
 }
+
+/* Icon chip: replaces list numbers (components/ee/primitives.tsx, `Ico`). */
+.ico {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 2.25rem;
+  aspect-ratio: 1;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  color: var(--c-deep);
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.ico--lg {
+  width: 3.5rem;
+}

@@ -1,7 +1,9 @@
 'use client';
 
+import { MessageSquareQuote } from 'lucide-react';
 import Image from 'next/image';
 import { useId, useRef, useState, type KeyboardEvent } from 'react';
+import { ICON_STROKE } from '@/components/ee/primitives';
 import { cn } from '@/lib/utils';
 import type { PartnerStory } from '@/services/content';
 
@@ -104,8 +106,8 @@ export function PartnerStoryStage({ stories }: { stories: PartnerStory[] }) {
             className={cn('ps__tab', i === index && 'is-active')}
             onClick={() => setIndex(i)}
           >
-            <span className="ps__tab-num mono" aria-hidden="true">
-              {String(i + 1).padStart(2, '0')}
+            <span className="ps__tab-num" aria-hidden="true">
+              <MessageSquareQuote size={16} {...ICON_STROKE} />
             </span>
             <span className="ps__tab-name">{story.partner}</span>
           </button>

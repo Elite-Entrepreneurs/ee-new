@@ -922,6 +922,7 @@ html.has-motion .pt-reasons:not(.in-view)::before {
 }
 
 .ps__tab-num {
+  display: inline-flex;
   font-size: var(--fs-label);
   color: var(--muted);
 }
@@ -1175,6 +1176,7 @@ html.has-motion .pt-reasons:not(.in-view)::before {
   .pt-inq__head {
     position: sticky;
     top: calc(var(--nav-h) + 40px);
+    align-self: start;
   }
 }
 

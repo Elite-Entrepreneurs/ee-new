@@ -1,6 +1,10 @@
+import { CalendarRange, Handshake, PartyPopper, Ticket } from 'lucide-react';
 import Image from 'next/image';
-import { ArrowIcon, ButtonLink, SectionIndex, TextLink } from '@/components/ee/primitives';
+import { ArrowIcon, ButtonLink, Ico, SectionIndex, TextLink } from '@/components/ee/primitives';
 import type { Link, PartnersWaysContent } from '@/services/content';
+
+// Decorative, matched to the list by position.
+const ICONS = [CalendarRange, Ticket, Handshake, PartyPopper];
 
 /**
  * Ways to work together: four numbered rows. Each row is one link to the inquiry form; on
@@ -28,7 +32,7 @@ export function PartnersWays({
           {content.options.map((option, i) => (
             <li key={option.title} className="pt-way" data-stagger-item>
               <span className="pt-way__num" aria-hidden="true">
-                {String(i + 1).padStart(2, '0')}
+                <Ico icon={ICONS[i % ICONS.length]!} />
               </span>
               <h3 className="pt-way__title">
                 <a href={inquiryHref} className="pt-way__link">

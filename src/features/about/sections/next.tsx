@@ -1,5 +1,9 @@
-import { SectionIndex } from '@/components/ee/primitives';
+import { MapPin } from 'lucide-react';
+import { Ico, SectionIndex } from '@/components/ee/primitives';
 import type { AboutNextContent } from '@/services/content';
+
+// Decorative, matched to the list by position.
+const ICONS = [MapPin];
 
 /**
  * Where we're going: the two lines carry the ambition; the cities follow as a typographic
@@ -32,7 +36,7 @@ export function AboutNext({ content }: { content: AboutNextContent }) {
               {content.cities.map((city, i) => (
                 <li key={city.name} className="ab-city" data-stagger-item>
                   <span className="ab-city__num" aria-hidden="true">
-                    {String(i + 1).padStart(2, '0')}
+                    <Ico icon={ICONS[i % ICONS.length]!} />
                   </span>
                   <span className="ab-city__name">{city.name}</span>
                   <span className="ab-city__coords">{city.coords}</span>

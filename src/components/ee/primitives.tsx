@@ -15,6 +15,15 @@ import { cn } from '@/lib/utils';
  */
 export const ICON_STROKE = { strokeWidth: 1.5, absoluteStrokeWidth: true } as const;
 
+/** A line icon in a hairline circle: the quiet stand-in for list numbers. Decorative. */
+export function Ico({ icon: Icon, size = 'md' }: { icon: LucideIcon; size?: 'md' | 'lg' }) {
+  return (
+    <span className={cn('ico', size === 'lg' && 'ico--lg')} aria-hidden="true">
+      <Icon size={size === 'lg' ? 24 : 18} {...ICON_STROKE} />
+    </span>
+  );
+}
+
 export function ArrowIcon({ className, external }: { className?: string; external?: boolean }) {
   const Icon = external ? ArrowUpRight : ArrowRight;
   return <Icon className={cn('btn__icon', className)} aria-hidden="true" {...ICON_STROKE} />;
