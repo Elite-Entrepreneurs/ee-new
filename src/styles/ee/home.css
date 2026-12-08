@@ -363,9 +363,9 @@
 
 /* ─── 4. Who you'll meet ──────────────────────────────────────────────────── */
 
+/* Plain ground: the page alternates plain and tinted sections (story, who, gallery, close plain; ways, calendar, voices tinted). */
 .hm-aud {
-  --accent-ink: var(--c-deep); /* AA on the tinted band */
-  background: var(--ivory);
+  background: transparent;
 }
 
 .hm-aud__head {
@@ -1643,6 +1643,11 @@
 }
 
 /* ─── Ways into the room (photo mosaic) ───────────────────────────────────── */
+
+.hm-ways {
+  --accent-ink: var(--c-deep); /* AA on the tinted band */
+  background: var(--ivory);
+}
 
 .hm-ways__grid {
   display: grid;
