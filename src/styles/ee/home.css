@@ -40,9 +40,18 @@
   letter-spacing: -0.04em;
 }
 
-.hm-display .serif,
+.hm-display .serif {
+  /* The one expressive move: a display headline's closing phrase turns to a serif italic. */
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.08em;
+  letter-spacing: -0.015em;
+  color: var(--c-brown);
+}
+
 .hm-h2 .serif {
-  /* The closing phrase stays in the headline face; colour alone sets it apart. */
+  /* Section headings keep the headline face; colour alone sets the phrase apart. */
   font-family: inherit;
   font-style: normal;
   font-weight: inherit;

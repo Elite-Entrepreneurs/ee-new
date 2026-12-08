@@ -56,7 +56,7 @@ test.describe('partners page', () => {
       'Who’s in the room.',
       'Founders running 7 to 9 figure businesses.',
       'Business moves faster when people trust each other.',
-      'What partners get.',
+      'More than a logo on a banner.',
       'Ways to work together.',
       'Hire us to host your event',
       'Past partners.',

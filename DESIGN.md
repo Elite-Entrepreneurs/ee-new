@@ -133,6 +133,7 @@ A warm, low-contrast-between-surfaces palette built from ivory, beige and brown,
 **Display Font:** Inter Tight (with Geist, system sans)
 **Body Font:** Geist (with system sans)
 **Label/Mono Font:** Geist Mono
+**Accent Font:** Instrument Serif, italic only, used for the one closing phrase of a page's display headline (e.g. "business.", "room."). Nowhere else.
 
 **Character:** A tight, confident display cut over a calm, neutral reading face, with a mono for small facts. Every size comes from one role scale in `src/styles/ee/tokens.css`: display, h2, quote, title, statement, h3, large, lead, body, ui, small, label.
 

@@ -1,4 +1,4 @@
-import { Geist, Geist_Mono, Inter_Tight } from 'next/font/google';
+import { Geist, Geist_Mono, Instrument_Serif, Inter_Tight } from 'next/font/google';
 
 /*
  * Brand typography, self-hosted at build time by next/font.
@@ -6,6 +6,7 @@ import { Geist, Geist_Mono, Inter_Tight } from 'next/font/google';
  *  Geist             variable sans for everything: headlines, body copy, labels.
  *  Geist Mono        small uppercase labels, indices and metadata.
  *  Inter Tight       homepage headlines and display numerals: Inter's tighter display cut.
+ *  Instrument Serif  italic only, for the one closing phrase of a display headline.
  */
 export const geist = Geist({
   subsets: ['latin'],
@@ -26,4 +27,14 @@ export const interTight = Inter_Tight({
   display: 'swap',
 });
 
-export const fontVariables = [geist.variable, geistMono.variable, interTight.variable].join(' ');
+export const instrumentSerif = Instrument_Serif({
+  subsets: ['latin'],
+  weight: '400',
+  style: 'italic',
+  variable: '--font-instrument-serif',
+  display: 'swap',
+});
+
+export const fontVariables = [geist.variable, geistMono.variable, interTight.variable, instrumentSerif.variable].join(
+  ' ',
+);

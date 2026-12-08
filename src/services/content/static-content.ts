@@ -325,10 +325,13 @@ const homePage: HomePageContent = {
   why: {
     index: '01',
     label: 'Why we exist',
-    heading: 'Business got loud.',
-    lines: ['Everything is online.', 'Everything is an ad.', 'It’s hard to know who to trust.'],
-    emphasis: 'So people work with people they know.',
-    body: 'We’re bringing that back. The right people, in the right rooms, doing fun things together.',
+    heading: 'Most business events are a waste of a night.',
+    lines: [
+      'In 2016, I walked into an event hosted by Brandon Carter.',
+      'That night introduced me to entrepreneurship and changed the direction of my life.',
+    ],
+    emphasis: 'So I started hosting events with one rule: the right people, or no event.',
+    body: 'Name tags, panels and pitches from people you’ll never see again. We build the opposite: the right people, in the right rooms, doing fun things together.',
     closing: 'Building a business can be lonely. It doesn’t have to be.',
     cta: { label: 'Our story', href: ROUTES.about },
     images: [STOCK.dinnerLaughing, STOCK.conversation],
@@ -534,7 +537,7 @@ const partnersPage: PartnersPageContent = {
     facts: [
       { value: '10+', label: 'Events' },
       { value: '1,000+', label: 'Attendees' },
-      { value: '100%', label: 'Sponsor satisfaction' },
+      { value: '300+', label: 'At the last summit' },
     ],
   },
 
@@ -579,8 +582,8 @@ const partnersPage: PartnersPageContent = {
   benefits: {
     index: '03',
     label: 'What partners get',
-    heading: 'What partners get.',
-    lead: 'More than a logo on a banner. Partners get time, trust and introductions with the people they want as customers.',
+    heading: 'More than a logo on a banner.',
+    lead: 'Partners get time, trust and introductions with the people they want as customers.',
     items: [
       {
         title: 'Curated introductions',
@@ -866,7 +869,7 @@ const aboutPage: AboutPageContent = {
       'We bring speakers you wouldn’t expect, and sometimes we get very specific and technical.',
       'We build events we’d actually want to go to, because we’ve been to enough bad ones.',
     ],
-    closing: { text: 'Amazing people.', accent: 'Having fun.' },
+    closing: { text: 'We build events', accent: 'we’d actually go to.' },
     images: [
       img(
         'event/mixer-conversation-close.jpg',

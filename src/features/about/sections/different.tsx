@@ -4,7 +4,7 @@ import type { AboutDifferentContent } from '@/services/content';
 /**
  * How we're different, on a warm beige band. The opening line is the heading; the three points
  * fill in word by word beside two photos from Elite's summits, offset against each other. The
- * section ends on "Amazing people. Having fun." set at display size across the band.
+ * section ends on "We build events we'd actually go to." set at display size across the band.
  */
 export function AboutDifferent({ content }: { content: AboutDifferentContent }) {
   const [main] = content.images;
