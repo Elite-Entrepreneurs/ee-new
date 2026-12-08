@@ -89,149 +89,119 @@
 
 /* ─── 1. Hero ─────────────────────────────────────────────────────────────── */
 
-/* Full-bleed photograph under a flat espresso wash; the nav floats over its top edge. */
 .hm-hero {
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  align-items: flex-end;
-  min-height: clamp(36rem, 100svh, 62rem);
-  margin-top: calc((var(--nav-h) + 12px) * -1);
-  padding-top: calc(var(--nav-h) + var(--space-3xl));
-  padding-bottom: clamp(2rem, 1rem + 2.4vw, 3.5rem);
-  overflow: clip;
-  background: var(--c-espresso);
-  color: var(--c-ivory);
-}
-
-.hm-hero__bg {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-}
-
-.hm-hero__bg::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: rgba(48, 40, 32, 0.58);
-}
-
-.hm-hero__media {
-  width: 100%;
-  height: 100%;
-  border-radius: 0;
-}
-
-.hm-hero__bg .media,
-.hm-hero__bg .media img {
-  height: 100%;
-}
-
-.hm-hero__inner {
-  display: grid;
-  gap: var(--space-xl);
-  align-items: end;
-  width: 100%;
+  padding-top: var(--hero-top);
 }
 
 .hm-hero__title {
-  max-width: none;
+  max-width: 6.8em;
   margin-left: -0.04em;
   font-family: var(--font-display);
   font-size: var(--fs-hero);
-  font-weight: 700;
-  line-height: 0.84;
-  letter-spacing: -0.045em;
-  color: var(--c-ivory);
+  font-weight: 600;
+  line-height: 0.86;
+  letter-spacing: -0.05em;
+  color: var(--ink);
 }
 
 .hm-hero__title .serif {
   font-family: var(--font-serif);
   font-style: italic;
   font-weight: 400;
-  font-size: 1.08em;
-  letter-spacing: -0.015em;
-  color: var(--c-gold-light);
+  font-size: 1.1em;
+  letter-spacing: -0.02em;
+  color: var(--c-brown);
 }
 
-/* The next event, from Luma: the quickest route from the first screen to a seat. */
+.hm-hero__row {
+  display: grid;
+  gap: var(--space-2xl);
+  align-items: end;
+  margin-block: clamp(2rem, 1.2rem + 2.4vw, 3rem);
+}
+
+.hm-hero__side {
+  display: grid;
+  gap: var(--space-xl);
+  justify-items: start;
+}
+
+.hm-hero__lead {
+  max-width: 30ch;
+  font-size: clamp(1.25rem, 1rem + 0.8vw, 1.5rem);
+  line-height: 1.4;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+.hm-hero__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+/* The next event, from Luma, on a hairline: the quickest route from the first screen to a seat. */
 .hm-next {
-  padding: var(--space-xl) calc(var(--space-xl) - 2px);
-  border-radius: var(--r-xs);
-  background: var(--c-ivory);
-  color: var(--c-espresso);
+  display: grid;
+  gap: var(--space-xs);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--ink);
+  color: var(--ink);
+  text-decoration: none;
 }
 
 .hm-next__label {
   font-size: var(--fs-small);
-  color: var(--c-deep);
+  color: var(--ink-soft);
 }
 
 .hm-next__title {
-  margin: 14px 0 8px;
   font-family: var(--font-display);
   font-size: var(--fs-title);
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.04em;
-  text-wrap: balance;
-}
-
-.hm-next__meta {
-  margin-bottom: var(--space-lg);
-  font-size: var(--fs-ui);
-  color: var(--c-deep);
-}
-
-@media (min-width: 992px) {
-  .hm-hero__inner {
-    grid-template-columns: minmax(0, 1fr) 19rem;
-    column-gap: var(--space-xl);
-  }
-}
-
-/* The formats, run as one brown strip under the photo. */
-.hm-formats {
-  background: var(--c-brown);
-  color: var(--c-ivory);
-}
-
-.hm-formats ul {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--space-xs) var(--space-md);
-  padding-block: var(--space-lg);
-  font-family: var(--font-display);
-  font-size: clamp(1.375rem, 0.9rem + 1.9vw, 2.5rem);
   font-weight: 500;
-  letter-spacing: -0.035em;
   line-height: 1.1;
-  list-style: none;
+  letter-spacing: -0.03em;
 }
 
-.hm-formats li {
-  display: flex;
-  align-items: baseline;
-  gap: var(--space-md);
-  white-space: nowrap;
-}
-
-.hm-formats__sep {
-  opacity: 0.5;
-}
-
-.hm-formats a {
-  color: inherit;
-  text-decoration: none;
-  transition: opacity var(--t-med) var(--ease);
+.hm-next__go {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-top: var(--space-xs);
+  font-size: var(--fs-ui);
+  font-weight: 500;
+  color: var(--c-brown);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .hm-formats a:hover {
-    opacity: 0.7;
+  .hm-next:hover .hm-next__title {
+    color: var(--c-brown);
   }
+}
+
+@media (min-width: 992px) {
+  .hm-hero__row {
+    grid-template-columns: minmax(0, 1fr) 22.5rem;
+    column-gap: var(--col-gap);
+  }
+}
+
+/* The wide photo, full-bleed, with its caption on top of it. */
+.hm-hero__stage {
+  position: relative;
+}
+
+.hm-hero__media {
+  height: clamp(18rem, 43vw, 38.75rem);
+  border-radius: 0;
+}
+
+.hm-hero__caption {
+  position: absolute;
+  inset: auto 0 var(--space-md);
+  font-size: var(--fs-small);
+  color: var(--c-ivory);
+  pointer-events: none;
 }
 
 /* ─── 2. Proof strip ──────────────────────────────────────────────────────── */
