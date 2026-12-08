@@ -94,11 +94,11 @@
 }
 
 .hm-hero__title {
-  max-width: 6.8em;
+  max-width: 7.2em;
   margin-left: -0.04em;
   font-family: var(--font-display);
   font-size: var(--fs-hero);
-  font-weight: 600;
+  font-weight: 500;
   line-height: 0.86;
   letter-spacing: -0.05em;
   color: var(--ink);
@@ -257,9 +257,9 @@
 .hm-why__title {
   max-width: 11em;
   margin-bottom: var(--head-gap);
-  font-size: clamp(2.75rem, 1rem + 6.4vw, 7rem);
-  font-weight: 600;
-  line-height: 0.92;
+  font-size: clamp(2.5rem, 0.8rem + 5vw, 5.5rem);
+  font-weight: 500;
+  line-height: 0.96;
   letter-spacing: -0.05em;
 }
 
@@ -421,196 +421,6 @@
   line-height: 1.25;
   letter-spacing: -0.025em;
   color: var(--muted);
-}
-
-/* ─── 5. The ecosystem ────────────────────────────────────────────────────── */
-
-/* Giant-type index: ruled rows, a superscript index, an arrow. On hover the name slides over
-   and the row's photo opens on the right. */
-.eco {
-  display: grid;
-  border-top: 1px solid var(--ink);
-}
-
-.eco__row {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  column-gap: var(--space-md);
-  align-items: start;
-  padding-block: var(--space-lg);
-  border-bottom: 1px solid var(--line);
-}
-
-.eco__media {
-  grid-column: 1 / -1;
-  aspect-ratio: 16 / 10;
-  margin-bottom: var(--space-lg);
-  overflow: hidden;
-  border-radius: var(--r-sm);
-  background: var(--stone);
-}
-
-.eco__media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.eco__main {
-  min-width: 0;
-}
-
-.eco__name {
-  font-family: var(--font-display);
-  font-size: var(--fs-title);
-  font-weight: 500;
-  line-height: 1.02;
-  letter-spacing: -0.045em;
-  text-wrap: balance;
-  transition:
-    transform var(--t-slow) var(--ease),
-    color var(--t-med) var(--ease);
-}
-
-.eco__text {
-  max-width: 52ch;
-  margin-top: 6px;
-  font-size: var(--fs-small);
-  color: var(--muted);
-  text-wrap: pretty;
-}
-
-.eco__end {
-  display: flex;
-  align-items: center;
-  gap: var(--space-sm);
-  min-height: 44px;
-}
-
-/* The whole row is the link target. */
-.eco__link::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-}
-
-.eco__link:focus-visible {
-  outline: none;
-}
-
-.eco__row:has(.eco__link:focus-visible) {
-  outline: 2px solid var(--accent-ink);
-  outline-offset: -2px;
-}
-
-.eco__go {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 1px solid var(--line-strong);
-  color: var(--ink);
-  overflow: hidden;
-  transition:
-    background-color var(--t-med) var(--ease),
-    border-color var(--t-med) var(--ease),
-    color var(--t-med) var(--ease);
-}
-
-.eco__go .btn__icon {
-  width: 15px;
-  height: 15px;
-}
-
-.eco__row:not(.is-link) .eco__media {
-  opacity: 0.72;
-}
-
-@media (min-width: 640px) and (max-width: 991px) {
-  .eco {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: var(--space-lg);
-  }
-}
-
-/* Desktop: no thumbnails; the photo opens beside the name on hover or focus. */
-@media (min-width: 992px) {
-  .eco__row {
-    min-height: clamp(104px, 8.5vw, 124px);
-    align-items: center;
-    padding-block: var(--space-md);
-  }
-
-  .eco__main {
-    max-width: 66%;
-  }
-
-  .eco__media {
-    /* Out of flow: a fixed-size square floating over the row, so a hover never moves the
-       layout and a tall row (long name) does not make the photo any bigger. */
-    position: absolute;
-    top: 50%;
-    right: 80px;
-    z-index: 0;
-    grid-column: auto;
-    width: clamp(110px, 8vw, 128px);
-    margin: 0;
-    aspect-ratio: 1;
-    translate: 0 -50%;
-    opacity: 0;
-    clip-path: inset(0 0 0 100%);
-    pointer-events: none;
-    transition:
-      clip-path 0.8s var(--ease),
-      opacity 0.5s var(--ease);
-  }
-
-  .eco__media img {
-    transform: scale(1.18);
-    transition: transform 1.2s var(--ease);
-  }
-
-  .eco__row:not(.is-link) .eco__media {
-    opacity: 0;
-    right: 8.5rem; /* clear of the "Coming soon" tag */
-  }
-
-  .eco__row:hover .eco__media,
-  .eco__row:focus-within .eco__media {
-    opacity: 1;
-    clip-path: inset(0 0 0 0);
-  }
-
-  .eco__row:not(.is-link):hover .eco__media {
-    opacity: 0.85;
-  }
-
-  .eco__row:hover .eco__media img,
-  .eco__row:focus-within .eco__media img {
-    transform: none;
-  }
-
-  .eco__row:hover .eco__name,
-  .eco__row:focus-within .eco__name {
-    transform: translateX(clamp(24px, 4vw, 64px));
-    color: var(--c-taupe);
-  }
-
-  .eco__row.is-link:hover .eco__go,
-  .eco__row.is-link:focus-within .eco__go {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--on-dark);
-  }
-}
-
-@media (min-width: 992px) and (hover: hover) {
-  .eco__row.is-link:hover .eco__go .btn__icon {
-    animation: chip-slide 0.5s var(--ease);
-  }
 }
 
 /* ─── 6. Coming up ────────────────────────────────────────────────────────── */
@@ -1535,58 +1345,131 @@
   }
 }
 
-/* ─── The program (formats) on a dark band ────────────────────────────────── */
+/* ─── 5. The program ──────────────────────────────────────────────────────── */
 
+/* The formats on one dark band: a small label, then ruled rows. The first stands open. */
 .hm-eco {
   --ink: var(--c-ivory);
   --muted: rgba(245, 240, 232, 0.72);
   --line: rgba(245, 240, 232, 0.22);
-  --line-strong: rgba(245, 240, 232, 0.42);
-  --accent-ink: var(--c-beige);
+  --accent-ink: var(--c-gold-light);
   background: var(--c-espresso);
   color: var(--c-ivory);
 }
 
-.hm-eco .hm-h2 {
-  font-weight: 600;
-  letter-spacing: -0.05em;
+.hm-eco__label {
+  margin-bottom: var(--head-gap);
+  font-size: var(--fs-large);
+  font-weight: 400;
+  color: var(--c-gold-light);
 }
 
-.hm-eco .eco__name {
-  font-weight: 600;
+.eco {
+  border-top: 1px solid var(--line);
+  list-style: none;
 }
 
-.hm-eco .eco__go {
+.eco__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 2rem;
+  align-items: center;
+  gap: var(--space-sm) var(--space-xl);
+  padding-block: var(--space-xl);
+  border-bottom: 1px solid var(--line);
+}
+
+.eco__name {
+  grid-column: 1;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 0.8rem + 4.2vw, 5.25rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  color: var(--c-ivory);
+  transition: color var(--t-med) var(--ease);
+}
+
+.eco__name .serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.08em;
+  letter-spacing: -0.015em;
+  color: var(--c-gold-light);
+}
+
+.eco__text {
+  grid-column: 1;
+  grid-row: 2;
+  max-width: 28rem;
+  font-size: var(--fs-ui);
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.eco__go {
+  grid-column: 2;
+  grid-row: 1;
+  display: grid;
+  place-items: center;
+  justify-self: end;
   color: var(--c-ivory);
 }
 
-.hm-eco .eco__media {
-  background: rgba(245, 240, 232, 0.08);
+.eco__go .btn__icon {
+  width: 24px;
+  height: 24px;
 }
 
-@media (min-width: 992px) {
-  .hm-eco .eco__row {
-    min-height: clamp(8rem, 5rem + 7vw, 11rem);
+/* The whole row is the link target. */
+.eco__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.eco__link:focus-visible {
+  outline: none;
+}
+
+.eco__row:has(.eco__link:focus-visible) {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: -2px;
+}
+
+.eco__media {
+  grid-column: 1 / -1;
+  height: clamp(12rem, 7rem + 18vw, 24rem);
+  margin-top: var(--space-md);
+  overflow: hidden;
+  border-radius: var(--r-xs);
+}
+
+.eco__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .eco__row:hover .eco__name {
+    color: var(--c-gold-light);
+  }
+}
+
+@media (min-width: 720px) {
+  .eco__row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 21rem) 2rem;
   }
 
-  .hm-eco .eco__name {
-    font-size: clamp(3.5rem, 1rem + 6.4vw, 7.25rem);
-    line-height: 0.95;
-    letter-spacing: -0.055em;
+  .eco__text {
+    grid-column: 2;
+    grid-row: 1;
   }
 
-  .hm-eco .eco__main {
-    max-width: 62%;
-  }
-
-  .hm-eco .eco__media {
-    width: clamp(180px, 15vw, 270px);
-    aspect-ratio: 4 / 3;
-    right: 5rem;
-  }
-
-  .hm-eco .eco__row:hover .eco__name,
-  .hm-eco .eco__row:focus-within .eco__name {
-    color: var(--c-beige);
+  .eco__go {
+    grid-column: 3;
   }
 }

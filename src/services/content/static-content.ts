@@ -363,19 +363,31 @@ const homePage: HomePageContent = {
   ecosystem: {
     index: '03',
     label: 'The ecosystem',
-    heading: 'One idea. A lot of rooms.',
+    heading: 'The program',
     items: [
       {
         name: 'The Fifteen',
-        text: 'One table, fifteen people, one long dinner.',
+        text: 'One table, fifteen people, one long dinner. Once a month, by application.',
         href: `${ROUTES.events}#the-fifteen`,
-        image: STOCK.dinnerTable,
+        image: stock(
+          'dinner-table',
+          'A long candlelit dinner table set for the guests of an Elite Entrepreneurs Fifteen',
+          1800,
+          1200,
+          '50% 62%',
+        ),
       },
       {
         name: 'Sidequests',
         text: 'Something different every month. Padel, workshops, the stuff no one else plans.',
         href: `${ROUTES.events}#sidequests`,
         image: STOCK.padel,
+      },
+      {
+        name: 'Workshops',
+        text: 'Small, hands-on sessions led by operators who have done the thing.',
+        href: `${ROUTES.events}#workshops`,
+        image: { ...STOCK.speaker, focus: '45% 50%' },
       },
       {
         name: '[Mixer name: AI] and [Mixer name: Commerce]',

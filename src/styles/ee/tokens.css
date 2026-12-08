@@ -64,11 +64,11 @@
   --font-display: var(--font-inter-tight), var(--font-geist), ui-sans-serif, system-ui, sans-serif;
 
   /* One role scale for the whole site. Names describe the job, not the size. */
-  --fs-display: clamp(2.5rem, 1rem + 6vw, 7rem); /* page hero: ~102px at 1440 */
-  --fs-hero: clamp(2.75rem, 1.3rem + 10.7vw, 11rem); /* homepage hero only: ~176px at 1440 */
-  --fs-h2: clamp(2.25rem, 1rem + 4vw, 5rem); /* section heading: ~74px at 1440 */
+  --fs-display: clamp(2.5rem, 1rem + 5vw, 6rem); /* page hero: ~88px at 1440 */
+  --fs-hero: clamp(2.5rem, 1.1rem + 8vw, 8.5rem); /* homepage hero only: ~133px at 1440 */
+  --fs-h2: clamp(2.25rem, 1rem + 3.4vw, 4.25rem); /* section heading: ~65px at 1440 */
   --fs-quote: clamp(1.5rem, 1.15rem + 1.5vw, 2.5rem); /* testimonial quote: ~38px */
-  --fs-title: clamp(1.625rem, 1.2rem + 1.4vw, 2.5rem); /* row and card titles: ~39px */
+  --fs-title: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem); /* row and card titles: ~36px */
   --fs-statement: clamp(1.25rem, 1.05rem + 0.8vw, 1.75rem); /* argument lines: ~28px */
   --fs-h3: clamp(1.25rem, 1.1rem + 0.55vw, 1.6rem); /* small headings: ~24px */
   --fs-large: 1.125rem; /* emphasised short text: footer tagline, list titles */
