@@ -140,7 +140,8 @@ A warm, low-contrast-between-surfaces palette built from ivory, beige and brown,
 ### Hierarchy
 - **Hero** (600, ~166px at 1440, 0.88): the homepage hero only, set over the full-bleed photo.
 - **Display** (500, ~102px at 1440, 0.95): subpage hero headlines.
-- **Headline** (500, ~74px at 1440, 1.02): section headings.
+- **Feature headline** (500, ~85px at 1440, 0.96): the one statement headline on the homepage (the story).
+- **Headline** (500, ~65px at 1440, 1.02): section headings. Every section heading uses this size, with `--head-gap` below it.
 - **Quote** (500, ~38px): testimonial quotes.
 - **Title** (500, ~39px): row and card titles.
 - **Statement** (500, ~28px): argument lines and short statements.

@@ -66,6 +66,7 @@
   /* One role scale for the whole site. Names describe the job, not the size. */
   --fs-display: clamp(2.5rem, 1rem + 5vw, 6rem); /* page hero: ~88px at 1440 */
   --fs-hero: clamp(2.5rem, 1.1rem + 8vw, 8.5rem); /* homepage hero only: ~133px at 1440 */
+  --fs-feature: clamp(2.5rem, 0.8rem + 5vw, 5.5rem); /* the one feature headline (the story): ~85px at 1440 */
   --fs-h2: clamp(2.25rem, 1rem + 3.4vw, 4.25rem); /* section heading: ~65px at 1440 */
   --fs-quote: clamp(1.5rem, 1.15rem + 1.5vw, 2.5rem); /* testimonial quote: ~38px */
   --fs-title: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem); /* row and card titles: ~36px */

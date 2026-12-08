@@ -686,7 +686,7 @@ html.has-motion .ab-cities:not(.in-view)::before {
 /* ─── 7. Call to action ───────────────────────────────────────────────────── */
 
 .ab-cta {
-  padding-block: var(--section-y) calc(var(--section-y) * 1.5);
+  padding-block: var(--section-y);
 }
 
 .ab-cta__panel {
@@ -722,7 +722,7 @@ html.has-motion .ab-cities:not(.in-view)::before {
 
 .ab-cta__photo {
   aspect-ratio: 4 / 3;
-  border-radius: var(--r-md);
+  border-radius: var(--r-sm);
 }
 
 @media (min-width: 992px) {
