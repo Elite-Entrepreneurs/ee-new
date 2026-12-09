@@ -59,6 +59,7 @@ export default async function InvitePage() {
             <div className="iv__panel" data-hero-item>
               <InviteForm
                 content={page.form}
+                stepped
                 contactEmail={settings.contact.email}
                 accepting={Boolean(integrations.crm || integrations.slack)}
               />

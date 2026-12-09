@@ -376,21 +376,6 @@
   color: var(--muted);
 }
 
-.footer__wordmark {
-  margin-top: var(--block-gap);
-  font-size: clamp(2rem, 11.1vw, 10.2rem);
-  font-weight: 600;
-  letter-spacing: -0.045em;
-  line-height: 0.85;
-  white-space: nowrap;
-  color: var(--stone);
-  user-select: none;
-}
-
-.footer__wordmark::before {
-  content: attr(data-text);
-}
-
 .footer__legal {
   display: flex;
   flex-wrap: wrap;

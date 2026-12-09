@@ -28,20 +28,37 @@ async function fillInquiry(page: Page) {
   return form;
 }
 
+/**
+ * The form only renders when a CRM or Slack destination is configured at build time; otherwise
+ * the section leads with the email path instead. Form tests skip themselves in that case.
+ */
+async function openInquiry(page: Page) {
+  await page.goto('/partners');
+  test.skip((await page.locator('#inquiry .fm-closed').count()) > 0, 'inquiry destination not configured');
+}
+
 test.describe('partners page', () => {
+  test('without a destination, the inquiry section offers email instead of a form', async ({ page }) => {
+    await page.goto('/partners');
+    const closed = page.locator('#inquiry .fm-closed');
+    test.skip((await closed.count()) === 0, 'inquiry destination is configured');
+    await expect(closed.getByRole('link', { name: /Email / })).toHaveAttribute('href', /^mailto:/);
+    await expect(page.locator('#inquiry form')).toHaveCount(0);
+  });
+
   test('renders the nine sections in order in the server HTML', async ({ request }) => {
     const html = await (await request.get('/partners')).text();
     const markers = [
       'Partner with the network',
+      'What partners say.',
+      'Splash',
+      'Growth Writer',
       'Who’s in the room.',
       'Founders running 7 to 9 figure businesses.',
       'Business moves faster when people trust each other.',
-      'What partners get.',
+      'More than a logo on a banner.',
       'Ways to work together.',
       'Hire us to host your event',
-      'Splash',
-      'Growth Writer',
-      'What partners say.',
       'Past partners.',
       'Start the conversation.',
     ];
@@ -75,7 +92,7 @@ test.describe('partners page', () => {
   test('partner testimonials switch with the keyboard and only show partners with a quote', async ({ page }) => {
     await page.goto('/partners');
     const tabs = page.getByRole('tablist', { name: 'Partners' }).getByRole('tab');
-    await expect(tabs).toHaveText(['01Omnisend', '02Commas', '03CreoSocial']);
+    await expect(tabs).toHaveText(['Omnisend', 'Commas', 'CreoSocial']);
     await tabs.first().focus();
     await page.keyboard.press('ArrowRight');
     await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true');
@@ -83,14 +100,14 @@ test.describe('partners page', () => {
   });
 
   test('inquiry form validates required fields', async ({ page }) => {
-    await page.goto('/partners');
+    await openInquiry(page);
     await page.locator('#inquiry').getByRole('button', { name: 'Send inquiry' }).click();
     await expect(page.locator('#inquiry .fm-error')).toHaveCount(12);
     await expect(page.locator('#inquiry form').getByRole('textbox', { name: 'Name', exact: true })).toBeFocused();
   });
 
   test('inquiry form limits the main outcomes to three', async ({ page }) => {
-    await page.goto('/partners');
+    await openInquiry(page);
     const form = page.locator('#inquiry form');
     await chip(form, 'Leads and new clients');
     await chip(form, 'Brand awareness');
@@ -106,7 +123,7 @@ test.describe('partners page', () => {
       await new Promise((r) => setTimeout(r, 300));
       await route.fulfill({ status: 200, json: { ok: true } });
     });
-    await page.goto('/partners');
+    await openInquiry(page);
     const form = await fillInquiry(page);
     const submit = form.getByRole('button', { name: 'Send inquiry' });
     await submit.click();
@@ -119,7 +136,7 @@ test.describe('partners page', () => {
     await page.route('**/api/partner-inquiry', (route) =>
       route.fulfill({ status: 503, json: { ok: false, error: 'unavailable' } }),
     );
-    await page.goto('/partners');
+    await openInquiry(page);
     const form = await fillInquiry(page);
     await form.getByRole('button', { name: 'Send inquiry' }).click();
     const inquiry = page.locator('#inquiry');

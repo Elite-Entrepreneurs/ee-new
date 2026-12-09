@@ -1,4 +1,4 @@
-import { Photo, SectionIndex } from '@/components/ee/primitives';
+import { Photo } from '@/components/ee/primitives';
 import { EventTicket } from '@/features/events/components/event-ticket';
 import type { NextUp } from '@/features/events/next-up';
 import type { EventsSidequestsContent } from '@/services/content';
@@ -18,8 +18,6 @@ export function EventsSidequests({ content, next }: { content: EventsSidequestsC
       tabIndex={-1}
     >
       <div className="wrap">
-        <SectionIndex index={content.index} label={content.label} heading={content.heading} />
-
         <div className="ev-quests__grid">
           <div className="ev-quests__copy">
             <h2 id="ev-quests-title" className="hm-h2 ev-quests__title" data-reveal="lines">
@@ -33,11 +31,8 @@ export function EventsSidequests({ content, next }: { content: EventsSidequestsC
             </p>
 
             <ol className="ev-quests__ideas" data-stagger>
-              {content.ideas.map((idea, i) => (
+              {content.ideas.map((idea) => (
                 <li key={idea} className="ev-quests__idea" data-stagger-item>
-                  <span className="ev-quests__num" aria-hidden="true">
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
                   <span className="ev-quests__name">{idea}</span>
                 </li>
               ))}

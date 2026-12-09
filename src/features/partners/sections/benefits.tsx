@@ -1,9 +1,5 @@
-import { Globe, HeartHandshake, Mic, UserRoundPlus, Users, Video } from 'lucide-react';
-import { ButtonLink, Ico, SectionIndex } from '@/components/ee/primitives';
+import { ButtonLink } from '@/components/ee/primitives';
 import type { Link, PartnersBenefitsContent } from '@/services/content';
-
-// Decorative, matched to the list by position.
-const ICONS = [UserRoundPlus, Users, HeartHandshake, Mic, Video, Globe];
 
 /**
  * What partners get: on the tinted band. The heading and a booking button hold the left
@@ -13,8 +9,6 @@ export function PartnersBenefits({ content, bookCall }: { content: PartnersBenef
   return (
     <section id="benefits" className="section pt-get" aria-labelledby="pt-get-title" tabIndex={-1}>
       <div className="wrap">
-        <SectionIndex index={content.index} label={content.label} heading={content.heading} />
-
         <div className="pt-get__layout">
           <div className="pt-get__head">
             <h2 id="pt-get-title" className="hm-h2" data-reveal="lines">
@@ -31,11 +25,8 @@ export function PartnersBenefits({ content, bookCall }: { content: PartnersBenef
           </div>
 
           <ol className="pt-get__list" data-stagger>
-            {content.items.map((item, i) => (
+            {content.items.map((item) => (
               <li key={item.title} className="pt-get__item" data-stagger-item>
-                <span className="pt-get__num" aria-hidden="true">
-                  <Ico icon={ICONS[i % ICONS.length]!} />
-                </span>
                 <div className="pt-get__body">
                   <h3 className="pt-get__name">{item.title}</h3>
                   <p className="pt-get__text">{item.text}</p>

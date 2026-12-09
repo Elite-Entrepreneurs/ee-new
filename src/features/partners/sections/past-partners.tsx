@@ -1,5 +1,4 @@
 import Image from 'next/image';
-import { SectionIndex } from '@/components/ee/primitives';
 import type { ImageAsset, PastPartnersContent } from '@/services/content';
 
 /**
@@ -17,7 +16,6 @@ export function PartnersPast({ content }: { content: PastPartnersContent }) {
   return (
     <section id="past-partners" className="section pt-past" aria-labelledby="pt-past-title" tabIndex={-1}>
       <div className="wrap">
-        <SectionIndex index={content.index} label={content.label} heading={content.heading} />
         <h2 id="pt-past-title" className="hm-h2 pt-past__title" data-reveal="lines">
           {content.heading}
         </h2>

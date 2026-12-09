@@ -182,16 +182,14 @@ export const inviteSchema = z.object({
   role: text('Role', 120),
   website: optionalText('Website', 300),
   industry: z.enum(INDUSTRY_OPTIONS, { error: 'Choose your industry.' }),
-  revenue: z.enum(REVENUE_OPTIONS, { error: 'Choose a revenue range.' }),
-  team: z.enum(TEAM_OPTIONS, { error: 'Choose your team size.' }),
+  // Optional (an unanswered radio group reads as null): kept private, only used to place guests well.
+  revenue: z.nullish(z.enum(REVENUE_OPTIONS)),
+  team: z.nullish(z.enum(TEAM_OPTIONS)),
 
   // Right now
   obstacles: z
     .array(z.enum(OBSTACLE_OPTIONS))
-    .check(
-      z.minLength(1, { error: 'Choose at least one.' }),
-      z.maxLength(MAX_OBSTACLES, { error: `Choose up to ${MAX_OBSTACLES}.` }),
-    ),
+    .check(z.maxLength(MAX_OBSTACLES, { error: `Choose up to ${MAX_OBSTACLES}.` })),
   challenge: optionalText('This answer', 2000),
   meet: z.array(z.enum(MEET_OPTIONS)).check(z.minLength(1, { error: 'Choose at least one.' })),
   offer: optionalText('This answer', 2000),
@@ -199,7 +197,7 @@ export const inviteSchema = z.object({
 
   // Events
   formats: z.array(z.enum(FORMAT_OPTIONS)).check(z.maxLength(FORMAT_OPTIONS.length)),
-  source: z.enum(SOURCE_OPTIONS, { error: 'Let us know how you found us.' }),
+  source: z.nullish(z.enum(SOURCE_OPTIONS)),
   referrer: optionalText('This answer', 160),
   partnerConsent: z.boolean(),
 });

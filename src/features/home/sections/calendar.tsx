@@ -1,4 +1,3 @@
-import { CalendarDays } from 'lucide-react';
 import Image from 'next/image';
 import { ArrowIcon, SectionIndex, TextLink } from '@/components/ee/primitives';
 import type { CalendarContent } from '@/services/content';
@@ -103,7 +102,7 @@ export function Calendar({
   return (
     <section id={id} className="section hm-cal" aria-labelledby="cal-title" tabIndex={-1}>
       <div className="wrap">
-        <SectionIndex index={content.index} icon={CalendarDays} />
+        <SectionIndex index={content.index} />
 
         <div className="cal" data-inview>
           <div className="cal__head">

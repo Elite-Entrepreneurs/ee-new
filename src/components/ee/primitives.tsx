@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, Check, type LucideIcon } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
 import Image from 'next/image';
 import type { ComponentPropsWithoutRef, ReactNode } from 'react';
 import type { Headline, ImageAsset, Link } from '@/services/content';
@@ -14,15 +14,6 @@ import { cn } from '@/lib/utils';
  * (`absoluteStrokeWidth`), so icons sized to small text and large chips read as one set.
  */
 export const ICON_STROKE = { strokeWidth: 1.5, absoluteStrokeWidth: true } as const;
-
-/** A line icon in a hairline circle: the quiet stand-in for list numbers. Decorative. */
-export function Ico({ icon: Icon, size = 'md' }: { icon: LucideIcon; size?: 'md' | 'lg' }) {
-  return (
-    <span className={cn('ico', size === 'lg' && 'ico--lg')} aria-hidden="true">
-      <Icon size={size === 'lg' ? 24 : 18} {...ICON_STROKE} />
-    </span>
-  );
-}
 
 export function ArrowIcon({ className, external }: { className?: string; external?: boolean }) {
   const Icon = external ? ArrowUpRight : ArrowRight;
@@ -116,23 +107,15 @@ export function SectionIndex({
   label,
   heading,
   aside,
-  icon: Icon,
 }: {
   index?: string;
-  /** Optional line icon shown in a hairline chip at the start of the marker. */
-  icon?: LucideIcon;
   label?: string;
   heading?: string;
   aside?: ReactNode;
 }) {
   const shown = label && !(heading && sameWords(label, heading)) ? label : undefined;
   return (
-    <div className={cn('sx', !shown && !aside && !Icon && 'sx--bare')} data-reveal="fade">
-      {Icon ? (
-        <span className="sx__icon" aria-hidden="true">
-          <Icon size={16} {...ICON_STROKE} />
-        </span>
-      ) : null}
+    <div className={cn('sx', !shown && !aside && 'sx--bare')} data-reveal="fade">
       {shown ? <p className="sx__label">{shown}</p> : null}
       {aside ? <div className="sx__aside">{aside}</div> : null}
     </div>

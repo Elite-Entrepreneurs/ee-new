@@ -1,5 +1,4 @@
 import Image from 'next/image';
-import { SectionIndex } from '@/components/ee/primitives';
 import type { PodcastEpisode, PodcastEpisodesContent } from '@/services/content';
 import { LinkRow, platformLinks } from '../components/link-row';
 
@@ -22,7 +21,6 @@ export function PodcastEpisodes({
   return (
     <section id="episodes" className="section pc-episodes" aria-labelledby="pc-episodes-title" tabIndex={-1}>
       <div className="wrap">
-        <SectionIndex index={content.index} label={content.label} heading={content.heading} />
         <h2 id="pc-episodes-title" className="hm-h2 pc-episodes__title" data-reveal="lines">
           {content.heading}
         </h2>

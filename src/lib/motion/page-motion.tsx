@@ -199,6 +199,101 @@ export function PageMotion() {
         );
       });
 
+      // Printed frames: on wide, tall screens the pinned stage (CSS sticky) holds while the scroll
+      // slides the filmstrip sideways; the progress bar fills with it. Elsewhere it stays a native
+      // swipeable row.
+      const prints = document.querySelector<HTMLElement>('[data-prints]');
+      if (prints && window.matchMedia('(min-width: 768px) and (min-height: 640px)').matches) {
+        const viewport = prints.querySelector<HTMLElement>('.hm-prints__viewport');
+        const strip = prints.querySelector<HTMLElement>('.hm-prints__strip');
+        if (viewport && strip) {
+          const distance = () => Math.max(0, strip.scrollWidth - viewport.clientWidth);
+          const setDistance = () => prints.style.setProperty('--prints-dist', `${distance()}px`);
+          ScrollTrigger.addEventListener('refreshInit', setDistance);
+          setDistance();
+          gsap.to(strip, {
+            x: () => -distance(),
+            ease: 'none',
+            force3D: true,
+            scrollTrigger: {
+              trigger: prints,
+              start: 'top top',
+              end: () => `+=${distance()}`,
+              scrub: true,
+              invalidateOnRefresh: true,
+              onUpdate: (self) => {
+                const start = viewport.clientWidth / strip.scrollWidth;
+                prints.style.setProperty('--prints-progress', String(start + (1 - start) * self.progress));
+              },
+            },
+          });
+          restores.push(() => {
+            ScrollTrigger.removeEventListener('refreshInit', setDistance);
+            prints.style.removeProperty('--prints-dist');
+            prints.style.removeProperty('--prints-progress');
+          });
+        }
+      }
+
+      // The program: one format opens at a time. On wide, tall screens the list is held (sticky)
+      // while the scroll steps through it; elsewhere it follows the list's progress as it scrolls
+      // past. Either way the choice comes from scroll progress, not from the rows' positions, so
+      // opening one never shifts what the next step picks. The open row also steps one at a time
+      // with a short dwell, so a fast scroll cannot flick past formats. Hover pauses while scrolling.
+      const eco = document.querySelector<HTMLElement>('.eco');
+      const ecoRows = eco ? Array.from(eco.querySelectorAll<HTMLElement>('.eco__row')) : [];
+      if (eco && ecoRows.length > 1) {
+        const stage = eco.closest<HTMLElement>('.hm-eco__stage');
+        const spacer = stage?.querySelector<HTMLElement>('.hm-eco__spacer') ?? null;
+        const held = window.matchMedia('(min-width: 768px) and (min-height: 700px)').matches && !!stage && !!spacer;
+        const DWELL = 650;
+        let active = 0;
+        let target = 0;
+        let changedAt = 0;
+        let stepTimer = 0;
+        let idle = 0;
+        const activate = (index: number) => {
+          active = index;
+          changedAt = performance.now();
+          ecoRows.forEach((row, i) => row.classList.toggle('is-active', i === index));
+        };
+        const step = () => {
+          if (active === target) return;
+          const wait = DWELL - (performance.now() - changedAt);
+          if (wait > 0) {
+            stepTimer = window.setTimeout(step, wait);
+            return;
+          }
+          activate(active + Math.sign(target - active));
+          if (active !== target) stepTimer = window.setTimeout(step, DWELL);
+        };
+        ScrollTrigger.create(
+          held
+            ? {
+                trigger: stage,
+                start: () => `top ${parseFloat(getComputedStyle(eco.closest('.hm-eco__pin')!).top) || 0}px`,
+                end: () => `+=${spacer!.offsetHeight}`,
+                invalidateOnRefresh: true,
+                onUpdate: (self) => update(self.progress),
+              }
+            : { trigger: eco, start: 'top 62%', end: 'bottom 50%', onUpdate: (self) => update(self.progress) },
+        );
+        function update(progress: number) {
+          target = Math.min(ecoRows.length - 1, Math.floor(progress * ecoRows.length));
+          window.clearTimeout(stepTimer);
+          step();
+          eco!.classList.add('is-scrolling');
+          window.clearTimeout(idle);
+          idle = window.setTimeout(() => eco!.classList.remove('is-scrolling'), 220);
+        }
+        restores.push(() => {
+          window.clearTimeout(idle);
+          window.clearTimeout(stepTimer);
+          eco.classList.remove('is-scrolling');
+          ecoRows.forEach((row, i) => row.classList.toggle('is-active', i === 0));
+        });
+      }
+
       // Rows that slide sideways with the scroll (gallery).
       gsap.utils.toArray<HTMLElement>('[data-scrub-x]').forEach((el) => {
         const amount = Number(el.dataset.scrubX) || 0;
@@ -236,7 +331,37 @@ export function PageMotion() {
       // Subtle parallax on large images, larger screens only.
       const mm = gsap.matchMedia();
       mm.add('(min-width: 768px)', () => {
+        // The hero photo: its frame sticks to the viewport (CSS) while the stage scrolls past, and
+        // opens from an inset rounded card to the whole screen as the picture zooms out. Zoom never
+        // drops below 1, so the picture always covers its frame. It starts with the first scroll.
+        gsap.utils.toArray<HTMLElement>('[data-hero-photo]').forEach((figure) => {
+          const pin = figure.querySelector<HTMLElement>('.hm-hero__pin');
+          const img = figure.querySelector<HTMLElement>('[data-parallax]');
+          const caption = figure.querySelector<HTMLElement>('.hm-hero__caption');
+          if (!pin) return;
+          // Runs from the very first pixel of scroll to the moment the frame is full screen and about
+          // to be released: the frame pushes outward while the picture pulls back (a dolly zoom).
+          const tl = gsap.timeline({
+            defaults: { ease: 'power1.out' },
+            scrollTrigger: {
+              start: 0,
+              end: () => figure.getBoundingClientRect().top + window.scrollY + figure.offsetHeight - window.innerHeight,
+              scrub: true,
+              invalidateOnRefresh: true,
+            },
+          });
+          tl.fromTo(
+            pin,
+            { clipPath: 'inset(9% 7% 9% 7% round 28px)' },
+            { clipPath: 'inset(0% 0% 0% 0% round 0px)' },
+            0,
+          );
+          if (img) tl.fromTo(img, { scale: 1.4 }, { scale: 1, force3D: true }, 0);
+          if (caption) tl.fromTo(caption, { autoAlpha: 0 }, { autoAlpha: 1, ease: 'none' }, 0.6);
+        });
+
         gsap.utils.toArray<HTMLElement>('[data-parallax]').forEach((img) => {
+          if (img.closest('[data-hero-photo]')) return;
           const frame = img.parentElement ?? img;
           gsap.fromTo(
             img,

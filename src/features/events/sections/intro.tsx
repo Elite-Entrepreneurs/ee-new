@@ -1,4 +1,3 @@
-import { SectionIndex } from '@/components/ee/primitives';
 import type { EventsIntroContent } from '@/services/content';
 
 /**
@@ -14,8 +13,6 @@ export function EventsIntro({ content }: { content: EventsIntroContent }) {
       tabIndex={-1}
     >
       <div className="wrap">
-        <SectionIndex index={content.index} label={content.label} heading={content.heading} />
-
         <div className="ev-intro__grid">
           <div className="ev-intro__copy">
             <h2 id="ev-intro-title" className="hm-h2 ev-intro__title" data-reveal="lines">
@@ -27,11 +24,8 @@ export function EventsIntro({ content }: { content: EventsIntroContent }) {
           </div>
 
           <ol className="ev-intro__list" data-stagger>
-            {content.principles.map((item, i) => (
+            {content.principles.map((item) => (
               <li key={item.title} className="ev-intro__item" data-stagger-item>
-                <span className="ev-intro__num" aria-hidden="true">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
                 <div>
                   <h3 className="ev-intro__name">{item.title}</h3>
                   <p className="ev-intro__desc">{item.text}</p>

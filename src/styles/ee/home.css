@@ -40,9 +40,18 @@
   letter-spacing: -0.04em;
 }
 
-.hm-display .serif,
+.hm-display .serif {
+  /* The one expressive move: a display headline's closing phrase turns to a serif italic. */
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.08em;
+  letter-spacing: -0.015em;
+  color: var(--c-brown);
+}
+
 .hm-h2 .serif {
-  /* The closing phrase stays in the headline face; colour alone sets it apart. */
+  /* Section headings keep the headline face; colour alone sets the phrase apart. */
   font-family: inherit;
   font-style: normal;
   font-weight: inherit;
@@ -81,37 +90,48 @@
 /* ─── 1. Hero ─────────────────────────────────────────────────────────────── */
 
 .hm-hero {
-  padding-top: var(--hero-top);
-  padding-bottom: var(--section-y);
+  padding-top: calc(var(--hero-top) + var(--space-lg));
 }
 
-.hm-hero__head {
-  position: relative;
-  z-index: 2;
-}
-
-/* Keeps the headline on its two original lines at the refined size. */
-.hm-hero__title {
-  max-width: 8.5em;
-}
-
-.hm-hero__row {
+/* Headline left, lead and buttons beside it; room to breathe above the photo. */
+.hm-hero__top {
   display: grid;
   gap: var(--space-xl);
-  align-items: start;
-  margin-top: var(--hero-gap);
+  align-items: end;
+  margin-bottom: clamp(3.5rem, 2rem + 4vw, 5.5rem);
+}
+
+.hm-hero__title {
+  max-width: 7.2em;
+  margin-left: -0.04em;
+  font-family: var(--font-display);
+  font-size: var(--fs-hero);
+  font-weight: 500;
+  line-height: 0.86;
+  letter-spacing: -0.045em;
+  color: var(--ink);
+}
+
+.hm-hero__title .serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.1em;
+  letter-spacing: -0.02em;
+  color: var(--c-brown);
 }
 
 .hm-hero__side {
   display: grid;
   gap: var(--space-xl);
   justify-items: start;
+  padding-bottom: var(--space-xs);
 }
 
 .hm-hero__lead {
-  max-width: 27em;
-  font-size: var(--fs-lead);
-  line-height: 1.55;
+  max-width: 28ch;
+  font-size: clamp(1.1875rem, 1rem + 0.6vw, 1.375rem);
+  line-height: 1.4;
   color: var(--ink-soft);
   text-wrap: pretty;
 }
@@ -122,38 +142,109 @@
   gap: var(--space-sm);
 }
 
-/* Small photo hanging off the right edge, overlapping the main image below. */
-.hm-hero__inset {
-  display: none;
+/* The next event, from Luma, as a ticket tucked over the photo's top-right corner (outside the
+   clipped frame, so it stays visible while the photo opens). */
+.hm-hero__ticket {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 3;
+  display: flex;
+  justify-content: flex-end;
+  pointer-events: none;
 }
 
-.hm-hero__inset .media {
-  aspect-ratio: 4 / 5;
-  box-shadow:
-    0 0 0 6px var(--bg),
-    0 30px 60px -30px rgba(48, 40, 32, 0.45);
+.hm-next {
+  display: grid;
+  gap: var(--space-xs);
+  width: min(100%, 20rem);
+  padding: var(--space-lg);
+  border-radius: var(--r-sm);
+  background: var(--white);
+  box-shadow: 0 18px 36px -22px rgba(48, 40, 32, 0.5);
+  color: var(--ink);
+  text-decoration: none;
+  pointer-events: auto;
+  /* Over the photo's top edge: about a third above it, the rest on the photo. */
+  translate: 0 -34%;
 }
 
-@media (min-width: 640px) {
-  .hm-hero__row {
-    grid-template-columns: minmax(0, 1fr) auto;
+.hm-next__label {
+  font-size: var(--fs-small);
+  color: var(--ink-soft);
+}
+
+.hm-next__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 1.1rem + 0.8vw, 1.75rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+.hm-next__go {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-top: var(--space-xs);
+  font-size: var(--fs-ui);
+  font-weight: 500;
+  color: var(--c-brown);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hm-next {
+    transition: translate var(--t-med) var(--ease);
+  }
+
+  .hm-next:hover {
+    translate: 0 -37%;
+  }
+}
+
+@media (max-width: 767px) {
+  /* Phones: the ticket sits under the photo instead of over it. */
+  .hm-hero__ticket {
+    position: static;
+    margin-top: var(--space-md);
+    justify-content: flex-start;
+  }
+
+  .hm-next {
+    translate: none;
+    width: 100%;
+    box-shadow: none;
+    border: 1px solid var(--line);
+  }
+}
+
+@media (min-width: 992px) {
+  .hm-hero__top {
+    grid-template-columns: minmax(0, 1fr) 24rem;
     column-gap: var(--col-gap);
   }
-
-  .hm-hero__inset {
-    display: block;
-    width: clamp(130px, 15vw, 220px);
-    margin-bottom: calc(clamp(56px, 8vw, 120px) * -1);
-  }
 }
 
+/* The wide photo, full-bleed, with its caption on top of it. */
 .hm-hero__stage {
-  margin-top: clamp(2rem, 1.5rem + 1.5vw, 3rem);
+  position: relative;
+}
+
+.hm-hero__pin {
+  position: relative;
 }
 
 .hm-hero__media {
-  height: clamp(280px, 40vw, 580px);
+  height: clamp(18rem, 43vw, 38.75rem);
   border-radius: 0;
+}
+
+.hm-hero__caption {
+  position: absolute;
+  inset: auto 0 var(--space-md);
+  font-size: var(--fs-small);
+  color: var(--c-ivory);
+  text-align: right;
+  pointer-events: none;
 }
 
 /* ─── 2. Proof strip ──────────────────────────────────────────────────────── */
@@ -166,44 +257,28 @@
 /* "Businesses in the room": the label that frames the logos below it. */
 .hm-proof__label {
   padding-top: var(--space-xl);
-  font-size: var(--fs-label);
-  font-weight: 400;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--muted);
+  font-size: var(--fs-small);
 }
 
-/* Partner logos on a slow loop, faded at both edges. */
+/* Partner logos: one calm row, no loop. */
 .hm-marquee {
-  --gap: clamp(3rem, 2rem + 4vw, 6rem);
+  --gap: clamp(2rem, 1.25rem + 3vw, 4.5rem);
   display: flex;
-  gap: var(--gap);
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-lg) var(--gap);
   margin-top: var(--space-md);
-  padding-block: var(--space-lg);
+  padding-block: var(--space-xl);
   border-block: 1px solid var(--line);
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
 }
 
 .hm-marquee__track {
-  display: flex;
-  flex: none;
-  align-items: center;
-  gap: var(--gap);
-  min-width: 100%;
-  justify-content: space-around;
-  animation: hm-marquee 42s linear infinite;
+  display: contents;
 }
 
-.hm-marquee:hover .hm-marquee__track {
-  animation-play-state: paused;
-}
-
-@keyframes hm-marquee {
-  to {
-    transform: translateX(calc(-100% - var(--gap)));
-  }
+.hm-marquee__track[aria-hidden='true'] {
+  display: none;
 }
 
 .hm-marquee__item {
@@ -212,7 +287,7 @@
 
 .hm-marquee__logo {
   width: auto;
-  height: 26px;
+  height: 28px;
   max-width: 150px;
   object-fit: contain;
   /* The supplied logos are white; tint them to ink. */
@@ -223,10 +298,21 @@
 /* ─── 3. Why we exist ─────────────────────────────────────────────────────── */
 
 .hm-why__title {
+  max-width: 11em;
   margin-bottom: var(--head-gap);
-  font-size: clamp(2.5rem, 1.4rem + 4.4vw, 4.75rem);
-  line-height: 0.98;
+  font-size: var(--fs-feature);
+  font-weight: 500;
+  line-height: 0.96;
   letter-spacing: -0.045em;
+}
+
+.hm-why__title .serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.08em;
+  letter-spacing: -0.015em;
+  color: var(--c-brown);
 }
 
 .hm-why__grid {
@@ -316,6 +402,7 @@
 
 /* ─── 4. Who you'll meet ──────────────────────────────────────────────────── */
 
+/* The page alternates tinted and plain sections: story, who, prints and the close are tinted; ways, calendar and voices plain. */
 .hm-aud {
   --accent-ink: var(--c-deep); /* AA on the tinted band */
   background: var(--ivory);
@@ -328,42 +415,6 @@
   justify-content: space-between;
   gap: var(--space-xl);
   margin-bottom: var(--head-gap);
-}
-
-/* Overlapping community faces; they fan out a little on hover. */
-.hm-faces {
-  display: flex;
-  padding-left: 14px;
-  padding-bottom: 6px;
-}
-
-.hm-faces__item {
-  width: clamp(48px, 3rem + 1.4vw, 68px);
-  aspect-ratio: 1;
-  margin-left: -14px;
-  overflow: hidden;
-  border-radius: 50%;
-  box-shadow: 0 0 0 3px var(--ivory);
-  background: var(--stone);
-  transition: margin var(--t-med) var(--ease);
-}
-
-.hm-faces__item img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: grayscale(1);
-  transition: filter var(--t-med) var(--ease);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .hm-faces:hover .hm-faces__item {
-    margin-left: -6px;
-  }
-
-  .hm-faces__item:hover img {
-    filter: none;
-  }
 }
 
 .hm-aud__grid {
@@ -381,12 +432,8 @@
 .hm-aud__title {
   padding-bottom: var(--space-md);
   border-bottom: 1px solid var(--ink);
-  font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  font-weight: 400;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--c-deep);
+  font-size: var(--fs-small);
 }
 
 .hm-aud__item {
@@ -396,41 +443,16 @@
 }
 
 .hm-aud__col--for .hm-aud__item {
-  display: grid;
-  grid-template-columns: 3.5rem minmax(0, 1fr);
-  align-items: center;
   font-size: var(--fs-title);
   line-height: 1.15;
   letter-spacing: -0.03em;
 }
 
-/* Hairline circle holding a 1.5px line icon; fills softly when the row is hovered. */
-.hm-aud__icon {
-  display: inline-grid;
-  place-items: center;
-  width: 2.5rem;
-  aspect-ratio: 1;
-  border: 1px solid var(--line-strong);
-  border-radius: 50%;
-  color: var(--c-deep);
-  transition:
-    background-color var(--t-med) var(--ease),
-    border-color var(--t-med) var(--ease);
-}
-
 .hm-aud__icon--not {
-  width: 1.75rem;
+  display: inline-block;
   margin-right: var(--space-sm);
-  border-color: var(--line);
   color: var(--muted);
   vertical-align: middle;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .hm-aud__col--for .hm-aud__item:hover .hm-aud__icon {
-    background: var(--stone);
-    border-color: var(--ink);
-  }
 }
 
 .hm-aud__col--not .hm-aud__title {
@@ -445,228 +467,10 @@
   color: var(--muted);
 }
 
-/* The line through each "not for" entry draws itself when the list scrolls in. */
-.hm-aud__strike {
-  background: linear-gradient(currentColor, currentColor) 0 58% / 100% 1.5px no-repeat;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-  transition: background-size 1.1s var(--ease-in-out) 0.25s;
-}
-
-.hm-aud__item:nth-child(2) .hm-aud__strike {
-  transition-delay: 0.5s;
-}
-
-html.has-motion .hm-aud__col--not:not(.in-view) .hm-aud__strike {
-  background-size: 0 1.5px;
-}
-
-/* ─── 5. The ecosystem ────────────────────────────────────────────────────── */
-
-/* Giant-type index: ruled rows, a superscript index, an arrow. On hover the name slides over
-   and the row's photo opens on the right. */
-.eco {
-  display: grid;
-  border-top: 1px solid var(--ink);
-}
-
-.eco__row {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  column-gap: var(--space-md);
-  align-items: start;
-  padding-block: var(--space-lg);
-  border-bottom: 1px solid var(--line);
-}
-
-.eco__media {
-  grid-column: 1 / -1;
-  aspect-ratio: 16 / 10;
-  margin-bottom: var(--space-lg);
-  overflow: hidden;
-  border-radius: var(--r-sm);
-  background: var(--stone);
-}
-
-.eco__media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.eco__main {
-  min-width: 0;
-}
-
-.eco__name {
-  font-family: var(--font-display);
-  font-size: var(--fs-title);
-  font-weight: 500;
-  line-height: 1.02;
-  letter-spacing: -0.045em;
-  text-wrap: balance;
-  transition:
-    transform var(--t-slow) var(--ease),
-    color var(--t-med) var(--ease);
-}
-
-/* Index number as a superscript tucked against the name. */
-.eco__num {
-  margin-left: 0.18em;
-  vertical-align: top;
-  font-family: var(--font-sans);
-  font-size: var(--fs-label);
-  font-weight: 400;
-  letter-spacing: 0.02em;
-  color: var(--muted);
-}
-
-.eco__text {
-  max-width: 52ch;
-  margin-top: 6px;
-  font-size: var(--fs-small);
-  color: var(--muted);
-  text-wrap: pretty;
-}
-
-.eco__end {
-  display: flex;
-  align-items: center;
-  gap: var(--space-sm);
-  min-height: 44px;
-}
-
-/* The whole row is the link target. */
-.eco__link::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-}
-
-.eco__link:focus-visible {
-  outline: none;
-}
-
-.eco__row:has(.eco__link:focus-visible) {
-  outline: 2px solid var(--accent-ink);
-  outline-offset: -2px;
-}
-
-.eco__go {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 1px solid var(--line-strong);
-  color: var(--ink);
-  overflow: hidden;
-  transition:
-    background-color var(--t-med) var(--ease),
-    border-color var(--t-med) var(--ease),
-    color var(--t-med) var(--ease);
-}
-
-.eco__go .btn__icon {
-  width: 15px;
-  height: 15px;
-}
-
-.eco__row:not(.is-link) .eco__media {
-  opacity: 0.72;
-}
-
-@media (min-width: 640px) and (max-width: 991px) {
-  .eco {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: var(--space-lg);
-  }
-}
-
-/* Desktop: no thumbnails; the photo opens beside the name on hover or focus. */
-@media (min-width: 992px) {
-  .eco__row {
-    min-height: clamp(104px, 8.5vw, 124px);
-    align-items: center;
-    padding-block: var(--space-md);
-  }
-
-  .eco__main {
-    max-width: 66%;
-  }
-
-  .eco__media {
-    /* Out of flow: a fixed-size square floating over the row, so a hover never moves the
-       layout and a tall row (long name) does not make the photo any bigger. */
-    position: absolute;
-    top: 50%;
-    right: 80px;
-    z-index: 0;
-    grid-column: auto;
-    width: clamp(110px, 8vw, 128px);
-    margin: 0;
-    aspect-ratio: 1;
-    translate: 0 -50%;
-    opacity: 0;
-    clip-path: inset(0 0 0 100%);
-    pointer-events: none;
-    transition:
-      clip-path 0.8s var(--ease),
-      opacity 0.5s var(--ease);
-  }
-
-  .eco__media img {
-    transform: scale(1.18);
-    transition: transform 1.2s var(--ease);
-  }
-
-  .eco__row:not(.is-link) .eco__media {
-    opacity: 0;
-    right: 8.5rem; /* clear of the "Coming soon" tag */
-  }
-
-  .eco__row:hover .eco__media,
-  .eco__row:focus-within .eco__media {
-    opacity: 1;
-    clip-path: inset(0 0 0 0);
-  }
-
-  .eco__row:not(.is-link):hover .eco__media {
-    opacity: 0.85;
-  }
-
-  .eco__row:hover .eco__media img,
-  .eco__row:focus-within .eco__media img {
-    transform: none;
-  }
-
-  .eco__row:hover .eco__name,
-  .eco__row:focus-within .eco__name {
-    transform: translateX(clamp(24px, 4vw, 64px));
-    color: var(--c-taupe);
-  }
-
-  .eco__row.is-link:hover .eco__go,
-  .eco__row.is-link:focus-within .eco__go {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--on-dark);
-  }
-}
-
-@media (min-width: 992px) and (hover: hover) {
-  .eco__row.is-link:hover .eco__go .btn__icon {
-    animation: chip-slide 0.5s var(--ease);
-  }
-}
-
 /* ─── 6. Coming up ────────────────────────────────────────────────────────── */
 
 .hm-cal {
-  --accent-ink: var(--c-deep); /* AA on the tinted band */
-  background: var(--ivory);
+  --accent-ink: var(--c-deep);
 }
 
 /* Two halves split by a centre hairline that draws down the section: heading and event name
@@ -799,12 +603,9 @@ html.has-motion .hm-aud__col--not:not(.in-view) .hm-aud__strike {
   padding: 0 14px;
   border-radius: 999px;
   background: rgba(48, 40, 32, 0.07);
-  font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--ink-soft);
   max-width: 100%;
+  font-size: var(--fs-small);
 }
 
 .cal__go {
@@ -949,8 +750,7 @@ html.has-motion .hm-aud__col--not:not(.in-view) .hm-aud__strike {
 /* Recap video: poster with a play disc; the player takes over the frame on click. */
 .recap {
   position: relative;
-  width: min(100%, 1040px);
-  margin-inline: auto;
+  width: 100%;
   aspect-ratio: 4 / 3;
   overflow: hidden;
   border-radius: var(--r-sm);
@@ -1129,8 +929,7 @@ html.has-motion .hm-aud__col--not:not(.in-view) .hm-aud__strike {
 /* ─── 8. What people say ──────────────────────────────────────────────────── */
 
 .hm-tst {
-  --accent-ink: var(--c-deep); /* AA on the tinted band */
-  background: var(--ivory);
+  --accent-ink: var(--c-deep);
 }
 
 .tst {
@@ -1483,61 +1282,28 @@ html.has-motion .hm-aud__col--not:not(.in-view) .hm-aud__strike {
   cursor: not-allowed;
 }
 
-/* ─── 10. Partner band ────────────────────────────────────────────────────── */
+/* ─── 10. Partner strip ───────────────────────────────────────────────────── */
 
-.hm-band {
-  padding-top: var(--section-y);
+/* Partners are the secondary audience: one quiet line after the founder close, not a second hero. */
+.hm-partner {
+  padding-block: var(--space-2xl);
+  border-top: 1px solid var(--line);
 }
 
-.hm-band__panel {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  background: var(--c-espresso);
-  color: var(--c-ivory);
+.hm-partner__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md) var(--space-xl);
 }
 
-.hm-band__bg {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-}
-
-.hm-band__bg img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0.4;
-  filter: grayscale(0.5);
-}
-
-/* Espresso wash: solid behind the text, opening up towards the right. */
-.hm-band__bg::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(90deg, rgba(48, 40, 32, 0.94) 0%, rgba(48, 40, 32, 0.7) 55%, rgba(48, 40, 32, 0.35) 100%),
-    radial-gradient(60% 90% at 100% 0%, rgba(201, 168, 111, 0.22), transparent 70%);
-}
-
-.hm-band__inner {
-  position: relative;
-  display: grid;
-  justify-items: start;
-  gap: var(--space-2xl);
-  padding-block: clamp(3.5rem, 2.5rem + 5vw, 6.5rem);
-}
-
-.hm-band__mark {
-  width: 36px;
-  color: var(--c-gold-light);
-}
-
-.hm-band__title {
-  max-width: 15ch;
-  font-size: var(--fs-h2);
-  color: var(--c-ivory);
+.hm-partner__text {
+  max-width: 36rem;
+  font-size: var(--fs-lead);
+  line-height: 1.4;
+  color: var(--ink-soft);
+  text-wrap: balance;
 }
 
 /* ─── 11. Newsletter ──────────────────────────────────────────────────────── */
@@ -1548,6 +1314,7 @@ html.has-motion .hm-aud__col--not:not(.in-view) .hm-aud__strike {
 
 .newsletter__inner {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-xl);
 }
 
@@ -1619,51 +1386,681 @@ html.has-motion .hm-aud__col--not:not(.in-view) .hm-aud__strike {
   }
 }
 
-/* ─── Minimal graphics (components/ee/graphics.tsx) ───────────────────────── */
+/* ─── 5. The program ──────────────────────────────────────────────────────── */
 
-/* Hero: a ring of text turning on the photo's top-left corner, cut out with a ring of page colour. */
-.hm-hero__inset {
-  position: relative;
+/* The formats on one dark band: a small label, then ruled rows. The first stands open. */
+.hm-eco {
+  --ink: var(--c-ivory);
+  --muted: rgba(245, 240, 232, 0.78);
+  --line: rgba(245, 240, 232, 0.24);
+  --accent-ink: var(--c-beige);
+  background: var(--c-deep);
+  color: var(--c-ivory);
 }
 
-.gfx-badge {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 1;
+.hm-eco__label {
+  margin-bottom: var(--head-gap);
+  font-size: var(--fs-large);
+  font-weight: 400;
+  color: var(--c-beige);
+}
+
+.eco {
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+
+.eco__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 2rem;
+  align-items: center;
+  column-gap: var(--space-xl);
+  padding-block: var(--space-xl);
+  border-bottom: 1px solid var(--line);
+}
+
+.eco__name {
+  grid-column: 1;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 0.8rem + 4.2vw, 5.25rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  color: var(--c-ivory);
+  transition: color var(--t-med) var(--ease);
+}
+
+.eco__name .serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.08em;
+  letter-spacing: -0.015em;
+  color: var(--c-beige);
+}
+
+.eco__text {
+  grid-column: 1;
+  grid-row: 2;
+  margin-top: var(--space-xs);
+  max-width: 28rem;
+  font-size: var(--fs-ui);
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.eco__go {
+  grid-column: 2;
+  grid-row: 1;
   display: grid;
   place-items: center;
-  width: clamp(92px, 9vw, 128px);
-  aspect-ratio: 1;
-  translate: -50% -38%;
-  border-radius: 50%;
-  background: var(--bg);
-  color: var(--c-deep);
+  justify-self: end;
+  color: var(--c-ivory);
 }
 
-.gfx-badge__ring {
+.eco__go .btn__icon {
+  width: 24px;
+  height: 24px;
+}
+
+/* The whole row is the link target. */
+.eco__link::after {
+  content: '';
   position: absolute;
   inset: 0;
+  z-index: 1;
+}
+
+.eco__link:focus-visible {
+  outline: none;
+}
+
+.eco__row:has(.eco__link:focus-visible) {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: -2px;
+}
+
+/* The photo opens like a drawer: the row's height eases open while the picture un-masks and
+   settles. One row is open at a time: the active one (first on load, then whichever the scroll
+   has reached), or the one hovered or focused. Hover pauses while the page scrolls (`is-scrolling`)
+   so rows moving under a still pointer cannot fight the scroll. */
+.eco__reveal {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.8s var(--ease);
+}
+
+.eco__clip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.eco__media {
+  height: clamp(12rem, 7rem + 18vw, 24rem);
+  margin-top: var(--space-md);
+  overflow: hidden;
+  border-radius: var(--r-xs);
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.8s var(--ease);
+}
+
+.eco__media img {
   width: 100%;
   height: 100%;
-  animation: gfx-spin 40s linear infinite;
+  object-fit: cover;
+  transform: scale(1.14);
+  transition: transform 1.1s var(--ease);
 }
 
-.gfx-badge__ring text {
-  fill: currentColor;
-  font-family: var(--font-mono);
-  font-size: 9.5px;
-  text-transform: uppercase;
+.eco__row.is-active .eco__reveal,
+.eco__row:focus-within .eco__reveal,
+.eco:not(.is-scrolling) .eco__row:hover .eco__reveal {
+  grid-template-rows: 1fr;
 }
 
-@keyframes gfx-spin {
-  to {
-    transform: rotate(360deg);
-  }
+.eco__row.is-active .eco__media,
+.eco__row:focus-within .eco__media,
+.eco:not(.is-scrolling) .eco__row:hover .eco__media {
+  clip-path: inset(0 0 0 0);
+}
+
+.eco__row.is-active .eco__media img,
+.eco__row:focus-within .eco__media img,
+.eco:not(.is-scrolling) .eco__row:hover .eco__media img {
+  transform: none;
+}
+
+/* While another row is focused or hovered, the active one closes. */
+.eco:has(.eco__row:focus-within) .eco__row.is-active:not(:focus-within) .eco__reveal,
+.eco:not(.is-scrolling):has(.eco__row:hover) .eco__row.is-active:not(:hover):not(:focus-within) .eco__reveal {
+  grid-template-rows: 0fr;
+}
+
+.eco:has(.eco__row:focus-within) .eco__row.is-active:not(:focus-within) .eco__media,
+.eco:not(.is-scrolling):has(.eco__row:hover) .eco__row.is-active:not(:hover):not(:focus-within) .eco__media {
+  clip-path: inset(0 0 100% 0);
+}
+
+.eco:has(.eco__row:focus-within) .eco__row.is-active:not(:focus-within) .eco__media img,
+.eco:not(.is-scrolling):has(.eco__row:hover) .eco__row.is-active:not(:hover):not(:focus-within) .eco__media img {
+  transform: scale(1.14);
+}
+
+/* The open row's name lights up. */
+.eco__row.is-active .eco__name {
+  color: var(--c-beige);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .gfx-badge__ring {
-    animation: none;
+  .eco__reveal,
+  .eco__media,
+  .eco__media img {
+    transition: none;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .eco:not(.is-scrolling) .eco__row:hover .eco__name {
+    color: var(--c-beige);
+  }
+}
+
+@media (min-width: 720px) {
+  .eco__row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 21rem) 2rem;
+  }
+
+  .eco__text {
+    grid-column: 2;
+    grid-row: 1;
+    margin-top: 0;
+  }
+
+  .eco__go {
+    grid-column: 3;
+  }
+}
+
+/*
+ * Held program (wide, tall screens): the list sticks to the viewport while the page scrolls the
+ * spacer's distance, one format per step. Compact rows and a photo sized from the viewport keep the
+ * whole list on screen. Elsewhere the list simply scrolls and the rows open as it passes.
+ */
+.hm-eco__spacer {
+  display: none;
+}
+
+@media (min-width: 768px) and (min-height: 700px) {
+  .hm-eco__pin {
+    position: sticky;
+    top: var(--space-xl);
+  }
+
+  .hm-eco__spacer {
+    display: block;
+    height: calc(var(--eco-steps, 4) * 42svh);
+  }
+
+  .hm-eco__label {
+    margin-bottom: var(--space-lg);
+  }
+
+  .hm-eco .eco__row {
+    padding-block: clamp(0.75rem, 2.4svh, 1.5rem);
+  }
+
+  .hm-eco .eco__media {
+    height: clamp(9rem, calc(100svh - 36.5rem), 24rem);
+    margin-top: var(--space-sm);
+  }
+}
+
+/* ─── The story (editorial pair) ──────────────────────────────────────────── */
+
+.hm-story {
+  --accent-ink: var(--c-deep); /* AA on the tinted band */
+  background: var(--ivory);
+}
+
+.hm-story__grid {
+  display: grid;
+  gap: var(--block-gap);
+  align-items: start;
+}
+
+.hm-story__title {
+  max-width: 10em;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 0.8rem + 5vw, 5.5rem);
+  font-weight: 500;
+  line-height: 0.96;
+  letter-spacing: -0.05em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.hm-story__title .serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.08em;
+  letter-spacing: -0.015em;
+  color: var(--c-brown);
+}
+
+.hm-story__body {
+  display: grid;
+  gap: var(--space-lg);
+  justify-items: start;
+}
+
+.hm-story__who {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  font-size: var(--fs-small);
+  color: var(--ink-soft);
+}
+
+.hm-story__avatar {
+  width: 5.25rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.hm-story__text {
+  max-width: 34ch;
+  font-size: clamp(1.125rem, 1rem + 0.35vw, 1.3rem);
+  line-height: 1.55;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+@media (min-width: 992px) {
+  .hm-story__grid {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    column-gap: var(--col-gap);
+  }
+}
+
+/* ─── Ways into the room (photo mosaic) ───────────────────────────────────── */
+
+.hm-ways__grid {
+  display: grid;
+  gap: var(--space-md);
+  list-style: none;
+}
+
+.hm-tile {
+  position: relative;
+  isolation: isolate;
+  min-height: 17rem;
+  display: flex;
+  align-items: flex-end;
+  padding: var(--space-lg);
+  overflow: hidden;
+  border-radius: var(--r-sm);
+  color: var(--c-ivory);
+}
+
+.hm-tile img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.1s var(--ease);
+}
+
+/* A flat wash, so white type reads on any photo. */
+.hm-tile::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(48, 40, 32, 0.44);
+}
+
+/* Static (not absolute) so the link's click area is the whole tile, not just this block. */
+.hm-tile__text {
+  width: 100%;
+}
+
+.hm-tile__name {
+  font-family: var(--font-display);
+  font-size: var(--fs-title);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.hm-tile--0 .hm-tile__name {
+  font-size: var(--fs-h2);
+  line-height: 0.95;
+}
+
+.hm-tile--0 .hm-tile__name .serif {
+  display: block;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.08em;
+  letter-spacing: -0.015em;
+}
+
+.hm-tile__desc {
+  margin-top: var(--space-xs);
+  max-width: 34ch;
+  font-size: var(--fs-ui);
+  line-height: 1.4;
+}
+
+/* The whole tile is the link. */
+.hm-tile__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.hm-tile__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.hm-tile:has(.hm-tile__link:focus-visible) {
+  outline: 2px solid var(--c-ivory);
+  outline-offset: -4px;
+}
+
+.hm-tile__link:focus-visible {
+  outline: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hm-tile:hover img {
+    transform: scale(1.04);
+  }
+}
+
+@media (min-width: 640px) {
+  .hm-ways__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hm-tile--0 {
+    grid-column: 1 / -1;
+    min-height: 26rem;
+  }
+}
+
+@media (min-width: 992px) {
+  .hm-ways__grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-auto-rows: clamp(15rem, 12rem + 8vw, 19rem);
+    gap: var(--space-lg);
+  }
+
+  .hm-tile {
+    min-height: 0;
+  }
+
+  .hm-tile--0 {
+    grid-column: span 7;
+    grid-row: span 2;
+    min-height: 0;
+  }
+
+  .hm-tile--1,
+  .hm-tile--2 {
+    grid-column: span 5;
+  }
+
+  .hm-tile--3 {
+    grid-column: span 5;
+  }
+
+  .hm-tile--4 {
+    grid-column: span 7;
+  }
+}
+
+/* ─── What it feels like (printed frames on a filmstrip) ─────────────────── */
+
+.hm-prints {
+  --accent-ink: var(--c-deep); /* AA on the tinted band */
+  --gh: 62vw; /* height of the video frame; every print is sized from it */
+  --prints-edge: calc(max(0px, (100vw - var(--container) - var(--gutter) * 2) / 2) + var(--gutter));
+  background: var(--ivory);
+  overflow: clip;
+}
+
+.hm-prints__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-md) var(--space-xl);
+  margin-bottom: var(--head-gap);
+}
+
+.hm-prints__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.hm-prints__title .serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.08em;
+  letter-spacing: -0.015em;
+  color: var(--c-brown);
+}
+
+.hm-prints__intro {
+  max-width: 30ch;
+  font-size: var(--fs-lead);
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+/* Swipeable by default (phones, short screens, no JS); held and slid by the scroll on wide screens. */
+.hm-prints__viewport {
+  overflow-x: auto;
+  padding-block: var(--space-md) var(--space-xl);
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--prints-edge);
+  scrollbar-width: none;
+}
+
+.hm-prints__viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.hm-prints__strip {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-lg);
+  width: max-content;
+  /* The first print lines up with the heading (the .wrap content edge). */
+  padding-inline: var(--prints-edge);
+  list-style: none;
+}
+
+.hm-print {
+  flex: none;
+  scroll-snap-align: start;
+}
+
+.hm-print figure {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.hm-print__mat {
+  padding: 12px;
+  border-radius: 4px;
+  background: var(--white);
+  box-shadow: 0 18px 36px -24px rgba(48, 40, 32, 0.45);
+}
+
+.hm-print__frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.hm-print__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hm-print figcaption {
+  padding-left: 2px;
+  font-size: var(--fs-small);
+  color: var(--ink-soft);
+}
+
+/* Sizes come from --gh so the strip scales with the screen. Phones get their own proportions. */
+.hm-print--video .hm-print__frame {
+  width: 82vw;
+  height: 56vw;
+}
+
+.hm-print--1 .hm-print__frame,
+.hm-print--3 .hm-print__frame {
+  width: 62vw;
+  height: 76vw;
+}
+
+.hm-print--2 .hm-print__frame,
+.hm-print--4 .hm-print__frame {
+  width: 72vw;
+  height: 54vw;
+}
+
+.hm-print--video .recap {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  border-radius: 0;
+}
+
+.hm-prints__progress {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .hm-prints {
+    --gh: clamp(15rem, 100svh - 27rem, 30rem);
+  }
+
+  .hm-print--video .hm-print__frame {
+    width: calc(var(--gh) * 1.65);
+    height: var(--gh);
+  }
+
+  .hm-print--1 .hm-print__frame {
+    width: calc(var(--gh) * 0.65);
+    height: calc(var(--gh) * 0.83);
+  }
+
+  .hm-print--2 .hm-print__frame {
+    width: calc(var(--gh) * 0.83);
+    height: calc(var(--gh) * 0.65);
+  }
+
+  .hm-print--3 .hm-print__frame {
+    width: calc(var(--gh) * 0.65);
+    height: calc(var(--gh) * 0.91);
+  }
+
+  .hm-print--4 .hm-print__frame {
+    width: calc(var(--gh) * 0.83);
+    height: calc(var(--gh) * 0.74);
+  }
+
+  /* Staggered like prints pinned at different heights. */
+  .hm-print--1 {
+    margin-top: calc(var(--gh) * 0.13);
+  }
+
+  .hm-print--2 {
+    margin-top: calc(var(--gh) * 0.26);
+  }
+
+  .hm-print--3 {
+    margin-top: calc(var(--gh) * 0.04);
+  }
+
+  .hm-print--4 {
+    margin-top: calc(var(--gh) * 0.2);
+  }
+
+  .hm-prints__strip {
+    gap: var(--space-xl);
+  }
+}
+
+/*
+ * Held (wide, tall screens): the stage is taller than the screen by the strip's overflow (set by
+ * PageMotion as --prints-dist); the pin sticks to the viewport while the strip slides sideways.
+ */
+@media (min-width: 768px) and (min-height: 640px) {
+  html.has-motion:not(.motion-fallback) .hm-prints {
+    padding-block: 0;
+  }
+
+  html.has-motion:not(.motion-fallback) .hm-prints__stage {
+    height: calc(100svh + var(--prints-dist, 0px));
+  }
+
+  html.has-motion:not(.motion-fallback) .hm-prints__pin {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100svh;
+  }
+
+  html.has-motion:not(.motion-fallback) .hm-prints__viewport {
+    overflow: hidden;
+    scroll-snap-type: none;
+    padding-bottom: var(--space-md);
+  }
+
+  html.has-motion:not(.motion-fallback) .hm-prints__strip {
+    will-change: transform;
+  }
+
+  html.has-motion:not(.motion-fallback) .hm-prints__progress {
+    display: block;
+  }
+
+  .hm-prints__bar {
+    display: block;
+    height: 2px;
+    background: rgba(48, 40, 32, 0.16);
+    transform-origin: left;
+  }
+
+  .hm-prints__bar::after {
+    content: '';
+    display: block;
+    height: 100%;
+    background: var(--c-brown);
+    transform-origin: left;
+    transform: scaleX(var(--prints-progress, 0.2));
   }
 }

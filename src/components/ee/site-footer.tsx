@@ -52,9 +52,6 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
           </div>
         </div>
 
-        {/* Decorative: the text is CSS-generated so it stays out of the accessibility tree. */}
-        <div className="footer__wordmark" data-text="Elite Entrepreneurs" aria-hidden="true" />
-
         <div className="footer__legal">
           <p>{footer.copyright}</p>
           <div className="footer__legal-links">

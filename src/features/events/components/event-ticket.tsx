@@ -3,7 +3,7 @@ import type { NextUp } from '@/features/events/next-up';
 
 /**
  * The "next up" ticket stub shared by the event series. With a Luma event it links to the
- * event page (new tab); otherwise it states that the date is to be announced.
+ * event page (new tab); without one it renders nothing.
  */
 export function EventTicket({ next, className }: { next: NextUp; className?: string }) {
   const body = (
@@ -15,7 +15,9 @@ export function EventTicket({ next, className }: { next: NextUp; className?: str
       </span>
     </>
   );
-  return next.href ? (
+  // No date yet: say nothing here. The calendar below lists what is actually scheduled.
+  if (!next.href) return null;
+  return (
     <a
       className={`ev-ticket ev-ticket--link${className ? ` ${className}` : ''}`}
       href={next.href}
@@ -26,9 +28,5 @@ export function EventTicket({ next, className }: { next: NextUp; className?: str
       {body}
       <span className="sr-only"> (opens Luma in a new tab)</span>
     </a>
-  ) : (
-    <p className={`ev-ticket${className ? ` ${className}` : ''}`} data-reveal="fade">
-      {body}
-    </p>
   );
 }

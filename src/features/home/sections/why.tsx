@@ -1,6 +1,4 @@
-import { Sparkles } from 'lucide-react';
-import { Rings } from '@/components/ee/graphics';
-import { Photo, SectionIndex, TextLink } from '@/components/ee/primitives';
+import { HeadlineText, Photo, TextLink } from '@/components/ee/primitives';
 import type { WhyContent } from '@/services/content';
 
 /**
@@ -11,12 +9,10 @@ import type { WhyContent } from '@/services/content';
 export function Why({ content }: { content: WhyContent }) {
   const [main] = content.images;
   return (
-    <section id="about" className="section hm-why has-rings" aria-labelledby="why-title" tabIndex={-1}>
-      <Rings corner="tr" />
+    <section id="about" className="section hm-why" aria-labelledby="why-title" tabIndex={-1}>
       <div className="wrap">
-        <SectionIndex index={content.index} icon={Sparkles} label={content.label} heading={content.heading} />
         <h2 id="why-title" className="hm-h2 hm-why__title" data-reveal="lines">
-          {content.heading}
+          <HeadlineText headline={content.heading} />
         </h2>
 
         <div className="hm-why__grid">

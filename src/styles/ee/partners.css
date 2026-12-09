@@ -33,11 +33,8 @@
   align-items: center;
   gap: var(--space-xs);
   margin-top: var(--space-sm);
-  font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
   color: var(--muted);
+  font-size: var(--fs-small);
 }
 
 .pt-caption::before {
@@ -245,21 +242,9 @@ html.has-motion .pt-facts:not(.in-view)::before {
 
 .pt-roles__item {
   display: grid;
-  grid-template-columns: 2.25rem minmax(0, 1fr);
-  column-gap: var(--space-sm);
   row-gap: var(--space-xs);
   padding-block: var(--space-lg);
   border-bottom: 1px solid var(--line-strong);
-}
-
-.pt-roles__num {
-  grid-row: span 2;
-  padding-top: 0.5em;
-  font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  letter-spacing: 0.04em;
-  line-height: 1;
-  color: var(--muted);
 }
 
 .pt-roles__title {
@@ -407,81 +392,6 @@ html.has-motion .pt-facts:not(.in-view)::before {
   }
 }
 
-/* Three reasons as columns on a rule that draws in. */
-.pt-reasons {
-  position: relative;
-  display: grid;
-  margin-top: var(--block-gap);
-}
-
-.pt-reasons::before {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto;
-  height: 1px;
-  background: var(--ink);
-  transform-origin: left;
-  transition: transform 1.4s var(--ease);
-}
-
-html.has-motion .pt-reasons:not(.in-view)::before {
-  transform: scaleX(0);
-}
-
-.pt-reasons__item {
-  display: grid;
-  gap: var(--space-sm);
-  align-content: start;
-  padding-block: var(--space-lg) var(--space-xl);
-}
-
-.pt-reasons__item + .pt-reasons__item {
-  border-top: 1px solid var(--line);
-}
-
-.pt-reasons__num {
-  font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  letter-spacing: 0.06em;
-  color: var(--muted);
-  margin-bottom: var(--space-sm);
-}
-
-.pt-reasons__title {
-  font-family: var(--font-display);
-  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
-  font-weight: 500;
-  line-height: 1.15;
-  letter-spacing: -0.035em;
-  text-wrap: balance;
-  max-width: 14em;
-}
-
-.pt-reasons__text {
-  color: var(--muted);
-  line-height: 1.55;
-  max-width: 24em;
-}
-
-@media (min-width: 768px) {
-  .pt-reasons {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .pt-reasons__item {
-    padding-inline: var(--space-xl);
-  }
-
-  .pt-reasons__item:first-child {
-    padding-left: 0;
-  }
-
-  .pt-reasons__item + .pt-reasons__item {
-    border-top: 0;
-    border-left: 1px solid var(--line);
-  }
-}
-
 /* ─── 4. What partners get ────────────────────────────────────────────────── */
 
 .pt-get {
@@ -513,16 +423,6 @@ html.has-motion .pt-reasons:not(.in-view)::before {
   gap: var(--space-lg);
   padding-block: clamp(1rem, 0.8rem + 0.8vw, 1.5rem);
   border-bottom: 1px solid var(--line-strong);
-}
-
-.pt-get__num {
-  flex: none;
-  width: 2.25em;
-  padding-top: 0.6em;
-  font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  letter-spacing: 0.06em;
-  color: var(--muted);
 }
 
 .pt-get__lead {
@@ -591,22 +491,13 @@ html.has-motion .pt-reasons:not(.in-view)::before {
 .pt-way {
   position: relative;
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   column-gap: var(--space-lg);
   row-gap: var(--space-md);
   padding-block: var(--row-y);
   border-bottom: 1px solid var(--line);
   transition: background-color var(--t-med) var(--ease);
-}
-
-.pt-way__num {
-  align-self: start;
-  padding-top: 0.6em;
-  font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  letter-spacing: 0.06em;
-  color: var(--muted);
 }
 
 .pt-way__title {
@@ -660,13 +551,9 @@ html.has-motion .pt-reasons:not(.in-view)::before {
 
 /* Touch and small screens: a small photo under the title. */
 @media (max-width: 991px) {
-  .pt-way {
-    grid-template-columns: auto minmax(0, 1fr) auto;
-  }
-
   .pt-way__media {
     display: block;
-    grid-column: 2 / 3;
+    grid-column: 1;
     grid-row: 2;
     width: min(220px, 60%);
     aspect-ratio: 16 / 10;
@@ -685,7 +572,7 @@ html.has-motion .pt-reasons:not(.in-view)::before {
 /* Desktop: the photo opens out beside the title on hover / focus. */
 @media (min-width: 992px) {
   .pt-way {
-    grid-template-columns: 4rem minmax(0, 1fr) auto auto;
+    grid-template-columns: minmax(0, 1fr) auto auto;
     column-gap: var(--space-xl);
     padding-block: clamp(1.75rem, 1.4rem + 1vw, 2.5rem);
   }
@@ -1192,29 +1079,27 @@ html.has-motion .pt-reasons:not(.in-view)::before {
   color: var(--muted);
 }
 
-/* Shown above the first field while the form has nowhere to send to. Plain text on the panel,
-   ruled off from the fields, so no box sits inside the form's card. */
+/* No destination configured: the email path stands in for the form, so nobody fills in fields
+   that can only be refused at the end. */
 .fm-closed {
-  display: flex;
-  gap: var(--space-sm);
-  align-items: flex-start;
-  padding-bottom: var(--space-lg);
-  border-bottom: 1px solid var(--line);
-  font-size: var(--fs-small);
-  line-height: 1.55;
-  color: var(--ink-soft);
+  display: grid;
+  justify-items: start;
+  gap: var(--space-md);
+  padding-block: var(--space-lg);
 }
 
-.fm-closed__icon {
-  flex: none;
-  margin-top: 2px;
-  color: var(--muted);
-}
-
-.fm-closed .tlink {
-  font-size: inherit;
+.fm-closed__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-title);
   font-weight: 500;
-  color: var(--ink);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.fm-closed__text {
+  max-width: 28rem;
+  color: var(--muted);
+  line-height: 1.55;
 }
 
 .fm-grid {
@@ -1317,12 +1202,12 @@ html.has-motion .pt-reasons:not(.in-view)::before {
   content: '!';
   display: grid;
   place-items: center;
-  width: 15px;
-  height: 15px;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
   background: var(--c-error);
   color: #fff;
-  font-size: 0.625rem;
+  font-size: var(--fs-label);
   font-weight: 600;
   flex: none;
 }

@@ -306,6 +306,7 @@ const homePage: HomePageContent = {
     secondaryCta: { label: 'Partner with us', href: ROUTES.partners },
     image: STOCK.crowd,
     inset: STOCK.toast,
+    caption: 'An Elite Entrepreneurs rooftop mixer, Toronto',
   },
 
   proof: {
@@ -325,13 +326,77 @@ const homePage: HomePageContent = {
   why: {
     index: '01',
     label: 'Why we exist',
-    heading: 'Business got loud.',
-    lines: ['Everything is online.', 'Everything is an ad.', 'It’s hard to know who to trust.'],
-    emphasis: 'So people work with people they know.',
-    body: 'We’re bringing that back. The right people, in the right rooms, doing fun things together.',
+    heading: { text: 'Most business events are a', accent: 'waste of a night.' },
+    lines: [
+      'In 2016, I walked into an event hosted by Brandon Carter.',
+      'That night introduced me to entrepreneurship and changed the direction of my life.',
+    ],
+    emphasis: 'So I started hosting events with one rule: the right people, or no event.',
+    body: 'Name tags, panels and pitches from people you’ll never see again. We build the opposite: the right people, in the right rooms, doing fun things together.',
     closing: 'Building a business can be lonely. It doesn’t have to be.',
     cta: { label: 'Our story', href: ROUTES.about },
     images: [STOCK.dinnerLaughing, STOCK.conversation],
+  },
+
+  story: {
+    heading: { text: 'Most business events are a', accent: 'waste of a night.' },
+    paragraphs: [
+      'In 2016, I walked into an event hosted by Brandon Carter. That night introduced me to entrepreneurship and changed the direction of my life.',
+      'So I started hosting events with one rule: the right people, or no event.',
+    ],
+    author: {
+      name: 'Splash, founder',
+      photo: img(
+        'speakers/parikchhit-basnet.jpg',
+        'Portrait of Parikchhit “Splash” Basnet, founder of Elite Entrepreneurs',
+        1080,
+        1350,
+        '50% 30%',
+      ),
+    },
+    cta: { label: 'Our story', href: ROUTES.about },
+  },
+
+  waysIn: {
+    heading: 'Ways into the room',
+    tiles: [
+      {
+        name: 'The Fifteen',
+        text: 'One table, fifteen people, one long dinner. By application.',
+        href: `${ROUTES.events}#the-fifteen`,
+        image: stock(
+          'dinner-table',
+          'A long candlelit dinner table set for the guests of an Elite Entrepreneurs Fifteen',
+          1800,
+          1200,
+          '50% 62%',
+        ),
+      },
+      {
+        name: 'Sidequests',
+        text: 'Padel, workshops, whatever no one else is planning.',
+        href: `${ROUTES.events}#sidequests`,
+        image: { ...STOCK.padel, focus: '50% 40%' },
+      },
+      {
+        name: 'The Summit',
+        text: 'Our flagship. 300+ last time.',
+        href: ROUTES.events,
+        image: STOCK.summitStage,
+      },
+      {
+        name: 'Founders After Five',
+        text: 'The evening mixer for founders.',
+        href: `${ROUTES.events}#founders-after-five`,
+        image: STOCK.toast,
+      },
+      {
+        name: 'Workshops',
+        text: 'Learn it in a room, not from a thread.',
+        href: `${ROUTES.events}#workshops`,
+        image: { ...STOCK.speaker, focus: '45% 50%' },
+      },
+    ],
   },
 
   audience: {
@@ -359,19 +424,31 @@ const homePage: HomePageContent = {
   ecosystem: {
     index: '03',
     label: 'The ecosystem',
-    heading: 'One idea. A lot of rooms.',
+    heading: 'The program',
     items: [
       {
         name: 'The Fifteen',
-        text: 'One table, fifteen people, one long dinner.',
+        text: 'One table, fifteen people, one long dinner. Once a month, by application.',
         href: `${ROUTES.events}#the-fifteen`,
-        image: STOCK.dinnerTable,
+        image: stock(
+          'dinner-table',
+          'A long candlelit dinner table set for the guests of an Elite Entrepreneurs Fifteen',
+          1800,
+          1200,
+          '50% 62%',
+        ),
       },
       {
         name: 'Sidequests',
         text: 'Something different every month. Padel, workshops, the stuff no one else plans.',
         href: `${ROUTES.events}#sidequests`,
-        image: STOCK.padel,
+        image: { ...STOCK.padel, focus: '50% 64%' },
+      },
+      {
+        name: 'Workshops',
+        text: 'Small, hands-on sessions led by operators who have done the thing.',
+        href: `${ROUTES.events}#workshops`,
+        image: { ...STOCK.speaker, focus: '45% 50%' },
       },
       {
         name: '[Mixer name: AI] and [Mixer name: Commerce]',
@@ -420,6 +497,18 @@ const homePage: HomePageContent = {
       STOCK.mixer,
       EVENT.networking,
       STOCK.dinnerTable,
+    ],
+    title: { text: 'What it feels', accent: 'like.' },
+    intro: 'The people, the rooms and the nights, from our own events.',
+    videoCaption: 'The recap',
+    prints: [
+      { image: STOCK.dinnerEvent, caption: 'A night on the water' },
+      { image: STOCK.mixer, caption: 'Rooftop mixer' },
+      { image: STOCK.networking, caption: 'The Summit reception' },
+      { image: STOCK.dinnerTalk, caption: 'At a mixer' },
+      { image: STOCK.toast, caption: 'On deck, Toronto' },
+      { image: EVENT.backdropTalk, caption: 'Rooftop mixer' },
+      { image: EVENT.networking, caption: 'Between the booths at the Summit' },
     ],
   },
 
@@ -534,7 +623,7 @@ const partnersPage: PartnersPageContent = {
     facts: [
       { value: '10+', label: 'Events' },
       { value: '1,000+', label: 'Attendees' },
-      { value: '100%', label: 'Sponsor satisfaction' },
+      { value: '300+', label: 'At the last summit' },
     ],
   },
 
@@ -579,8 +668,8 @@ const partnersPage: PartnersPageContent = {
   benefits: {
     index: '03',
     label: 'What partners get',
-    heading: 'What partners get.',
-    lead: 'More than a logo on a banner. Partners get time, trust and introductions with the people they want as customers.',
+    heading: 'More than a logo on a banner.',
+    lead: 'Partners get time, trust and introductions with the people they want as customers.',
     items: [
       {
         title: 'Curated introductions',
@@ -866,7 +955,7 @@ const aboutPage: AboutPageContent = {
       'We bring speakers you wouldn’t expect, and sometimes we get very specific and technical.',
       'We build events we’d actually want to go to, because we’ve been to enough bad ones.',
     ],
-    closing: { text: 'Amazing people.', accent: 'Having fun.' },
+    closing: { text: 'We build events', accent: 'we’d actually go to.' },
     images: [
       img(
         'event/mixer-conversation-close.jpg',

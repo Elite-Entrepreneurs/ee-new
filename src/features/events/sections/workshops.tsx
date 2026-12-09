@@ -1,4 +1,4 @@
-import { Photo, SectionIndex } from '@/components/ee/primitives';
+import { Photo } from '@/components/ee/primitives';
 import { EventTicket } from '@/features/events/components/event-ticket';
 import type { NextUp } from '@/features/events/next-up';
 import type { EventsWorkshopsContent } from '@/services/content';
@@ -12,8 +12,6 @@ export function EventsWorkshops({ content, next }: { content: EventsWorkshopsCon
   return (
     <section id="workshops" className="section ev-shop" aria-labelledby="ev-shop-title" tabIndex={-1}>
       <div className="wrap">
-        <SectionIndex index={content.index} label={content.label} heading={content.heading} />
-
         <div className="ev-shop__grid">
           <div className="ev-shop__copy">
             <h2 id="ev-shop-title" className="hm-h2 ev-shop__title" data-reveal="lines">
@@ -26,13 +24,9 @@ export function EventsWorkshops({ content, next }: { content: EventsWorkshopsCon
               {content.text}
             </p>
 
-            <ul className="ev-shop__facts" data-stagger>
-              {content.facts.map((fact) => (
-                <li key={fact} className="ev-shop__fact" data-stagger-item>
-                  {fact}
-                </li>
-              ))}
-            </ul>
+            <p className="ev-shop__facts" data-reveal="fade">
+              {content.facts.join(' · ')}
+            </p>
 
             <EventTicket next={next} />
           </div>
