@@ -65,7 +65,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           lead={invite.lead}
           form={invite.form}
           contactEmail={contact.email}
-          accepting={Boolean(integrations.crm || integrations.slack)}
+          accepting={Boolean(integrations.notion || integrations.crm || integrations.slack)}
         />
       </body>
     </html>

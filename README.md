@@ -17,8 +17,8 @@ React 19 Server Components, strict TypeScript, GSAP (ScrollTrigger + SplitText) 
 >   `NEXT_PUBLIC_PARTNER_BOOKING_URL` so "Book a call" opens the scheduler instead of the form, and
 >   replace `[X]` in `partnersPage.inquiry.successMessage` with the confirmed response time.
 > - **Invite requests** — `/invite` (the "Request an Invite" buttons) refuses requests (HTTP 503,
->   with an email fallback) until `INVITE_CRM_WEBHOOK_URL` and/or `SLACK_INVITE_WEBHOOK_URL` are
->   set. The questions and answer options live in `src/features/invite/schema.ts`.
+>   with an email fallback) until Notion (`NOTION_TOKEN` + `NOTION_INVITE_DATABASE_ID`, see _Notion_),
+>   `INVITE_CRM_WEBHOOK_URL` and/or `SLACK_INVITE_WEBHOOK_URL` are set. The questions and answer options live in `src/features/invite/schema.ts`.
 > - **Podcast launch list** — `/podcast` refuses sign-ups (HTTP 503, "sign-ups are not open just
 >   yet") until `PODCAST_NOTIFY_WEBHOOK_URL` is set. Show details (description, hosts, launch date,
 >   artwork, Spotify / Apple / YouTube links) and episodes are empty in `PODCAST_SHOW` /
@@ -50,6 +50,8 @@ Environment (see `src/config/site.ts`, validated with Zod at startup):
 | `INVITE_CRM_WEBHOOK_URL`          | unset                   | Server only. Receives each invite request as flat JSON (HubSpot/GoHighLevel workflow webhook, Zapier, Make, n8n…)      |
 | `INVITE_CRM_WEBHOOK_TOKEN`        | unset                   | Server only, optional. Sent as `Authorization: Bearer <token>` to the invite webhook                                   |
 | `SLACK_INVITE_WEBHOOK_URL`        | unset                   | Server only. Slack incoming webhook notified of each invite request                                                    |
+| `NOTION_TOKEN`                    | unset                   | Server only. Notion connection API token (`ntn_…`), shared by every form that saves to Notion                          |
+| `NOTION_INVITE_DATABASE_ID`       | unset                   | Server only. The "Invite requests" Notion database (id or full URL). Each request becomes a row                        |
 | `PODCAST_NOTIFY_WEBHOOK_URL`      | unset                   | Server only. Receives each podcast launch-list sign-up as flat JSON (email tool automation, CRM webhook, Zapier…)      |
 | `PODCAST_NOTIFY_WEBHOOK_TOKEN`    | unset                   | Server only, optional. Sent as `Authorization: Bearer <token>` to the podcast webhook                                  |
 
@@ -157,6 +159,41 @@ email, submittedAt, pageUrl }` to `PODCAST_NOTIFY_WEBHOOK_URL`. Success is shown
   founder LinkedIn).
 - **Photography** — `stock/podcast-mic`, `podcast-studio`, `podcast-condenser`,
   `podcast-headphones` are Unsplash stand-ins with no people in frame.
+
+## Notion (invite requests)
+
+Each "Request an Invite" submission becomes a row in a Notion database. Code:
+`src/services/notion/` (shared client, cell builders, column sync) and
+`src/services/invites/notion.ts` (the invite columns and how each answer maps to them).
+
+**Setup**
+
+1. In Notion, a workspace owner creates a connection at notion.so/profile/integrations with
+   **API token** authentication and **Insert content** capability, and copies the token.
+2. Create an empty full-page database, e.g. "Invite requests", and add the connection to it
+   (database **•••** → **Connections**).
+3. Set `NOTION_TOKEN` and `NOTION_INVITE_DATABASE_ID` (the database URL works) in `.env.local`
+   and in Vercel (Production and Preview), then redeploy.
+
+The first submission creates every column, grouped as the form asks them: Name, Status (New ·
+Reviewing · Invited · Waitlist · Declined, for the team), Submitted, contact details, business,
+"right now" answers as tags, event preferences, Partner consent and Submission ID. Columns you
+add by hand are left alone; a column whose type you change is skipped (and logged) instead of
+blocking the row.
+
+**Delivery rules** — Notion and the CRM webhook (whichever are set) are written in parallel; the
+visitor sees success only once at least one accepts the request. Slack, if set, is notified and
+flags any destination that failed. Retries are de-duplicated by submission id.
+
+**Adding a form** (e.g. Partners) — define its columns and row mapping like
+`services/invites/notion.ts`, call `addRow` from its delivery code, and add one
+`NOTION_<FORM>_DATABASE_ID` setting. The token is shared.
+
+**Adding a question** — add it to the form schema, then one column in `INVITE_COLUMNS` and one
+cell in `inviteRow`; the column appears in Notion with the next submission.
+
+**Local testing without Notion** — `NOTION_API_BASE_URL=http://127.0.0.1:<port>` points the client
+at a stand-in server (loopback hosts only).
 
 ## Content & assets
 

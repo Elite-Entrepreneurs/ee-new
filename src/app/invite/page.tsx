@@ -61,7 +61,7 @@ export default async function InvitePage() {
                 content={page.form}
                 stepped
                 contactEmail={settings.contact.email}
-                accepting={Boolean(integrations.crm || integrations.slack)}
+                accepting={Boolean(integrations.notion || integrations.crm || integrations.slack)}
               />
             </div>
           </div>

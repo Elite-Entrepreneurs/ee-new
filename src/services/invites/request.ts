@@ -11,15 +11,16 @@ import {
   type InviteInput,
 } from '@/features/invite/schema';
 import { getInviteIntegrations, type InviteIntegrations } from './config';
+import { saveInviteToNotion } from './notion';
 
 /**
- * Delivers an invite request to the CRM (system of record) and notifies Slack. Same rules as
- * partnership inquiries (services/partners/inquiry.ts):
+ * Delivers an invite request to its records (Notion and/or a CRM webhook) and notifies Slack.
  *
  *  - Nothing configured        → `unavailable`. The visitor sees an error, never a fake success.
- *  - CRM configured            → the CRM must accept it; Slack is then notified. If the CRM
- *                                fails but Slack accepts, the request is still captured and the
- *                                Slack message flags it for manual entry.
+ *  - A record configured       → Notion and the CRM (whichever are set) are written in parallel;
+ *                                it counts as delivered when at least one accepts it. Slack is
+ *                                then notified, and its message flags any record that failed so
+ *                                the request can be added by hand.
  *  - Only Slack configured     → Slack must accept it.
  *
  * A submission id travels with every request so the CRM can de-duplicate, and repeated calls
@@ -56,26 +57,26 @@ export function deliverInviteRequest(input: InviteInput, meta: InviteMeta): Prom
 }
 
 async function send(input: InviteInput, meta: InviteMeta, integrations: InviteIntegrations) {
-  const { crm, slack } = integrations;
-  if (!crm && !slack) {
-    console.warn('[invite-request] No CRM or Slack destination configured; request not accepted.');
+  const { notion, crm, slack } = integrations;
+  if (!notion && !crm && !slack) {
+    console.warn('[invite-request] No Notion, CRM or Slack destination configured; request not accepted.');
     return 'unavailable';
   }
 
-  let crmOk: boolean | null = null;
-  if (crm) {
-    crmOk = await post(
-      'crm',
-      crm.url,
-      crmPayload(input, meta),
-      crm.token ? { Authorization: `Bearer ${crm.token}` } : undefined,
-    );
-  }
+  const [notionOk, crmOk] = await Promise.all([
+    notion ? saveInviteToNotion(notion, input, meta) : null,
+    crm
+      ? post('crm', crm.url, crmPayload(input, meta), crm.token ? { Authorization: `Bearer ${crm.token}` } : undefined)
+      : null,
+  ]);
 
+  const failed = [notionOk === false && 'Notion', crmOk === false && 'CRM'].filter((name): name is string =>
+    Boolean(name),
+  );
   let slackOk: boolean | null = null;
-  if (slack) slackOk = await post('slack', slack.url, slackPayload(input, meta, crmOk));
+  if (slack) slackOk = await post('slack', slack.url, slackPayload(input, meta, failed));
 
-  if (crm) return crmOk || slackOk ? 'delivered' : 'failed';
+  if (notion || crm) return notionOk || crmOk || slackOk ? 'delivered' : 'failed';
   return slackOk ? 'delivered' : 'failed';
 }
 
@@ -153,7 +154,7 @@ function crmPayload(input: InviteInput, meta: InviteMeta) {
 /** Escapes Slack mrkdwn control characters in visitor-supplied text. */
 const esc = (value: string) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-function slackPayload(input: InviteInput, meta: InviteMeta, crmOk: boolean | null) {
+function slackPayload(input: InviteInput, meta: InviteMeta, failed: string[]) {
   const field = (label: string, value: string) => ({ type: 'mrkdwn', text: `*${label}*\n${esc(value || '–')}` });
   const long = (label: string, value: string) =>
     value ? [{ type: 'section', text: { type: 'mrkdwn', text: `*${label}*\n${esc(value)}` } }] : [];
@@ -191,10 +192,11 @@ function slackPayload(input: InviteInput, meta: InviteMeta, crmOk: boolean | nul
       elements: [{ type: 'mrkdwn', text: `Submission ${meta.submissionId} · ${meta.submittedAt.toISOString()}` }],
     },
   ];
-  if (crmOk === false) {
+  if (failed.length > 0) {
+    const where = failed.join(' and ');
     blocks.splice(1, 0, {
       type: 'section',
-      text: { type: 'mrkdwn', text: ':warning: *CRM sync failed.* Add this request to the CRM manually.' },
+      text: { type: 'mrkdwn', text: `:warning: *${where} sync failed.* Add this request to ${where} manually.` },
     });
   }
   return { text: esc(`New invite request from ${input.name} (${input.company})`), blocks };
