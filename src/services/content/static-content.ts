@@ -22,6 +22,7 @@
  *    artwork, platform links and episodes. Everything left empty stays off the page.
  */
 import { siteConfig } from '@/config/site';
+import { LEGAL_IS_DRAFT } from '@/features/legal/content';
 import type { ContentProvider } from './provider';
 import type {
   AboutPageContent,
@@ -281,10 +282,13 @@ const siteSettings: SiteSettings = {
         ],
       },
     ],
-    legal: [
-      { label: 'Privacy', href: ROUTES.privacy },
-      { label: 'Terms', href: ROUTES.terms },
-    ],
+    // Hidden until the policy text is approved (features/legal/content.ts).
+    legal: LEGAL_IS_DRAFT
+      ? []
+      : [
+          { label: 'Privacy', href: ROUTES.privacy },
+          { label: 'Terms', href: ROUTES.terms },
+        ],
     copyright: `© ${new Date().getFullYear()} Elite Entrepreneurs. All rights reserved.`,
     credit: { label: 'Site by Aixora Web', href: 'https://www.aixoraweb.com/', external: true },
   },
