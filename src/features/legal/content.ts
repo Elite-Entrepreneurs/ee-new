@@ -36,7 +36,7 @@ export const privacyPage: LegalPageContent = {
       heading: 'What we collect',
       paragraphs: ['We collect what you type into our forms:'],
       list: [
-        'Invite requests and speaker applications: your name, email, LinkedIn, city, company, role, industry, who you want to meet, and anything optional you add, such as your revenue range, your biggest obstacles, what you can offer or a talk topic.',
+        'Invite requests and speaker applications: your name, email, phone number, LinkedIn, business name, type of business, annual revenue range, the kind of people you want to be around, and a talk topic if you apply to speak.',
         'Partnership inquiries: your name, work email, company, role, LinkedIn, website, goals, audience, sponsorship experience, budget range, timing and how you found us.',
         'Newsletter and podcast sign-ups: your email address.',
       ],

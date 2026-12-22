@@ -309,7 +309,8 @@ html:has(.iv-modal[open]) {
   transition: width 0.5s var(--ease);
 }
 
-/* One group at a time: no divider between them, and the title is a quiet heading. */
+/* One group at a time: no divider between them. The progress line already shows the step's name,
+   so its heading is kept for screen readers (it takes focus when the step changes). */
 .iv-form--stepped .iv-group {
   margin-top: 0;
   padding-top: 0;
@@ -317,7 +318,13 @@ html:has(.iv-modal[open]) {
 }
 
 .iv-form--stepped .iv-group__title {
-  font-size: var(--fs-lead);
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
   outline: none;
 }
 
@@ -326,8 +333,8 @@ html:has(.iv-modal[open]) {
   position: sticky;
   bottom: calc(var(--space-lg) * -1);
   z-index: 2;
-  margin-top: var(--space-xl);
-  padding-block: var(--space-md) var(--space-lg);
+  margin: var(--space-xl) -4px 0;
+  padding: var(--space-md) 4px var(--space-lg);
   background: var(--white);
 }
 

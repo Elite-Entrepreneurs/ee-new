@@ -17,22 +17,18 @@ const INVITE_PATH = '/invite';
  * "Request an invite" as a popup. Every link to /invite opens it (a delegated click handler),
  * so the buttons keep their normal href: without JS, with a modified click (new tab) or on the
  * /invite page itself they still go to the full page. Built on the native <dialog>: focus is
- * trapped, Esc closes, and the page behind is inert. The form inside walks through four steps
+ * trapped, Esc closes, and the page behind is inert. The form inside walks through three steps
  * with a progress bar.
  */
 export function InviteModal({
   title,
   lead,
   form,
-  contactEmail,
-  accepting,
   next,
 }: {
   title: string;
   lead: string;
   form: InvitePageContent['form'];
-  contactEmail: string;
-  accepting: boolean;
   next: InviteNextSteps;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -98,8 +94,6 @@ export function InviteModal({
             <InviteForm
               key={session}
               content={form}
-              contactEmail={contactEmail}
-              accepting={accepting}
               next={next}
               speaking={speaking}
               stepped

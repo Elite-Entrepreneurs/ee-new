@@ -307,7 +307,7 @@ const siteSettings: SiteSettings = {
 
 /** How an invite works: shown on the homepage and on /invite. */
 const INVITE_STEPS: InviteStep[] = [
-  { title: 'You tell us about you.', text: 'Your business, what you’re working on and who you want to meet.' },
+  { title: 'You tell us about you.', text: 'Your business and who you want to be around.' },
   { title: 'We read it ourselves.', text: 'Every request is reviewed by our team, not a filter.' },
   { title: 'You get the invite.', text: 'When there’s a room that fits, you hear from us first.' },
 ];
@@ -590,7 +590,7 @@ const homePage: HomePageContent = {
 
   closing: {
     heading: 'Get invited to the next one.',
-    lead: 'It takes about three minutes.',
+    lead: 'It takes about two minutes.',
     cta: { label: 'Request an Invite', href: ROUTES.invite },
     steps: INVITE_STEPS,
   },
@@ -1159,15 +1159,15 @@ const invitePage: InvitePageContent = {
   },
   label: 'Request an invite',
   headline: { text: 'Get in the', accent: 'room.' },
-  lead: 'We curate every room, so who is in it matters. Tell us a little about you and your business. It takes about three minutes.',
+  lead: 'We curate every room, so who is in it matters. Tell us a little about you and your business. It takes about two minutes.',
   steps: INVITE_STEPS,
   note: 'Your answers stay with us. We only share your details with event partners if you say so.',
   form: {
     submitLabel: 'Request an Invite',
     successTitle: 'You’re on the list.',
     successText: 'We’ll read your request and reach out when there’s a room that fits.',
-    errorMessage: 'Your request could not be sent. Please try again, or email us directly.',
-    unavailableMessage: 'Invite requests are not open right now. Please email us directly.',
+    errorMessage: 'Your request could not be sent. Please try again in a moment.',
+    unavailableMessage: 'We can’t take requests right now, so this one was not sent. Please try again later.',
     speaker: {
       title: 'Apply to speak',
       lead: 'Tell us about you and what you’d speak about.',

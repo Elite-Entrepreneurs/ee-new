@@ -1,15 +1,5 @@
 import 'server-only';
-import {
-  BUYING_LABELS,
-  FORMAT_LABELS,
-  INDUSTRY_LABELS,
-  MEET_LABELS,
-  OBSTACLE_LABELS,
-  REVENUE_LABELS,
-  SOURCE_LABELS,
-  TEAM_LABELS,
-  type InviteInput,
-} from '@/features/invite/schema';
+import { INDUSTRY_LABELS, MEET_LABELS, REVENUE_LABELS, fullName, type InviteInput } from '@/features/invite/schema';
 import { getInviteIntegrations, type InviteIntegrations } from './config';
 import { saveInviteToNotion } from './notion';
 
@@ -103,50 +93,29 @@ async function post(name: string, url: string, body: unknown, headers?: Record<s
 const list = <K extends string>(keys: readonly K[], labels: Record<K, string>) =>
   keys.map((key) => labels[key]).join(', ');
 
-/** A label for an optional single choice; empty when it was not answered. */
-const pick = <K extends string>(key: K | null | undefined, labels: Record<K, string>) => (key ? labels[key] : '');
-
 /** "linkedin.com/in/x" → "https://linkedin.com/in/x", so the CRM and Slack get a working link. */
 const withProtocol = (value: string) => (value && !/^https?:\/\//i.test(value) ? `https://${value}` : value);
 
 /** Flat JSON, so any CRM workflow or automation tool can map the fields without code. */
 function crmPayload(input: InviteInput, meta: InviteMeta) {
-  const [firstName, ...rest] = input.name.split(/\s+/);
   return {
     submissionId: meta.submissionId,
     source: 'Invite request',
     submittedAt: meta.submittedAt.toISOString(),
     pageUrl: meta.pageUrl,
-    name: input.name,
-    firstName: firstName ?? input.name,
-    lastName: rest.join(' '),
+    name: fullName(input),
+    firstName: input.firstName,
+    lastName: input.lastName,
     email: input.email,
     phone: input.phone,
     linkedin: withProtocol(input.linkedin),
-    instagram: input.instagram,
-    city: input.city,
     company: input.company,
-    role: input.role,
-    website: withProtocol(input.website),
     industry: INDUSTRY_LABELS[input.industry],
     industryKey: input.industry,
-    revenue: pick(input.revenue, REVENUE_LABELS),
-    revenueKey: input.revenue ?? '',
-    teamSize: pick(input.team, TEAM_LABELS),
-    teamSizeKey: input.team ?? '',
-    obstacles: list(input.obstacles, OBSTACLE_LABELS),
-    obstacleKeys: input.obstacles,
-    challenge: input.challenge,
+    revenue: REVENUE_LABELS[input.revenue],
+    revenueKey: input.revenue,
     wantsToMeet: list(input.meet, MEET_LABELS),
     wantsToMeetKeys: input.meet,
-    canOffer: input.offer,
-    buyingNext6Months: list(input.buying, BUYING_LABELS),
-    buyingKeys: input.buying,
-    formats: list(input.formats, FORMAT_LABELS),
-    formatKeys: input.formats,
-    heardFrom: pick(input.source, SOURCE_LABELS),
-    heardFromKey: input.source ?? '',
-    referredBy: input.referrer,
     partnerConsent: input.partnerConsent,
     wantsToSpeak: input.speaking ?? false,
     talkTopic: input.talk ?? '',
@@ -173,30 +142,18 @@ function slackPayload(input: InviteInput, meta: InviteMeta, failed: string[]) {
     {
       type: 'section',
       fields: [
-        field('Name', input.name),
-        field('Company and role', `${input.company}, ${input.role}`),
+        field('Name', fullName(input)),
+        field('Business', input.company),
+        field('Type of business', INDUSTRY_LABELS[input.industry]),
+        field('Revenue', REVENUE_LABELS[input.revenue]),
         field('Email', input.email),
+        field('Phone', input.phone),
         field('LinkedIn', withProtocol(input.linkedin)),
-        field('City', input.city),
-        field('Industry', INDUSTRY_LABELS[input.industry]),
-        field('Revenue', pick(input.revenue, REVENUE_LABELS)),
-        field('Team', pick(input.team, TEAM_LABELS)),
-      ],
-    },
-    {
-      type: 'section',
-      fields: [
-        field('Stuck on', list(input.obstacles, OBSTACLE_LABELS) || 'Not answered'),
-        field('Wants to meet', list(input.meet, MEET_LABELS)),
-        field('Buying in the next 6 months', list(input.buying, BUYING_LABELS) || 'Not answered'),
-        field('Formats', list(input.formats, FORMAT_LABELS) || 'Not answered'),
-        field('Found us through', pick(input.source, SOURCE_LABELS) + (input.referrer ? ` (${input.referrer})` : '')),
+        field('Wants to be around', list(input.meet, MEET_LABELS)),
         field('OK to share with partners', input.partnerConsent ? 'Yes' : 'No'),
       ],
     },
     ...long('Wants to speak about', input.talk ?? ''),
-    ...long('In their words', input.challenge),
-    ...long('What they can offer', input.offer),
     {
       type: 'context',
       elements: [{ type: 'mrkdwn', text: `Submission ${meta.submissionId} · ${meta.submittedAt.toISOString()}` }],
@@ -210,7 +167,9 @@ function slackPayload(input: InviteInput, meta: InviteMeta, failed: string[]) {
     });
   }
   return {
-    text: esc(`New ${input.speaking ? 'speaker application' : 'invite request'} from ${input.name} (${input.company})`),
+    text: esc(
+      `New ${input.speaking ? 'speaker application' : 'invite request'} from ${fullName(input)} (${input.company})`,
+    ),
     blocks,
   };
 }

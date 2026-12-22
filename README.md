@@ -19,8 +19,8 @@ React 19 Server Components, strict TypeScript, GSAP (ScrollTrigger + SplitText) 
 >   `SLACK_PARTNER_WEBHOOK_URL` are set. Set
 >   `NEXT_PUBLIC_PARTNER_BOOKING_URL` so "Book a call" opens the scheduler instead of the form, and
 >   replace `[X]` in `partnersPage.inquiry.successMessage` with the confirmed response time.
-> - **Invite requests** — `/invite` (the "Request an Invite" buttons) refuses requests (HTTP 503,
->   with an email fallback) until Notion (`NOTION_TOKEN` + `NOTION_INVITE_DATABASE_ID`, see _Notion_),
+> - **Invite requests** — `/invite` (the "Request an Invite" buttons) always shows the form, but refuses requests (HTTP 503,
+>   with an error on the form) until Notion (`NOTION_TOKEN` + `NOTION_INVITE_DATABASE_ID`, see _Notion_),
 >   `INVITE_CRM_WEBHOOK_URL` and/or `SLACK_INVITE_WEBHOOK_URL` are set. The questions and answer options live in `src/features/invite/schema.ts`.
 > - **Podcast launch list** — `/podcast` refuses sign-ups (HTTP 503, "sign-ups are not open just
 >   yet") until `PODCAST_NOTIFY_WEBHOOK_URL` is set. Show details (description, hosts, launch date,

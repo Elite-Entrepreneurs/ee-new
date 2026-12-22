@@ -15,24 +15,27 @@ const chip = (form: Locator, text: string) =>
 /** Moves to the next step. */
 const next = (form: Locator) => form.getByRole('button', { name: 'Continue' }).click();
 
-/** Fills the required questions across the three steps, stopping on the last one. */
-async function fillRequired(form: Locator) {
-  await form.getByLabel('Full name').fill('Alex Founder');
+async function fillAboutYou(form: Locator) {
+  await form.getByLabel('First name').fill('Alex');
+  await form.getByLabel('Last name').fill('Founder');
   await form.getByLabel('Email').fill('Alex@Example.com');
   await form.getByRole('textbox', { name: 'LinkedIn' }).fill('linkedin.com/in/alexfounder');
-  await form.getByLabel('City').fill('Toronto');
+  await form.getByLabel('Phone').fill('+1 416 555 0100');
   await next(form);
-  await form.getByRole('textbox', { name: 'Company', exact: true }).fill('Acme');
-  await form.getByLabel('Your role').fill('Founder');
+}
+
+/** Fills the required questions across the three steps, stopping on the last one. */
+async function fillRequired(form: Locator) {
+  await fillAboutYou(form);
+  await form.getByRole('textbox', { name: 'Business name', exact: true }).fill('Acme');
   await chip(form, 'E-commerce');
+  await chip(form, '$1M to $5M');
   await next(form);
   await chip(form, 'Investors');
 }
 
-/** The form only renders when a destination is configured at build time; otherwise it is an email block. */
 async function openInvite(page: Page) {
   await page.goto('/invite');
-  test.skip((await page.locator('.iv-form').count()) === 0, 'invite destination not configured');
   return page.locator('form.iv-form');
 }
 
@@ -48,12 +51,10 @@ test.describe('invite page', () => {
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Get in the');
   });
 
-  test('without a destination, the page offers email instead of a form', async ({ page }) => {
-    await page.goto('/invite');
-    const closed = page.locator('.fm-closed');
-    test.skip((await closed.count()) === 0, 'invite destination is configured');
-    await expect(closed.getByRole('link', { name: /Email / })).toHaveAttribute('href', /^mailto:/);
-    await expect(page.locator('form.iv-form')).toHaveCount(0);
+  test('always shows the form, never an email fallback', async ({ page }) => {
+    const form = await openInvite(page);
+    await expect(form).toBeVisible();
+    await expect(page.locator('.iv__panel a[href^="mailto:"]')).toHaveCount(0);
   });
 
   test('asks three short steps and validates each before moving on', async ({ page }) => {
@@ -70,13 +71,14 @@ test.describe('invite page', () => {
     expect(calls).toBe(0);
   });
 
-  test('limits the obstacles to three', async ({ page }) => {
+  test('requires annual revenue', async ({ page }) => {
     const form = await openInvite(page);
-    await fillRequired(form);
-    for (const label of ['Getting customers', 'Hiring the right people', 'Cash flow']) {
-      await chip(form, label);
-    }
-    await expect(form.getByRole('checkbox', { name: 'Product', exact: true })).toBeDisabled();
+    await fillAboutYou(form);
+    await form.getByRole('textbox', { name: 'Business name', exact: true }).fill('Acme');
+    await chip(form, 'E-commerce');
+    await next(form);
+    await expect(form.getByText('Choose your annual revenue.')).toBeVisible();
+    await expect(form.getByText('Step 2 of 3')).toBeVisible();
   });
 
   test('shows success only after the server accepts it, and sends once', async ({ page }) => {
@@ -93,7 +95,10 @@ test.describe('invite page', () => {
     await expect(page.getByRole('status')).toContainText('You’re on the list.');
     expect(bodies).toHaveLength(1);
     expect(bodies[0]).toMatchObject({
+      firstName: 'Alex',
+      lastName: 'Founder',
       email: 'alex@example.com',
+      revenue: '1m-5m',
       meet: ['investors'],
       partnerConsent: false,
     });
@@ -104,7 +109,7 @@ test.describe('invite page', () => {
     const form = await openInvite(page);
     await fillRequired(form);
     await form.getByRole('button', { name: 'Request an Invite' }).click();
-    await expect(form.getByRole('alert')).toContainText('Invite requests are not open right now.');
+    await expect(form.getByRole('alert')).toContainText('this one was not sent');
     await expect(page.getByRole('status')).toHaveCount(0);
   });
 

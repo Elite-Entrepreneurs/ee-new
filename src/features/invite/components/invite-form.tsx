@@ -8,11 +8,8 @@ import { useForm, type FieldError, type UseFormRegisterReturn } from 'react-hook
 import {
   INDUSTRY_LABELS,
   INDUSTRY_OPTIONS,
-  MAX_OBSTACLES,
   MEET_LABELS,
   MEET_OPTIONS,
-  OBSTACLE_LABELS,
-  OBSTACLE_OPTIONS,
   REVENUE_LABELS,
   REVENUE_OPTIONS,
   inviteSchema,
@@ -37,14 +34,13 @@ export const isSpeakerLink = (search: string) => new URLSearchParams(search).get
 const noSubscription = () => () => {};
 
 /**
- * Three short steps, one at a time, each validating only its own fields. Eight answers are
- * required (name, email, LinkedIn, city, company, role, industry, who to meet); the rest of
- * the last step is optional and only helps us seat guests well.
+ * Three short steps, one at a time, each validating only its own fields. Everything is required
+ * except sharing details with partners.
  */
 const STEPS: readonly { title: string; fields: readonly (keyof InviteInput)[] }[] = [
-  { title: 'About you', fields: ['name', 'email', 'linkedin', 'city'] },
-  { title: 'Your business', fields: ['company', 'role', 'industry'] },
-  { title: 'Your room', fields: ['meet', 'revenue', 'obstacles', 'offer', 'partnerConsent'] },
+  { title: 'About you', fields: ['firstName', 'lastName', 'email', 'phone', 'linkedin'] },
+  { title: 'Your business', fields: ['company', 'industry', 'revenue'] },
+  { title: 'Your room', fields: ['talk', 'meet', 'partnerConsent'] },
 ];
 const LAST_STEP = STEPS.length - 1;
 
@@ -186,8 +182,6 @@ function Group({
  */
 export function InviteForm({
   content,
-  contactEmail,
-  accepting = true,
   stepped = false,
   labelledBy = 'iv-title',
   onSent,
@@ -203,9 +197,6 @@ export function InviteForm({
   labelledBy?: string;
   onSent?: () => void;
   content: InvitePageContent['form'];
-  contactEmail: string;
-  /** False while no destination is configured: the email path is shown before the first field. */
-  accepting?: boolean;
 }) {
   const uid = useId();
   const id = (name: string) => `${uid}-${name}`;
@@ -228,35 +219,22 @@ export function InviteForm({
     handleSubmit,
     trigger,
     setError,
-    watch,
     formState: { errors, isSubmitting },
   } = useForm<InviteInput>({
     resolver: standardSchemaResolver(inviteSchema),
     defaultValues: {
-      name: '',
+      firstName: '',
+      lastName: '',
       email: '',
       phone: '',
       linkedin: '',
-      instagram: '',
-      city: '',
       company: '',
-      role: '',
-      website: '',
-      obstacles: [],
-      challenge: '',
       meet: [],
-      offer: '',
-      buying: [],
-      formats: [],
-      referrer: '',
       partnerConsent: false,
       talk: '',
     },
     mode: 'onTouched',
   });
-
-  const obstacles = watch('obstacles');
-  const obstaclesFull = (obstacles?.length ?? 0) >= MAX_OBSTACLES;
 
   /** Moves to a step and puts focus on its title so screen readers announce it. */
   const goTo = (next: number) => {
@@ -331,24 +309,6 @@ export function InviteForm({
     }
   };
 
-  // Nothing is set up to receive requests: don't offer a long form that can only refuse at the end.
-  if (!accepting) {
-    return (
-      <div className="fm-closed" role="note">
-        <p className="fm-closed__title">Request your invite by email</p>
-        <p className="fm-closed__text">
-          Send us a line about you and what you build. We read every one and reply personally.
-        </p>
-        <a className="btn btn--primary" href={`mailto:${contactEmail}?subject=Invite%20request`}>
-          <span className="btn__label">Email {contactEmail}</span>
-          <span className="btn__chip" aria-hidden="true">
-            <ArrowIcon />
-          </span>
-        </a>
-      </div>
-    );
-  }
-
   if (status.kind === 'sent') {
     return (
       <div ref={doneRef} className="fm-done" role="status" tabIndex={-1}>
@@ -375,8 +335,8 @@ export function InviteForm({
     );
   }
 
-  type TextName = 'name' | 'email' | 'linkedin' | 'city' | 'company' | 'role';
-  const describedBy = (name: TextName | 'offer', hint = false) =>
+  type TextName = 'firstName' | 'lastName' | 'email' | 'phone' | 'linkedin' | 'company';
+  const describedBy = (name: TextName, hint = false) =>
     errors[name] ? `${id(name)}-error` : hint ? `${id(name)}-hint` : undefined;
   const input = (
     name: TextName,
@@ -401,6 +361,11 @@ export function InviteForm({
       ref={formRef}
       className={cn('fm iv-form', stepped && 'iv-form--stepped')}
       noValidate
+      onChange={(event) => {
+        // An answer that is showing an error is rechecked as it changes, so a fix clears it at once.
+        const name = (event.target as unknown as HTMLInputElement).name as keyof InviteInput;
+        if (name in errors) void trigger(name);
+      }}
       onSubmit={(event) => {
         // Enter inside a field moves to the next step instead of submitting early.
         if (stepped && step < LAST_STEP) {
@@ -434,46 +399,62 @@ export function InviteForm({
           </div>
         </div>
       ) : null}
-      <p className="fm-note">
-        Fields marked <span aria-hidden="true">*</span>
-        <span className="sr-only">with an asterisk</span> are required.
-      </p>
+      {!stepped || step === 0 ? (
+        <p className="fm-note">
+          Fields marked <span aria-hidden="true">*</span>
+          <span className="sr-only">with an asterisk</span> are required.
+        </p>
+      ) : null}
 
       <Group title="About you" {...grp(0)}>
-        <Field id={id('name')} label="Full name" error={errors.name}>
-          {input('name', { autoComplete: 'name' })}
+        <Field id={id('firstName')} label="First name" error={errors.firstName}>
+          {input('firstName', { autoComplete: 'given-name' })}
+        </Field>
+        <Field id={id('lastName')} label="Last name" error={errors.lastName}>
+          {input('lastName', { autoComplete: 'family-name' })}
         </Field>
         <Field id={id('email')} label="Email" error={errors.email}>
           {input('email', { type: 'email', inputMode: 'email', autoComplete: 'email' })}
         </Field>
-        <Field
-          id={id('linkedin')}
-          label="LinkedIn"
-          error={errors.linkedin}
-          hint="Your profile link. It helps us get to know you before we meet."
-        >
-          {input('linkedin', { type: 'url', inputMode: 'url', autoComplete: 'url' })}
+        <Field id={id('phone')} label="Phone" error={errors.phone}>
+          {input('phone', { type: 'tel', inputMode: 'tel', autoComplete: 'tel' })}
         </Field>
-        <Field id={id('city')} label="City" error={errors.city}>
-          {input('city', { autoComplete: 'address-level2' })}
-        </Field>
+        <div className="fm-span">
+          <Field
+            id={id('linkedin')}
+            label="LinkedIn"
+            error={errors.linkedin}
+            hint="Your profile link. It helps us get to know you before we meet."
+          >
+            {input('linkedin', { type: 'url', inputMode: 'url', autoComplete: 'url' })}
+          </Field>
+        </div>
       </Group>
 
       <Group title="Your business" {...grp(1)}>
-        <Field id={id('company')} label="Company" error={errors.company}>
-          {input('company', { autoComplete: 'organization' })}
-        </Field>
-        <Field id={id('role')} label="Your role" error={errors.role}>
-          {input('role', { autoComplete: 'organization-title' })}
-        </Field>
+        <div className="fm-span">
+          <Field id={id('company')} label="Business name" error={errors.company}>
+            {input('company', { autoComplete: 'organization' })}
+          </Field>
+        </div>
         <Chips
           id={id('industry')}
-          legend="Industry"
+          legend="Type of business"
           options={INDUSTRY_OPTIONS}
           labels={INDUSTRY_LABELS}
           required
           error={errors.industry}
           field={register('industry')}
+        />
+        <Chips
+          id={id('revenue')}
+          legend="Annual revenue"
+          options={REVENUE_OPTIONS}
+          labels={REVENUE_LABELS}
+          required
+          hint="Kept private. It helps us put you in the right room."
+          error={errors.revenue}
+          field={register('revenue')}
         />
       </Group>
 
@@ -494,7 +475,7 @@ export function InviteForm({
         ) : null}
         <Chips
           id={id('meet')}
-          legend="Who do you want to meet?"
+          legend="What kind of people do you want to be around?"
           note="Choose any"
           options={MEET_OPTIONS}
           labels={MEET_LABELS}
@@ -503,44 +484,6 @@ export function InviteForm({
           error={errors.meet}
           field={register('meet')}
         />
-        <Chips
-          id={id('revenue')}
-          legend="Annual revenue"
-          options={REVENUE_OPTIONS}
-          labels={REVENUE_LABELS}
-          hint="Optional and kept private. It helps us put you in rooms with people at your stage."
-          error={errors.revenue}
-          field={register('revenue')}
-        />
-        <Chips
-          id={id('obstacles')}
-          legend="What’s your biggest obstacle right now?"
-          note={`Optional, choose up to ${MAX_OBSTACLES}`}
-          options={OBSTACLE_OPTIONS}
-          labels={OBSTACLE_LABELS}
-          multiple
-          error={errors.obstacles}
-          field={register('obstacles')}
-          isDisabled={(option) => obstaclesFull && !obstacles.includes(option)}
-        />
-        <div className="fm-span">
-          <Field
-            id={id('offer')}
-            label="What could you help others in the room with?"
-            error={errors.offer}
-            hint="An expertise, an intro, a lesson learned the hard way."
-            optional
-          >
-            <textarea
-              id={id('offer')}
-              className="fm-input fm-textarea"
-              rows={3}
-              aria-invalid={errors.offer ? true : undefined}
-              aria-describedby={describedBy('offer', true)}
-              {...register('offer')}
-            />
-          </Field>
-        </div>
         <label className="fm-span iv-consent">
           <input type="checkbox" {...register('partnerConsent')} />
           <span>
@@ -558,9 +501,6 @@ export function InviteForm({
       {status.kind === 'error' ? (
         <div ref={errorRef} className="fm-alert" role="alert" tabIndex={-1}>
           <p>{status.message}</p>
-          <a className="tlink" href={`mailto:${contactEmail}?subject=Invite%20request`}>
-            {contactEmail}
-          </a>
         </div>
       ) : null}
 

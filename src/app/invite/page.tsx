@@ -7,7 +7,6 @@ import { PageMotion } from '@/lib/motion/page-motion';
 import { SmoothScroll } from '@/lib/motion/smooth-scroll';
 import { buildPageMetadata } from '@/lib/seo/metadata';
 import { getInviteNextSteps } from '@/services/invites/next-steps';
-import { getInviteIntegrations } from '@/services/invites/config';
 import { settingsForSubpage } from '@/lib/site-links';
 import { getInvitePage, getSiteSettings } from '@/services/content';
 
@@ -25,7 +24,6 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function InvitePage() {
   const [baseSettings, page] = await Promise.all([getSiteSettings(), getInvitePage()]);
   const settings = settingsForSubpage(baseSettings);
-  const integrations = getInviteIntegrations();
 
   return (
     <>
@@ -58,13 +56,7 @@ export default async function InvitePage() {
             </div>
 
             <div className="iv__panel" data-hero-item>
-              <InviteForm
-                content={page.form}
-                stepped
-                contactEmail={settings.contact.email}
-                accepting={Boolean(integrations.notion || integrations.crm || integrations.slack)}
-                next={getInviteNextSteps(settings.newsletter)}
-              />
+              <InviteForm content={page.form} stepped next={getInviteNextSteps(settings.newsletter)} />
             </div>
           </div>
         </section>

@@ -7,7 +7,6 @@ import { InviteModal } from '@/features/invite/components/invite-modal';
 import { Analytics } from '@/lib/analytics/analytics';
 import { JsonLd } from '@/lib/seo/json-ld';
 import { getInvitePage, getSiteSettings } from '@/services/content';
-import { getInviteIntegrations } from '@/services/invites/config';
 import { getInviteNextSteps } from '@/services/invites/next-steps';
 
 export const metadata: Metadata = {
@@ -41,8 +40,7 @@ export const viewport: Viewport = {
 const HEAD_SCRIPT = `(function(w,d){var n=d.documentElement;n.classList.add('js');try{if(!w.matchMedia('(prefers-reduced-motion: reduce)').matches)n.classList.add('has-motion');}catch(e){}w.setTimeout(function(){if(!n.classList.contains('motion-ready'))n.classList.add('motion-fallback')},4000)})(window,document);`;
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
-  const [{ brand, contact, newsletter }, invite] = await Promise.all([getSiteSettings(), getInvitePage()]);
-  const integrations = getInviteIntegrations();
+  const [{ brand, newsletter }, invite] = await Promise.all([getSiteSettings(), getInvitePage()]);
   return (
     <html lang={siteConfig.language} className={fontVariables} suppressHydrationWarning>
       <head>
@@ -62,14 +60,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           }}
         />
         {children}
-        <InviteModal
-          title={invite.label}
-          lead={invite.lead}
-          form={invite.form}
-          contactEmail={contact.email}
-          accepting={Boolean(integrations.notion || integrations.crm || integrations.slack)}
-          next={getInviteNextSteps(newsletter)}
-        />
+        <InviteModal title={invite.label} lead={invite.lead} form={invite.form} next={getInviteNextSteps(newsletter)} />
         <Analytics config={siteConfig.tracking} />
       </body>
     </html>
