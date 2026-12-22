@@ -1,3 +1,4 @@
+import { ButtonLink } from '@/components/ee/primitives';
 import { TestimonialStage } from '@/features/home/components/testimonial-stage';
 import type { TestimonialsContent } from '@/services/content';
 
@@ -11,6 +12,9 @@ export function Testimonials({ content }: { content: TestimonialsContent }) {
         </h2>
         <div data-reveal="fade">
           <TestimonialStage items={content.items} />
+        </div>
+        <div className="hm-tst__cta" data-reveal="fade">
+          <ButtonLink link={content.cta} />
         </div>
       </div>
     </section>

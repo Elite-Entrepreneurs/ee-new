@@ -56,7 +56,7 @@ export function Hero({ content, next }: { content: HeroContent; next?: UpcomingE
                 {series(next.title)}
               </span>
               <span className="hm-next__go">
-                {next.soldOut ? 'Sold out, view event' : 'Reserve a seat'}
+                {next.soldOut ? 'Sold out, view event' : 'View event'}
                 <ArrowIcon external />
                 <span className="sr-only"> (opens Luma in a new tab)</span>
               </span>

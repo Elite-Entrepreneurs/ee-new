@@ -3,20 +3,11 @@ import type { AboutCtaContent } from '@/services/content';
 
 /**
  * Closing call to action on a warm panel: the line and both actions on the left, a full room
- * at an Elite event on the right. Used to close the About page and, for founders, the homepage.
+ * at an Elite event on the right. Closes the About page.
  */
-export function AboutCta({
-  content,
-  id = 'ab-cta-title',
-  tinted = false,
-}: {
-  content: AboutCtaContent;
-  id?: string;
-  /** On a tinted ground (the homepage): the panel turns raised white so it still stands out. */
-  tinted?: boolean;
-}) {
+export function AboutCta({ content, id = 'ab-cta-title' }: { content: AboutCtaContent; id?: string }) {
   return (
-    <section className={tinted ? 'ab-cta is-tinted' : 'ab-cta'} aria-labelledby={id}>
+    <section className="ab-cta" aria-labelledby={id}>
       <div className="wrap">
         <div className="ab-cta__panel on-beige">
           <div className="ab-cta__copy">

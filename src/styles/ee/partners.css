@@ -24,7 +24,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--c-gold);
+  background: var(--c-brown);
 }
 
 /* Small mono caption under a photo, on a short rule. */
@@ -195,7 +195,7 @@ html.has-motion .pt-facts:not(.in-view)::before {
   font-weight: 500;
   line-height: 1;
   letter-spacing: -0.045em;
-  color: var(--c-gold);
+  color: var(--c-brown);
   font-variant-numeric: lining-nums tabular-nums;
 }
 

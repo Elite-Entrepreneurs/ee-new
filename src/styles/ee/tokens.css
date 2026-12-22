@@ -4,8 +4,9 @@
  * ── Colour ────────────────────────────────────────────────────────────────────
  * Brand palette ("warm neutral + brown"), with accent brown as the primary colour:
  *
- *   #F5F0E8 warm ivory     page background
- *   #E4D6C5 soft beige     tinted bands, highlights, accent backgrounds
+ *   #FDFCFA warm white     page background
+ *   #F6F3EE soft ivory     alternate section band
+ *   #ECE5DB soft beige     accent panels and highlights
  *   #B89A7A muted taupe    decorative only (strong hairlines, outlines); never small text
  *   #8B6348 accent brown   PRIMARY: buttons, links, accents, numbers
  *   #594233 deep brown     secondary text, primary hover, accent text on beige
@@ -19,8 +20,8 @@
  */
 :root {
   /* Palette */
-  --c-ivory: #f5f0e8;
-  --c-beige: #e4d6c5;
+  --c-ivory: #fdfcfa;
+  --c-beige: #ece5db;
   --c-taupe: #b89a7a;
   --c-brown: #8b6348;
   --c-deep: #594233;
@@ -30,18 +31,18 @@
 
   /* Surfaces */
   --bg: var(--c-ivory);
-  --white: #fbf8f3; /* raised surface: cards, pills, inputs */
-  --ivory: #efe7db; /* alternate section */
-  --stone: #eae0d2; /* image placeholders, subtle hover */
-  --mist: #f8f4ee;
+  --white: #ffffff; /* raised surface: cards, pills, inputs */
+  --ivory: #f6f3ee; /* alternate section */
+  --stone: #efeae2; /* image placeholders, subtle hover */
+  --mist: #faf8f5;
   --on-dark: #ffffff; /* text on brown/espresso and over photos */
 
   /* Ink */
   --ink: var(--c-espresso);
   --ink-soft: var(--c-deep);
   --muted: #65564a;
-  --line: #ddd0bf;
-  --line-soft: #e9e0d4;
+  --line: #e4ded5;
+  --line-soft: #eeeae3;
   --line-strong: var(--c-taupe);
   --c-error: #9b2c1f; /* error borders, marks and text on light surfaces */
   --c-error-ink: #7c2318; /* error text inside the tinted alert */
@@ -52,7 +53,7 @@
   --accent-hover: var(--c-deep);
   --accent-ink: var(--c-brown); /* accent text on light surfaces */
   --accent-soft: var(--c-beige);
-  --accent-wash: #ede3d6;
+  --accent-wash: #f3eee7;
 
   /* Brand mark */
   --brand: var(--c-deep);

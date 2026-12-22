@@ -2,20 +2,20 @@
 name: Elite Entrepreneurs
 description: Warm, editorial event site for a founder community. Relationships drive business.
 colors:
-  ivory: "#f5f0e8"
-  beige: "#e4d6c5"
+  ivory: "#fdfcfa"
+  beige: "#ece5db"
   taupe: "#b89a7a"
   brown: "#8b6348"
   deep-brown: "#594233"
   espresso: "#302820"
   gold: "#a07d45"
   gold-light: "#c9a86f"
-  raised: "#fbf8f3"
-  ivory-band: "#efe7db"
-  stone: "#eae0d2"
+  raised: "#ffffff"
+  ivory-band: "#f6f3ee"
+  stone: "#efeae2"
   muted: "#65564a"
-  line: "#ddd0bf"
-  accent-wash: "#ede3d6"
+  line: "#e4ded5"
+  accent-wash: "#f3eee7"
 typography:
   display:
     fontFamily: "Inter Tight, Geist, ui-sans-serif, system-ui, sans-serif"
@@ -95,12 +95,12 @@ components:
 
 **Creative North Star: "The Warm Room"**
 
-The site should feel like walking into a good evening: warm light, real people, nothing corporate. Everything sits on a warm ivory ground with espresso-brown type, and the event photography does the persuading. Headlines are large, medium-weight and tightly set; everything else is quiet so the people in the photos and the quotes carry the trust.
+The site should feel like walking into a good evening: warm light, real people, nothing corporate. Everything sits on a clean warm-white ground with espresso-brown type, and the event photography does the persuading. Headlines are large, medium-weight and tightly set; everything else is quiet so the people in the photos and the quotes carry the trust.
 
 The look is settled. Work on this site refines it (spacing, type, states, polish) and does not replace it. It must never read as a corporate conference (stock photos, blue gradients, speaker grids), as flashy luxury (black and gold, velvet rope), or as loud hype (neon, countdowns, all-caps urgency).
 
 **Key Characteristics:**
-- Warm ivory and brown palette, one accent brown, no gradients.
+- Warm white and brown palette, one accent brown. The only gradient is the wash behind type on photos.
 - Big, tight Inter Tight headlines; Geist for reading; Geist Mono for small uppercase labels.
 - Real event photography in softly rounded frames, often overlapped.
 - Soft, inviting components: pill buttons, round arrow chips, gentle motion.
@@ -109,7 +109,7 @@ The look is settled. Work on this site refines it (spacing, type, states, polish
 
 ## Colors
 
-A warm, low-contrast-between-surfaces palette built from ivory, beige and brown, with espresso for text.
+A clean palette: warm white and soft ivory surfaces, one brown for actions, espresso for text. The homepage closes on one espresso band.
 
 ### Primary
 - **Accent Brown** (brown): the one action color. Primary buttons, the eyebrow dot, focus rings and the closing phrase of hero headlines.
@@ -138,7 +138,7 @@ A warm, low-contrast-between-surfaces palette built from ivory, beige and brown,
 **Character:** A tight, confident display cut over a calm, neutral reading face, with a mono for small facts. Every size comes from one role scale in `src/styles/ee/tokens.css`: display, h2, quote, title, statement, h3, large, lead, body, ui, small, label.
 
 ### Hierarchy
-- **Hero** (600, ~166px at 1440, 0.88): the homepage hero only, set over the full-bleed photo.
+- **Hero** (500, ~88px at 1440, 0.95): the homepage headline, at the Display size, above the wide photo.
 - **Display** (500, ~102px at 1440, 0.95): subpage hero headlines.
 - **Feature headline** (500, ~85px at 1440, 0.96): the one statement headline on the homepage (the story).
 - **Headline** (500, ~65px at 1440, 1.02): section headings. Every section heading uses this size, with `--head-gap` below it.

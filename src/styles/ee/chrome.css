@@ -39,7 +39,7 @@
   border: 1px solid var(--line);
   /* Near-opaque instead of a backdrop blur: a blur behind a sticky bar is re-rendered on
      every scroll frame and is one of the most common causes of scroll jank. */
-  background: rgba(251, 248, 243, 0.96);
+  background: rgba(255, 255, 255, 0.96);
   transition: box-shadow var(--t-med) var(--ease);
 }
 

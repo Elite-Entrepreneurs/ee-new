@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { ArrowIcon, SectionIndex, TextLink } from '@/components/ee/primitives';
+import { ArrowIcon, ButtonLink, SectionIndex, TextLink } from '@/components/ee/primitives';
 import type { CalendarContent } from '@/services/content';
 import type { UpcomingEvent } from '@/services/events/luma';
 
@@ -132,6 +132,13 @@ export function Calendar({
             </div>
           )}
         </div>
+
+        {content.ask ? (
+          <div className="cal-ask" data-reveal="fade">
+            <p className="cal-ask__text">{content.ask.text}</p>
+            <ButtonLink link={content.ask.cta} />
+          </div>
+        ) : null}
       </div>
     </section>
   );

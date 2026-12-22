@@ -29,6 +29,7 @@ import type {
   HomePageContent,
   ImageAsset,
   InvitePageContent,
+  InviteStep,
   PartnersPageContent,
   PodcastEpisode,
   PodcastPageContent,
@@ -209,7 +210,6 @@ const EVENT = {
   ),
 } as const;
 
-const face = (slug: string): ImageAsset => img(`attendees/${slug}.jpg`, '', 400, 400);
 const sponsor = (file: string, name: string, width: number, height: number) => ({
   name,
   logo: img(`sponsors/${file}.png`, name, width, height),
@@ -301,19 +301,27 @@ const siteSettings: SiteSettings = {
 
 // ─── Homepage ─────────────────────────────────────────────────────────────────
 
+/** How an invite works: shown on the homepage and on /invite. */
+const INVITE_STEPS: InviteStep[] = [
+  { title: 'You tell us about you.', text: 'Your business, what you’re working on and who you want to meet.' },
+  { title: 'We read it ourselves.', text: 'Every request is reviewed by our team, not a filter.' },
+  { title: 'You get the invite.', text: 'When there’s a room that fits, you hear from us first.' },
+];
+
 const homePage: HomePageContent = {
   seo: {
-    title: 'Elite Entrepreneurs | Relationships drive business.',
-    description: 'We curate the rooms where the right people meet and real relationships get built. Business follows.',
+    title: 'Elite Entrepreneurs | Invite-only events for founders in Toronto',
+    description:
+      'Dinners, mixers, workshops and a flagship summit for founders and operators in Toronto. Request an invite.',
     path: '/',
     ogImage: OG_IMAGE,
   },
 
   hero: {
-    headline: { text: 'Relationships drive', accent: 'business.' },
-    lead: 'We curate the rooms where the right people meet and real relationships get built. Business follows.',
+    headline: { text: 'Invite-only events for founders', accent: 'worth knowing.' },
+    lead: 'Dinners, mixers, workshops and a flagship summit in Toronto. Tell us about you, and we’ll invite you to the events that fit.',
     primaryCta: { label: 'Request an Invite', href: ROUTES.invite },
-    secondaryCta: { label: 'Partner with us', href: ROUTES.partners },
+    secondaryCta: { label: 'See what’s coming up', href: '#events' },
     image: STOCK.crowd,
     inset: STOCK.toast,
     caption: 'An Elite Entrepreneurs rooftop mixer, Toronto',
@@ -368,11 +376,11 @@ const homePage: HomePageContent = {
   },
 
   waysIn: {
-    heading: 'Ways into the room',
+    heading: 'What you’ll be invited to.',
     tiles: [
       {
         name: 'The Fifteen',
-        text: 'One table, fifteen people, one long dinner. By application.',
+        text: 'Fifteen people, one table, one long dinner. By application.',
         href: `${ROUTES.events}#the-fifteen`,
         image: stock(
           'dinner-table',
@@ -384,25 +392,25 @@ const homePage: HomePageContent = {
       },
       {
         name: 'Sidequests',
-        text: 'Padel, workshops, whatever no one else is planning.',
+        text: 'Padel and other things to do together, instead of another panel.',
         href: `${ROUTES.events}#sidequests`,
         image: { ...STOCK.padel, focus: '50% 40%' },
       },
       {
         name: 'The Summit',
-        text: 'Our flagship. 300+ last time.',
+        text: 'Our flagship event. 300+ people at the last one.',
         href: ROUTES.events,
         image: STOCK.summitStage,
       },
       {
         name: 'Founders After Five',
-        text: 'The evening mixer for founders.',
+        text: 'An evening mixer for founders.',
         href: `${ROUTES.events}#founders-after-five`,
         image: STOCK.toast,
       },
       {
         name: 'Workshops',
-        text: 'Learn it in a room, not from a thread.',
+        text: 'Hands-on sessions led by operators who have done it.',
         href: `${ROUTES.events}#workshops`,
         image: { ...STOCK.speaker, focus: '45% 50%' },
       },
@@ -410,25 +418,17 @@ const homePage: HomePageContent = {
   },
 
   audience: {
-    index: '02',
     heading: 'Who you’ll meet.',
-    forList: {
-      title: 'For',
-      items: [
-        'Founders and operators who believe relationships drive business.',
-        'People who want real, long-term relationships, not just more contacts.',
-        'Ambitious people who give first and want to grow together.',
-      ],
-    },
-    notForList: {
-      title: 'Not for',
-      items: [
-        'People who show up to pitch, not to connect.',
-        'People who lead with ego, status or a pretentious attitude.',
-        'People who only show up to take: leads, photos or free drinks.',
-      ],
-    },
-    faces: ['steven', 'tarun', 'dylan', 'aidan', 'jordan', 'umar'].map(face),
+    lead: 'Founders running 7 to 9 figure businesses, and the people building alongside them.',
+    groups: [
+      { icon: 'store', title: 'E-commerce founders', text: 'Brands doing seven and eight figures a year.' },
+      { icon: 'agency', title: 'Agency owners', text: 'Email, paid and creative agencies.' },
+      { icon: 'operator', title: 'Marketers and operators', text: 'The people who run the budgets.' },
+      { icon: 'tech', title: 'SaaS and tech founders', text: 'Building products for online businesses.' },
+      { icon: 'investor', title: 'Investors', text: 'Angels and funds who back the founders in the room.' },
+      { icon: 'creator', title: 'Creators', text: 'People with real audiences who build brands.' },
+    ],
+    notFor: 'Not for people who show up to pitch, lead with ego or only come to take.',
   },
 
   ecosystem: {
@@ -492,6 +492,10 @@ const homePage: HomePageContent = {
     calendarId: LINKS.lumaCalendarId,
     embedUrl: LINKS.lumaEmbed,
     link: { label: 'View on Luma', href: LUMA, external: true },
+    ask: {
+      text: 'Nothing that fits? Request an invite and we’ll reach out when there’s an event for you.',
+      cta: { label: 'Request an Invite', href: ROUTES.invite },
+    },
   },
 
   gallery: {
@@ -515,24 +519,38 @@ const homePage: HomePageContent = {
       { image: STOCK.dinnerEvent, caption: 'A night on the water' },
       { image: STOCK.mixer, caption: 'Rooftop mixer' },
       { image: STOCK.networking, caption: 'The Summit reception' },
-      { image: STOCK.dinnerTalk, caption: 'At a mixer' },
       { image: STOCK.toast, caption: 'On deck, Toronto' },
-      { image: EVENT.backdropTalk, caption: 'Rooftop mixer' },
       { image: EVENT.networking, caption: 'Between the booths at the Summit' },
     ],
   },
 
   testimonials: {
     index: '05',
-    heading: 'What people say.',
+    heading: 'From people who’ve been.',
+    cta: { label: 'Request an Invite', href: ROUTES.invite },
     // Quotes supplied Nov 30 and Dec 7, 2026. Wiz of Ecom (Mogul Media) is on hold.
+    // Order set by Splash: Eddie, Max, Brandon, then the rest.
     items: [
+      {
+        quote:
+          'Getting hundreds of high-agency people into one room sounds easy. It isn’t. Splash does it consistently, and his events are actually fun. He knows what makes a room worth being in. That’s why we brought him to Dubai to speak about events at Agency Founders.',
+        name: 'Eddie Maalouf',
+        company: 'Bad Marketing',
+        photo: img('speakers/eddie-malouf.jpg', 'Portrait of Eddie Maalouf', 447, 447, '50% 30%'),
+      },
       {
         quote:
           'The Elite Entrepreneur Summit was a fantastic mix of people who are already crushing it and people who clearly have a very bright future ahead of them in business. The group, the venue, the content, the presentations and the meetups all balanced each other perfectly. I had a great time, made some great connections, and I definitely recommend it to anybody.',
         name: 'Max Sturtevant',
         company: 'Well Copy Email',
         photo: img('speakers/max-sturtevant.jpg', 'Portrait of Max Sturtevant', 1080, 1350, '50% 30%'),
+      },
+      {
+        quote:
+          'I speak at many events every year. Elite Entrepreneurs Summit was one of the best experiences I’ve had, both as a speaker and as an attendee. Even though I came to speak, I left having learned a great deal. That’s a reflection of the quality of people in the room.',
+        name: 'Brandon Carter',
+        company: 'HTT',
+        photo: img('speakers/brandon-carter.jpg', 'Portrait of Brandon Carter', 1080, 1350, '50% 30%'),
       },
       {
         quote:
@@ -555,20 +573,6 @@ const homePage: HomePageContent = {
         company: 'Nest Marketing',
         photo: img('attendees/umar.jpg', 'Portrait of Umar S.', 400, 400, '50% 30%'),
       },
-      {
-        quote:
-          'Getting hundreds of high-agency people into one room sounds easy. It isn’t. Splash does it consistently, and his events are actually fun. He knows what makes a room worth being in. That’s why we brought him to Dubai to speak about events at Agency Founders.',
-        name: 'Eddie Maalouf',
-        company: 'Bad Marketing',
-        photo: img('speakers/eddie-malouf.jpg', 'Portrait of Eddie Maalouf', 447, 447, '50% 30%'),
-      },
-      {
-        quote:
-          'I speak at many events every year. Elite Entrepreneurs Summit was one of the best experiences I’ve had, both as a speaker and as an attendee. Even though I came to speak, I left having learned a great deal. That’s a reflection of the quality of people in the room.',
-        name: 'Brandon Carter',
-        company: 'HTT',
-        photo: img('speakers/brandon-carter.jpg', 'Portrait of Brandon Carter', 1080, 1350, '50% 30%'),
-      },
     ],
   },
 
@@ -581,11 +585,10 @@ const homePage: HomePageContent = {
   },
 
   closing: {
-    heading: 'The best way to understand EE is to be in the room.',
-    primaryCta: { label: 'Request an invite', href: ROUTES.invite },
-    secondaryCta: { label: 'See what’s coming up', href: '#events' },
-    image: STOCK.mixer,
-    caption: 'An Elite Entrepreneurs rooftop mixer',
+    heading: 'Get invited to the next one.',
+    lead: 'It takes about three minutes.',
+    cta: { label: 'Request an Invite', href: ROUTES.invite },
+    steps: INVITE_STEPS,
   },
 
   partnerBand: {
@@ -1153,11 +1156,7 @@ const invitePage: InvitePageContent = {
   label: 'Request an invite',
   headline: { text: 'Get in the', accent: 'room.' },
   lead: 'We curate every room, so who is in it matters. Tell us a little about you and your business. It takes about three minutes.',
-  steps: [
-    { title: 'You tell us about you.', text: 'Your business, what you’re working on and who you want to meet.' },
-    { title: 'We read it ourselves.', text: 'Every request is reviewed by our team, not a filter.' },
-    { title: 'You get the invite.', text: 'When there’s a room that fits, you hear from us first.' },
-  ],
+  steps: INVITE_STEPS,
   note: 'Your answers stay with us. We only share your details with event partners if you say so.',
   form: {
     submitLabel: 'Request an Invite',

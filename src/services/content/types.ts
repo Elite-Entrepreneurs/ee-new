@@ -138,13 +138,23 @@ export interface WhyContent {
   images: [ImageAsset, ImageAsset];
 }
 
+export type AudienceIcon = 'store' | 'agency' | 'operator' | 'tech' | 'investor' | 'creator';
+
 export interface AudienceContent {
-  index: string;
   heading: string;
-  forList: { title: string; items: string[] };
-  notForList: { title: string; items: string[] };
-  /** Faces from the community, shown beside the heading. */
-  faces: ImageAsset[];
+  lead: string;
+  /** The kinds of people a guest will meet. */
+  groups: { icon: AudienceIcon; title: string; text: string }[];
+  /** One line on who the events are not for. */
+  notFor: string;
+}
+
+/** The homepage's closing ask: how an invite works, and the button. */
+export interface HomeInviteContent {
+  heading: string;
+  lead: string;
+  cta: Link;
+  steps: InviteStep[];
 }
 
 export interface EcosystemItem {
@@ -173,6 +183,8 @@ export interface CalendarContent {
   embedUrl: string;
   /** Link to the same calendar on Luma. */
   link: Link;
+  /** Under the list: the ask for people who want future invites. */
+  ask?: { text: string; cta: Link };
 }
 
 export interface GalleryContent {
@@ -200,6 +212,8 @@ export interface TestimonialsContent {
   index: string;
   heading: string;
   items: Testimonial[];
+  /** The ask under the quotes. */
+  cta: Link;
 }
 
 export interface PodcastContent {
@@ -245,8 +259,8 @@ export interface HomePageContent {
   gallery: GalleryContent;
   testimonials: TestimonialsContent;
   podcast: PodcastContent;
-  /** Closing invitation for founders, after the testimonials. */
-  closing: AboutCtaContent;
+  /** Closing invitation for founders. */
+  closing: HomeInviteContent;
   partnerBand: PartnerBandContent;
   newsletter: NewsletterSectionContent;
 }

@@ -3,12 +3,14 @@ import { expect, test } from '@playwright/test';
 test.describe('SEO', () => {
   test('homepage metadata', async ({ page }) => {
     await page.goto('/');
-    await expect(page).toHaveTitle('Elite Entrepreneurs | Relationships drive business.');
+    await expect(page).toHaveTitle('Elite Entrepreneurs | Invite-only events for founders in Toronto');
     const meta = (selector: string) => page.locator(selector).getAttribute('content');
     expect(await meta('meta[name="description"]')).toMatch(/^We curate the rooms where the right people meet/);
     // Absolute URL of the site root (Next.js omits the trailing slash on the origin).
     expect(await page.locator('link[rel="canonical"]').getAttribute('href')).toMatch(/^https?:\/\/[^/]+\/?$/);
-    expect(await meta('meta[property="og:title"]')).toBe('Elite Entrepreneurs | Relationships drive business.');
+    expect(await meta('meta[property="og:title"]')).toBe(
+      'Elite Entrepreneurs | Invite-only events for founders in Toronto',
+    );
     expect(await meta('meta[property="og:type"]')).toBe('website');
     expect(await meta('meta[name="twitter:card"]')).toBeTruthy();
     expect(await page.locator('html').getAttribute('lang')).toBe('en-CA');

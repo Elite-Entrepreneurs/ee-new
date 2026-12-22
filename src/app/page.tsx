@@ -1,15 +1,14 @@
 import type { Metadata } from 'next';
 import { SiteFooter } from '@/components/ee/site-footer';
 import { SiteNav } from '@/components/ee/site-nav';
-import { AboutCta } from '@/features/about/sections/cta';
 import { Audience } from '@/features/home/sections/audience';
 import { Calendar } from '@/features/home/sections/calendar';
 import { Gallery } from '@/features/home/sections/gallery';
 import { Hero } from '@/features/home/sections/hero';
+import { InviteCta } from '@/features/home/sections/invite-cta';
 import { Newsletter } from '@/features/home/sections/newsletter';
 import { PartnerBand } from '@/features/home/sections/partner-band';
 import { Testimonials } from '@/features/home/sections/testimonials';
-import { Story } from '@/features/home/sections/story';
 import { WaysIn } from '@/features/home/sections/ways-in';
 import { PageMotion } from '@/lib/motion/page-motion';
 import { SmoothScroll } from '@/lib/motion/smooth-scroll';
@@ -36,19 +35,18 @@ export default async function HomePage() {
       <SiteNav brand={settings.brand} navigation={settings.navigation} contact={settings.contact} />
       <main id="main-content" className="hm-page" tabIndex={-1}>
         {/*
-          Kept in features/home/sections but not shown for now: Proof (logo strip), Why (story with
-          photos) and Ecosystem (the held, dark program list). Story and WaysIn replace them.
+          One job: get founders to request an invite. The founder story lives on the About page.
+          Kept in features/home/sections but not shown: Proof, Why, Story and Ecosystem.
         */}
         <Hero content={home.hero} next={events[0]} />
-        <Story content={home.story} />
+        <Testimonials content={home.testimonials} />
         <WaysIn content={home.waysIn} />
         <Audience content={home.audience} />
         <Calendar content={home.calendar} events={events} />
         <Gallery content={home.gallery} />
-        <Testimonials content={home.testimonials} />
-        <AboutCta content={home.closing} id="hm-closing-title" tinted />
-        <PartnerBand content={home.partnerBand} />
+        <InviteCta content={home.closing} />
         <Newsletter content={home.newsletter} copy={settings.newsletter} />
+        <PartnerBand content={home.partnerBand} />
       </main>
       <SiteFooter settings={settings} />
       <SmoothScroll />

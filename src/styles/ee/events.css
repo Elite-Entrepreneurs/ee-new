@@ -239,8 +239,8 @@
 
 .ev-seats.in-view li,
 html:not(.has-motion) .ev-seats li {
-  background: var(--c-gold);
-  border-color: var(--c-gold);
+  background: var(--c-brown);
+  border-color: var(--c-brown);
 }
 
 .ev-fifteen__statement {

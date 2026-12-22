@@ -102,12 +102,13 @@
 }
 
 .hm-hero__title {
-  max-width: 7.2em;
+  max-width: 9.5em;
   margin-left: -0.04em;
   font-family: var(--font-display);
-  font-size: var(--fs-hero);
+  font-size: var(--fs-display);
   font-weight: 500;
-  line-height: 0.86;
+  line-height: 0.95;
+  text-wrap: balance;
   letter-spacing: -0.045em;
   color: var(--ink);
 }
@@ -219,7 +220,7 @@
 
 @media (min-width: 992px) {
   .hm-hero__top {
-    grid-template-columns: minmax(0, 1fr) 24rem;
+    grid-template-columns: minmax(0, 1fr) 27rem;
     column-gap: var(--col-gap);
   }
 }
@@ -402,69 +403,78 @@
 
 /* ─── 4. Who you'll meet ──────────────────────────────────────────────────── */
 
-/* The page alternates tinted and plain sections: story, who, prints and the close are tinted; ways, calendar and voices plain. */
+/* The page alternates plain and tinted: voices, who and photos are tinted; ways and calendar plain; the ask is dark. */
 .hm-aud {
-  --accent-ink: var(--c-deep); /* AA on the tinted band */
   background: var(--ivory);
-}
-
-.hm-aud__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: var(--space-xl);
-  margin-bottom: var(--head-gap);
 }
 
 .hm-aud__grid {
   display: grid;
-  gap: var(--block-gap);
+  gap: var(--block-gap) var(--col-gap);
 }
 
-@media (min-width: 900px) {
-  .hm-aud__grid {
-    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
-    column-gap: var(--col-gap);
-  }
+.hm-aud__intro {
+  display: grid;
+  gap: var(--space-lg);
+  align-content: start;
 }
 
-.hm-aud__title {
-  padding-bottom: var(--space-md);
-  border-bottom: 1px solid var(--ink);
-  color: var(--c-deep);
-  font-size: var(--fs-small);
-}
-
-.hm-aud__item {
-  padding-block: var(--space-lg);
-  border-bottom: 1px solid var(--line);
+.hm-aud__lead {
+  max-width: 26ch;
+  font-size: var(--fs-statement);
+  line-height: 1.3;
+  letter-spacing: -0.02em;
   text-wrap: pretty;
 }
 
-.hm-aud__col--for .hm-aud__item {
-  font-size: var(--fs-title);
-  line-height: 1.15;
-  letter-spacing: -0.03em;
+.hm-aud__not {
+  max-width: 40ch;
+  color: var(--muted);
+  text-wrap: pretty;
 }
 
-.hm-aud__icon--not {
-  display: inline-block;
-  margin-right: var(--space-sm);
-  color: var(--muted);
-  vertical-align: middle;
+.hm-aud__list {
+  display: grid;
+  column-gap: var(--space-2xl);
 }
 
-.hm-aud__col--not .hm-aud__title {
-  color: var(--muted);
-  border-bottom-color: var(--line-strong);
+.hm-aud__item {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: var(--space-2xs) var(--space-md);
+  align-content: start;
+  padding-block: var(--space-lg);
+  border-top: 1px solid var(--line);
 }
 
-.hm-aud__col--not .hm-aud__item {
-  font-size: var(--fs-statement);
-  line-height: 1.25;
-  letter-spacing: -0.025em;
+.hm-aud__icon {
+  margin-top: 2px;
+  color: var(--accent-ink);
+}
+
+.hm-aud__title {
+  font-size: var(--fs-h3);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.hm-aud__text {
+  grid-column: 2;
   color: var(--muted);
+  text-wrap: pretty;
+}
+
+@media (min-width: 640px) {
+  .hm-aud__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 992px) {
+  .hm-aud__grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
 }
 
 /* ─── 6. Coming up ────────────────────────────────────────────────────────── */
@@ -741,6 +751,24 @@
   border: 0;
 }
 
+/* Under the list: the ask for people who want future invites. */
+.cal-ask {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg) var(--space-2xl);
+  margin-top: var(--block-gap);
+}
+
+.cal-ask__text {
+  max-width: 34ch;
+  font-size: var(--fs-statement);
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+
 /* ─── 7. What it feels like ───────────────────────────────────────────────── */
 
 .hm-gal {
@@ -799,7 +827,7 @@
   width: clamp(72px, 4rem + 3vw, 112px);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: rgba(251, 248, 243, 0.94);
+  background: rgba(255, 255, 255, 0.94);
   transition: transform var(--t-slow) var(--ease);
 }
 
@@ -808,7 +836,7 @@
   position: absolute;
   inset: -1px;
   border-radius: 50%;
-  border: 1px solid rgba(251, 248, 243, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.8);
   animation: recap-ring 2.6s var(--ease) infinite;
 }
 
@@ -929,7 +957,11 @@
 /* ─── 8. What people say ──────────────────────────────────────────────────── */
 
 .hm-tst {
-  --accent-ink: var(--c-deep);
+  background: var(--ivory);
+}
+
+.hm-tst__cta {
+  margin-top: var(--space-2xl);
 }
 
 .tst {
@@ -1008,7 +1040,7 @@
 .tst__mark {
   width: 34px;
   height: 34px;
-  color: var(--c-gold);
+  color: var(--c-brown);
 }
 
 .tst__quote {
@@ -1080,12 +1112,12 @@
   overflow: hidden;
   border-radius: 50%;
   background: var(--stone);
-  box-shadow: 0 0 0 0 var(--c-gold);
+  box-shadow: 0 0 0 0 var(--c-brown);
   transition: box-shadow var(--t-med) var(--ease);
 }
 
 .tst__pick.is-active .tst__avatar {
-  box-shadow: 0 0 0 2px var(--c-gold);
+  box-shadow: 0 0 0 2px var(--c-brown);
 }
 
 .tst__avatar .tst__mono {
@@ -1280,6 +1312,75 @@
 .btn.is-pending {
   opacity: 0.6;
   cursor: not-allowed;
+}
+
+/* ─── The ask ─────────────────────────────────────────────────────────────── */
+
+/* The page's one dark band, so the last ask is unmissable. */
+.hm-invite {
+  --ink: var(--on-dark);
+  background: var(--c-espresso);
+  color: var(--on-dark);
+}
+
+.hm-invite__grid {
+  display: grid;
+  gap: var(--block-gap) var(--col-gap);
+}
+
+.hm-invite__copy {
+  display: grid;
+  gap: var(--space-xl);
+  align-content: start;
+  justify-items: start;
+}
+
+.hm-invite__action {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md) var(--space-lg);
+}
+
+/* The light button keeps dark type on this band. */
+.hm-invite .btn--light {
+  --btn-fg: var(--c-espresso);
+}
+
+.hm-invite__lead,
+.hm-invite__text {
+  color: rgba(255, 255, 255, 0.76);
+  text-wrap: pretty;
+}
+
+.hm-invite__step {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: var(--space-2xs) var(--space-md);
+  padding-block: var(--space-lg);
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.hm-invite__icon {
+  margin-top: 2px;
+  color: var(--c-gold-light);
+}
+
+.hm-invite__title {
+  font-size: var(--fs-h3);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.hm-invite__text {
+  grid-column: 2;
+}
+
+@media (min-width: 992px) {
+  .hm-invite__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 /* ─── 10. Partner strip ───────────────────────────────────────────────────── */
@@ -1715,13 +1816,13 @@
   transition: transform 1.1s var(--ease);
 }
 
-/* A flat wash, so white type reads on any photo. */
+/* A light wash that deepens behind the words, so white type reads on any photo. */
 .hm-tile::after {
   content: '';
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: rgba(48, 40, 32, 0.44);
+  background: linear-gradient(to top, rgba(48, 40, 32, 0.86), rgba(48, 40, 32, 0.6) 40%, rgba(48, 40, 32, 0.16) 75%);
 }
 
 /* Static (not absolute) so the link's click area is the whole tile, not just this block. */
