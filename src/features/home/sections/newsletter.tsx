@@ -16,7 +16,7 @@ export function Newsletter({ content, copy }: { content: NewsletterSectionConten
             {content.text ? <p className="newsletter__text">{content.text}</p> : null}
           </div>
           <div className="newsletter__form">
-            <NewsletterForm copy={{ ...copy, submitLabel: content.submitLabel }} />
+            <NewsletterForm copy={{ ...copy, submitLabel: content.submitLabel }} placement="homepage" />
           </div>
         </div>
       </div>

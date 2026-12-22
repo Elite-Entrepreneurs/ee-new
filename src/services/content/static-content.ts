@@ -49,7 +49,9 @@ const img = (file: string, alt: string, width: number, height: number, focus?: s
 // Nav links to homepage sections use bare anchors (rewritten to "/#…" on other pages by
 // lib/site-links.ts).
 const CONTACT_EMAIL = 'pb@mintaveinc.com';
-const LUMA = 'https://luma.com/eliteentrepreneur';
+/** The EE calendar (luma.com/eliteentrepreneur is the past September 2025 summit). */
+const LUMA = 'https://luma.com/eetoronto';
+const EE_INSTAGRAM = 'https://www.instagram.com/eliteentrepreneurs.ca/';
 const FOUNDER_INSTAGRAM = 'https://www.instagram.com/lifeofsplash/';
 const FOUNDER_LINKEDIN = 'https://www.linkedin.com/in/parikchhit-basnet/';
 
@@ -60,6 +62,8 @@ const ROUTES = {
   about: '/about',
   podcast: '/podcast',
   invite: '/invite',
+  privacy: '/privacy',
+  terms: '/terms',
 } as const;
 
 const LINKS = {
@@ -237,8 +241,7 @@ const siteSettings: SiteSettings = {
       { label: 'Events', href: ROUTES.events },
       { label: 'Partners', href: ROUTES.partners },
       { label: 'About', href: ROUTES.about },
-      // Podcast is hidden from the menu until the show launches; the /podcast page still works.
-      // { label: 'Podcast', href: ROUTES.podcast },
+      { label: 'Podcast', href: ROUTES.podcast },
     ],
     cta: { label: 'Request an Invite', href: ROUTES.invite },
   },
@@ -256,6 +259,7 @@ const siteSettings: SiteSettings = {
           { label: 'Events', href: ROUTES.events },
           { label: 'Partners', href: ROUTES.partners },
           { label: 'About', href: ROUTES.about },
+          { label: 'Podcast', href: ROUTES.podcast },
           { label: 'Request an invite', href: ROUTES.invite },
           { label: 'Newsletter', href: '/#newsletter' },
         ],
@@ -264,18 +268,22 @@ const siteSettings: SiteSettings = {
         title: 'Follow',
         links: [
           { label: 'Events on Luma', href: LUMA, external: true },
-          { label: 'Founder on Instagram', href: FOUNDER_INSTAGRAM, external: true },
+          { label: 'Instagram', href: EE_INSTAGRAM, external: true },
           { label: 'Founder on LinkedIn', href: FOUNDER_LINKEDIN, external: true },
         ],
       },
       {
         title: 'Get involved',
         links: [
-          { label: 'Apply to speak', href: `mailto:${CONTACT_EMAIL}?subject=Speaking%20at%20Elite%20Entrepreneurs` },
+          { label: 'Apply to speak', href: `${ROUTES.invite}?for=speaking` },
           { label: 'Partner with us', href: ROUTES.partners },
           { label: 'General enquiries', href: `mailto:${CONTACT_EMAIL}` },
         ],
       },
+    ],
+    legal: [
+      { label: 'Privacy', href: ROUTES.privacy },
+      { label: 'Terms', href: ROUTES.terms },
     ],
     copyright: `© ${new Date().getFullYear()} Elite Entrepreneurs. All rights reserved.`,
     credit: { label: 'Site by Aixora Web', href: 'https://www.aixoraweb.com/', external: true },
@@ -284,6 +292,8 @@ const siteSettings: SiteSettings = {
     placeholder: 'you@company.com',
     submitLabel: 'Subscribe',
     successMessage: 'You’re on the list. We’ll be in touch.',
+    confirmMessage: 'Almost there. Check your inbox to confirm.',
+    unavailableMessage: 'Newsletter sign-ups are not open just yet. Please check back soon.',
     errorMessage: 'Something went wrong. Please try again.',
     invalidEmailMessage: 'Please enter a valid email address.',
   },
@@ -1155,6 +1165,15 @@ const invitePage: InvitePageContent = {
     successText: 'We’ll read your request and reach out when there’s a room that fits.',
     errorMessage: 'Your request could not be sent. Please try again, or email us directly.',
     unavailableMessage: 'Invite requests are not open right now. Please email us directly.',
+    speaker: {
+      title: 'Apply to speak',
+      lead: 'Tell us about you and what you’d speak about.',
+      question: 'What would you like to speak about?',
+      submitLabel: 'Apply to speak',
+      successTitle: 'Thanks for applying.',
+      successText: 'We’ll read your application and reach out if there’s a fit.',
+    },
+    next: { newsletterTitle: 'Join our newsletter.', whatsappLabel: 'Join the WhatsApp group' },
   },
 };
 
@@ -1236,7 +1255,7 @@ const podcastPage: PodcastPageContent = {
     followLabel: 'Follow along',
     follow: [
       { label: 'Elite on Luma', href: LUMA, external: true },
-      { label: 'Founder on Instagram', href: FOUNDER_INSTAGRAM, external: true },
+      { label: 'Instagram', href: EE_INSTAGRAM, external: true },
       { label: 'Founder on LinkedIn', href: FOUNDER_LINKEDIN, external: true },
     ],
     listenLabel: 'Listen on',

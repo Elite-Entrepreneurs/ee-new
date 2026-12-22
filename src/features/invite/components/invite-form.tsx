@@ -1,9 +1,9 @@
 'use client';
 
 import { ArrowLeft } from 'lucide-react';
-import { ArrowIcon, CheckIcon, ICON_STROKE } from '@/components/ee/primitives';
+import { ArrowIcon, ButtonLink, CheckIcon, ICON_STROKE } from '@/components/ee/primitives';
 import { standardSchemaResolver } from '@hookform/resolvers/standard-schema';
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { useForm, type FieldError, type UseFormRegisterReturn } from 'react-hook-form';
 import {
   INDUSTRY_LABELS,
@@ -19,10 +19,22 @@ import {
   type InviteInput,
   type InviteResponse,
 } from '@/features/invite/schema';
+import { NewsletterForm } from '@/features/newsletter/newsletter-form';
+import { track } from '@/lib/analytics/track';
 import { cn } from '@/lib/utils';
-import type { InvitePageContent } from '@/services/content';
+import type { InvitePageContent, NewsletterCopy } from '@/services/content';
 
 const ENDPOINT = '/api/invite-request';
+
+/** What a guest is offered after sending a request. A null step is not configured, so not shown. */
+export interface InviteNextSteps {
+  newsletter: NewsletterCopy | null;
+  whatsappUrl: string | null;
+}
+
+/** "Apply to speak" opens this form as /invite?for=speaking. */
+export const isSpeakerLink = (search: string) => new URLSearchParams(search).get('for') === 'speaking';
+const noSubscription = () => () => {};
 
 /**
  * Three short steps, one at a time, each validating only its own fields. Eight answers are
@@ -36,7 +48,7 @@ const STEPS: readonly { title: string; fields: readonly (keyof InviteInput)[] }[
 ];
 const LAST_STEP = STEPS.length - 1;
 
-type Status = { kind: 'idle' } | { kind: 'error'; message: string } | { kind: 'sent' };
+type Status = { kind: 'idle' } | { kind: 'error'; message: string } | { kind: 'sent'; email: string };
 
 function Field({
   id,
@@ -179,7 +191,12 @@ export function InviteForm({
   stepped = false,
   labelledBy = 'iv-title',
   onSent,
+  next: nextSteps,
+  speaking: speakingProp,
 }: {
+  next: InviteNextSteps;
+  /** Set by the popup. On the page itself it is read from the address. */
+  speaking?: boolean;
   /** One group at a time with a progress bar (the popup), instead of the whole form (the page). */
   stepped?: boolean;
   /** Id of the element that titles the form. */
@@ -199,11 +216,18 @@ export function InviteForm({
   const formRef = useRef<HTMLFormElement>(null);
   const [status, setStatus] = useState<Status>({ kind: 'idle' });
   const [step, setStep] = useState(0);
+  const speakingFromUrl = useSyncExternalStore(
+    noSubscription,
+    () => isSpeakerLink(window.location.search),
+    () => false,
+  );
+  const speaking = speakingProp ?? speakingFromUrl;
 
   const {
     register,
     handleSubmit,
     trigger,
+    setError,
     watch,
     formState: { errors, isSubmitting },
   } = useForm<InviteInput>({
@@ -226,6 +250,7 @@ export function InviteForm({
       formats: [],
       referrer: '',
       partnerConsent: false,
+      talk: '',
     },
     mode: 'onTouched',
   });
@@ -265,6 +290,10 @@ export function InviteForm({
   }, [status]);
 
   const onValid = async (values: InviteInput) => {
+    if (speaking && !values.talk) {
+      setError('talk', { message: 'Tell us what you’d like to speak about.' }, { shouldFocus: true });
+      return;
+    }
     if (inFlight.current) return;
     inFlight.current = true;
     submissionId.current ??= crypto.randomUUID();
@@ -275,11 +304,12 @@ export function InviteForm({
       const response = await fetch(ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...values, submissionId: submissionId.current, url: honeypot }),
+        body: JSON.stringify({ ...values, speaking, submissionId: submissionId.current, url: honeypot }),
       });
       const data = (await response.json().catch(() => null)) as InviteResponse | null;
       if (response.ok && data?.ok) {
-        setStatus({ kind: 'sent' });
+        track('invite_request', { type: speaking ? 'speaker' : 'guest' });
+        setStatus({ kind: 'sent', email: values.email });
         return;
       }
       const error = data && !data.ok ? data.error : 'failed';
@@ -325,8 +355,22 @@ export function InviteForm({
         <span className="fm-done__icon" aria-hidden="true">
           <CheckIcon />
         </span>
-        <p className="fm-done__title">{content.successTitle}</p>
-        <p className="fm-done__text">{content.successText}</p>
+        <p className="fm-done__title">{speaking ? content.speaker.successTitle : content.successTitle}</p>
+        <p className="fm-done__text">{speaking ? content.speaker.successText : content.successText}</p>
+        {nextSteps.newsletter ? (
+          <div className="fm-done__next iv-next">
+            <p className="fm-label">{content.next.newsletterTitle}</p>
+            <NewsletterForm copy={nextSteps.newsletter} placement="invite" defaultEmail={status.email} />
+          </div>
+        ) : null}
+        {nextSteps.whatsappUrl ? (
+          <div className="fm-done__next">
+            <ButtonLink
+              link={{ label: content.next.whatsappLabel, href: nextSteps.whatsappUrl, external: true }}
+              variant="secondary"
+            />
+          </div>
+        ) : null}
       </div>
     );
   }
@@ -434,6 +478,20 @@ export function InviteForm({
       </Group>
 
       <Group title="Your room" {...grp(2)}>
+        {speaking ? (
+          <div className="fm-span">
+            <Field id={id('talk')} label={content.speaker.question} error={errors.talk}>
+              <textarea
+                id={id('talk')}
+                className="fm-input fm-textarea"
+                rows={3}
+                aria-invalid={errors.talk ? true : undefined}
+                aria-describedby={errors.talk ? `${id('talk')}-error` : undefined}
+                {...register('talk')}
+              />
+            </Field>
+          </div>
+        ) : null}
         <Chips
           id={id('meet')}
           legend="Who do you want to meet?"
@@ -528,7 +586,9 @@ export function InviteForm({
             disabled={busy}
             aria-disabled={busy}
           >
-            <span className="btn__label">{busy ? 'Sending…' : content.submitLabel}</span>
+            <span className="btn__label">
+              {busy ? 'Sending…' : speaking ? content.speaker.submitLabel : content.submitLabel}
+            </span>
             <span className="btn__chip" aria-hidden="true">
               {busy ? <span className="fm-spinner" /> : <ArrowIcon />}
             </span>

@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { siteConfig } from '@/config/site';
 import { inquiryRequestSchema, type InquiryResponse } from '@/features/partners/schema';
+import { getPartnerDeckUrl } from '@/services/partners/config';
 import { deliverInquiry } from '@/services/partners/inquiry';
 
 /**
@@ -59,7 +60,10 @@ export async function POST(request: NextRequest) {
     pageUrl: new URL('/partners', siteConfig.url).toString(),
   });
 
-  if (result === 'delivered') return reply({ ok: true }, 200);
+  if (result === 'delivered') {
+    const deckUrl = parsed.data.wantsDeck ? getPartnerDeckUrl() : null;
+    return reply({ ok: true, ...(deckUrl ? { deckUrl } : {}) }, 200);
+  }
   if (result === 'unavailable') return reply({ ok: false, error: 'unavailable' }, 503);
   return reply({ ok: false, error: 'failed' }, 502);
 }

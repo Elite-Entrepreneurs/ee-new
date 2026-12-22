@@ -25,11 +25,12 @@ import {
   type InquiryResponse,
 } from '@/features/partners/schema';
 import { cn } from '@/lib/utils';
+import { track } from '@/lib/analytics/track';
 import type { InquiryContent, Link } from '@/services/content';
 
 const ENDPOINT = '/api/partner-inquiry';
 
-type Status = { kind: 'idle' } | { kind: 'error'; message: string } | { kind: 'sent' };
+type Status = { kind: 'idle' } | { kind: 'error'; message: string } | { kind: 'sent'; deckUrl?: string };
 
 function Field({
   id,
@@ -163,12 +164,15 @@ export function InquiryForm({
   bookCall,
   contactEmail,
   accepting = true,
+  deckAvailable = false,
 }: {
   content: InquiryContent;
   bookCall: Link | null;
   contactEmail: string;
   /** False while no destination is configured: the email path is shown before the first field. */
   accepting?: boolean;
+  /** True once there is a partner deck to send. */
+  deckAvailable?: boolean;
 }) {
   const uid = useId();
   const id = (name: string) => `${uid}-${name}`;
@@ -182,6 +186,7 @@ export function InquiryForm({
     register,
     handleSubmit,
     watch,
+    setValue,
     formState: { errors, isSubmitting },
   } = useForm<InquiryInput>({
     resolver: standardSchemaResolver(inquirySchema),
@@ -196,12 +201,23 @@ export function InquiryForm({
       audience: [],
       goals: '',
       referrer: '',
+      wantsDeck: false,
     },
     mode: 'onTouched',
   });
 
   const outcomes = watch('outcomes');
   const outcomesFull = (outcomes?.length ?? 0) >= MAX_OUTCOMES;
+
+  // "Request the partner deck" links lead here with the deck box already ticked.
+  useEffect(() => {
+    if (!deckAvailable) return;
+    const onClick = (event: MouseEvent) => {
+      if ((event.target as Element | null)?.closest?.('[data-request-deck]')) setValue('wantsDeck', true);
+    };
+    document.addEventListener('click', onClick);
+    return () => document.removeEventListener('click', onClick);
+  }, [deckAvailable, setValue]);
 
   useEffect(() => {
     if (status.kind === 'sent') doneRef.current?.focus();
@@ -223,7 +239,8 @@ export function InquiryForm({
       });
       const data = (await response.json().catch(() => null)) as InquiryResponse | null;
       if (response.ok && data?.ok) {
-        setStatus({ kind: 'sent' });
+        track('partner_inquiry');
+        setStatus({ kind: 'sent', deckUrl: data.deckUrl });
         return;
       }
       const error = data && !data.ok ? data.error : 'failed';
@@ -254,6 +271,11 @@ export function InquiryForm({
         <p className="fm-done__title">
           <SlotText text={content.successMessage} />
         </p>
+        {status.deckUrl ? (
+          <div className="fm-done__next">
+            <ButtonLink link={{ label: 'Open the partner deck', href: status.deckUrl, external: true }} />
+          </div>
+        ) : null}
         {bookCall ? (
           <div className="fm-done__next">
             <p className="fm-done__text">Want to lock in a time now?</p>
@@ -457,6 +479,12 @@ export function InquiryForm({
             />
           </Field>
         </div>
+        {deckAvailable ? (
+          <label className="fm-span iv-consent">
+            <input type="checkbox" {...register('wantsDeck')} />
+            <span>Send me the partner deck.</span>
+          </label>
+        ) : null}
       </Group>
 
       {/* Honeypot: hidden from people and assistive tech; bots tend to fill every field. */}

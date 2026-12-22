@@ -1485,3 +1485,19 @@ html.has-motion .pt-facts:not(.in-view)::before {
   opacity: 0.45;
   cursor: not-allowed;
 }
+
+/* ─── Partner video ───────────────────────────────────────────────────────── */
+
+.pt-video__frame {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--r-lg);
+  background: var(--c-espresso);
+}
+
+.pt-video__frame > * {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}

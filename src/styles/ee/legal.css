@@ -1,0 +1,38 @@
+/* Privacy and terms: one readable column. */
+
+.lg {
+  display: grid;
+  gap: var(--space-xl);
+  max-width: 44rem;
+  padding-top: calc(var(--nav-h) + var(--space-3xl));
+  padding-bottom: var(--section-y);
+}
+
+.lg__draft {
+  padding: var(--space-md) var(--space-lg);
+  border: 1px solid var(--line-control);
+  border-radius: var(--r-md);
+  background: var(--white);
+}
+
+.lg__section {
+  display: grid;
+  gap: var(--space-sm);
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.lg__heading {
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.lg__list {
+  display: grid;
+  gap: var(--space-xs);
+  padding-left: 1.2em;
+  list-style: disc;
+}

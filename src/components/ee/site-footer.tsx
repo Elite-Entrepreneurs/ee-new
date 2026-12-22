@@ -55,6 +55,11 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
         <div className="footer__legal">
           <p>{footer.copyright}</p>
           <div className="footer__legal-links">
+            {footer.legal.map((link) => (
+              <a key={link.href} href={link.href} className="footer__link">
+                {link.label}
+              </a>
+            ))}
             <a href={footer.credit.href} target="_blank" rel="noopener noreferrer" className="footer__link">
               {footer.credit.label}
               <span className="sr-only"> (opens in a new tab)</span>

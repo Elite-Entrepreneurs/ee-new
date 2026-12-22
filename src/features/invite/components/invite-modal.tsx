@@ -3,6 +3,7 @@
 import { X } from 'lucide-react';
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { ICON_STROKE } from '@/components/ee/primitives';
+import type { InviteNextSteps } from '@/features/invite/components/invite-form';
 import type { InvitePageContent } from '@/services/content';
 
 // The form (react-hook-form, zod) loads the first time the popup opens, not with every page.
@@ -25,15 +26,18 @@ export function InviteModal({
   form,
   contactEmail,
   accepting,
+  next,
 }: {
   title: string;
   lead: string;
   form: InvitePageContent['form'];
   contactEmail: string;
   accepting: boolean;
+  next: InviteNextSteps;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [mounted, setMounted] = useState(false);
+  const [speaking, setSpeaking] = useState(false);
   const [sent, setSent] = useState(false);
   // Bumped after a successful request so the next time the popup opens it is a fresh form.
   const [session, setSession] = useState(0);
@@ -49,6 +53,7 @@ export function InviteModal({
       if (url.origin !== window.location.origin || url.pathname !== INVITE_PATH) return;
       if (window.location.pathname === INVITE_PATH) return;
       event.preventDefault();
+      setSpeaking(url.searchParams.get('for') === 'speaking');
       setMounted(true);
       if (!dialog.current?.open) dialog.current?.showModal();
     };
@@ -78,9 +83,9 @@ export function InviteModal({
       <header className="iv-modal__head">
         <div>
           <h2 id="iv-modal-title" className="iv-modal__title">
-            {title}
+            {speaking ? form.speaker.title : title}
           </h2>
-          <p className="iv-modal__lead">{lead}</p>
+          <p className="iv-modal__lead">{speaking ? form.speaker.lead : lead}</p>
         </div>
         <button type="button" className="iv-modal__close" onClick={close} aria-label="Close">
           <X size={18} aria-hidden="true" {...ICON_STROKE} />
@@ -95,6 +100,8 @@ export function InviteModal({
               content={form}
               contactEmail={contactEmail}
               accepting={accepting}
+              next={next}
+              speaking={speaking}
               stepped
               labelledBy="iv-modal-title"
               onSent={onSent}

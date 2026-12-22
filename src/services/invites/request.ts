@@ -148,6 +148,8 @@ function crmPayload(input: InviteInput, meta: InviteMeta) {
     heardFromKey: input.source ?? '',
     referredBy: input.referrer,
     partnerConsent: input.partnerConsent,
+    wantsToSpeak: input.speaking ?? false,
+    talkTopic: input.talk ?? '',
   };
 }
 
@@ -160,7 +162,14 @@ function slackPayload(input: InviteInput, meta: InviteMeta, failed: string[]) {
     value ? [{ type: 'section', text: { type: 'mrkdwn', text: `*${label}*\n${esc(value)}` } }] : [];
 
   const blocks: unknown[] = [
-    { type: 'header', text: { type: 'plain_text', text: 'New invite request', emoji: false } },
+    {
+      type: 'header',
+      text: {
+        type: 'plain_text',
+        text: input.speaking ? 'New speaker application' : 'New invite request',
+        emoji: false,
+      },
+    },
     {
       type: 'section',
       fields: [
@@ -185,6 +194,7 @@ function slackPayload(input: InviteInput, meta: InviteMeta, failed: string[]) {
         field('OK to share with partners', input.partnerConsent ? 'Yes' : 'No'),
       ],
     },
+    ...long('Wants to speak about', input.talk ?? ''),
     ...long('In their words', input.challenge),
     ...long('What they can offer', input.offer),
     {
@@ -199,5 +209,8 @@ function slackPayload(input: InviteInput, meta: InviteMeta, failed: string[]) {
       text: { type: 'mrkdwn', text: `:warning: *${where} sync failed.* Add this request to ${where} manually.` },
     });
   }
-  return { text: esc(`New invite request from ${input.name} (${input.company})`), blocks };
+  return {
+    text: esc(`New ${input.speaking ? 'speaker application' : 'invite request'} from ${input.name} (${input.company})`),
+    blocks,
+  };
 }

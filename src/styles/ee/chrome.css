@@ -395,7 +395,8 @@
 
 .footer__legal-links {
   display: flex;
-  gap: var(--space-lg);
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-lg);
 }
 
 .footer__top-icon {

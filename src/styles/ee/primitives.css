@@ -645,6 +645,12 @@
     border-radius: var(--r-lg);
   }
 
+  /* Stacked: keep the field's own height instead of letting it shrink. */
+  .nl__input {
+    flex: none;
+    width: 100%;
+  }
+
   .nl__submit {
     justify-content: center;
   }

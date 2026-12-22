@@ -13,10 +13,12 @@ export function PartnersHero({
   content,
   bookCall,
   inquiryHref,
+  deckAvailable,
 }: {
   content: PartnersHeroContent;
   bookCall: Link;
   inquiryHref: string;
+  deckAvailable: boolean;
 }) {
   return (
     <section className="pt-hero" aria-labelledby="pt-hero-title">
@@ -34,6 +36,11 @@ export function PartnersHero({
               <ButtonLink link={bookCall} />
               {bookCall.href !== inquiryHref ? (
                 <TextLink link={{ label: 'Send an inquiry', href: inquiryHref }} />
+              ) : null}
+              {deckAvailable ? (
+                <a className="tlink" href={inquiryHref} data-request-deck>
+                  Request the partner deck
+                </a>
               ) : null}
             </div>
           </div>

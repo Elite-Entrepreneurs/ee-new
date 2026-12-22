@@ -4,6 +4,7 @@ import { ArrowIcon, CheckIcon } from '@/components/ee/primitives';
 import { standardSchemaResolver } from '@hookform/resolvers/standard-schema';
 import { useEffect, useId, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
+import { track } from '@/lib/analytics/track';
 import type { PodcastNotifyContent } from '@/services/content';
 import { notifySchema, type NotifyInput, type NotifyResponse } from '../schema';
 
@@ -56,6 +57,7 @@ export function NotifyForm({ copy }: { copy: PodcastNotifyContent }) {
       });
       const data = (await response.json().catch(() => null)) as NotifyResponse | null;
       if (response.ok && data?.ok) {
+        track('podcast_notify');
         setStatus({ kind: 'sent' });
         return;
       }

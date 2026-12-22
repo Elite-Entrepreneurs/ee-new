@@ -33,7 +33,6 @@ test.describe('podcast page', () => {
 
   test('the hero button reaches the sign-up', async ({ page }) => {
     await page.goto('/podcast');
-    // Podcast is hidden from the menu until launch (static-content.ts), so no current-page link.
     await page.locator('.pc-hero').getByRole('link', { name: 'Keep me posted' }).click();
     await expect(page.locator('#stay-tuned')).toBeInViewport();
   });
@@ -45,8 +44,8 @@ test.describe('podcast page', () => {
       .getByRole('link')
       .evaluateAll((links) => links.map((a) => a.getAttribute('href')));
     expect(hrefs).toEqual([
-      'https://luma.com/eliteentrepreneur',
-      'https://www.instagram.com/lifeofsplash/',
+      'https://luma.com/eetoronto',
+      'https://www.instagram.com/eliteentrepreneurs.ca/',
       'https://www.linkedin.com/in/parikchhit-basnet/',
     ]);
   });

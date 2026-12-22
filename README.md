@@ -11,9 +11,12 @@ React 19 Server Components, strict TypeScript, GSAP (ScrollTrigger + SplitText) 
 >   full-resolution photography (see _Content & assets_).
 > - **Upcoming guests** — the five portraits come from the speaker roster, not a confirmed lineup.
 >   Replace them in `guests.guests` (`static-content.ts`) when the next edition's guests are public.
-> - **Newsletter** — the form validates but is not connected to an email provider yet.
+> - **Newsletter** — refuses sign-ups (HTTP 503) until `BEEHIIV_API_KEY` and `BEEHIIV_PUBLICATION_ID` are set.
+> - **Privacy and terms** — drafts. Approve the text in `src/features/legal/content.ts`, then set
+>   `LEGAL_IS_DRAFT` to `false` (this also lets them be indexed and adds them to the sitemap).
 > - **Partners inquiry** — refuses submissions (HTTP 503, with an email fallback on the page) until
->   `PARTNER_CRM_WEBHOOK_URL` and/or `SLACK_PARTNER_WEBHOOK_URL` are set. Set
+>   Notion (`NOTION_TOKEN` + `NOTION_PARTNER_DATABASE_ID`), `PARTNER_CRM_WEBHOOK_URL` and/or
+>   `SLACK_PARTNER_WEBHOOK_URL` are set. Set
 >   `NEXT_PUBLIC_PARTNER_BOOKING_URL` so "Book a call" opens the scheduler instead of the form, and
 >   replace `[X]` in `partnersPage.inquiry.successMessage` with the confirmed response time.
 > - **Invite requests** — `/invite` (the "Request an Invite" buttons) refuses requests (HTTP 503,
@@ -39,21 +42,32 @@ npm run verify               # everything above, in order
 
 Environment (see `src/config/site.ts`, validated with Zod at startup):
 
-| Variable                          | Default                 | Purpose                                                                                                                |
-| --------------------------------- | ----------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL`            | `http://localhost:3000` | Canonical URLs, sitemap, Open Graph                                                                                    |
-| `SITE_INDEXABLE`                  | `false`                 | `true` allows indexing (robots + meta robots)                                                                          |
-| `NEXT_PUBLIC_PARTNER_BOOKING_URL` | unset                   | Scheduler behind every "Book a call" on `/partners` (build time). Unset: buttons go to the inquiry form                |
-| `PARTNER_CRM_WEBHOOK_URL`         | unset                   | Server only. Receives each partnership inquiry as flat JSON (HubSpot/GoHighLevel workflow webhook, Zapier, Make, n8n…) |
-| `PARTNER_CRM_WEBHOOK_TOKEN`       | unset                   | Server only, optional. Sent as `Authorization: Bearer <token>` to the CRM webhook                                      |
-| `SLACK_PARTNER_WEBHOOK_URL`       | unset                   | Server only. Slack incoming webhook notified of each inquiry                                                           |
-| `INVITE_CRM_WEBHOOK_URL`          | unset                   | Server only. Receives each invite request as flat JSON (HubSpot/GoHighLevel workflow webhook, Zapier, Make, n8n…)      |
-| `INVITE_CRM_WEBHOOK_TOKEN`        | unset                   | Server only, optional. Sent as `Authorization: Bearer <token>` to the invite webhook                                   |
-| `SLACK_INVITE_WEBHOOK_URL`        | unset                   | Server only. Slack incoming webhook notified of each invite request                                                    |
-| `NOTION_TOKEN`                    | unset                   | Server only. Notion connection API token (`ntn_…`), shared by every form that saves to Notion                          |
-| `NOTION_INVITE_DATABASE_ID`       | unset                   | Server only. The "Invite requests" Notion database (id or full URL). Each request becomes a row                        |
-| `PODCAST_NOTIFY_WEBHOOK_URL`      | unset                   | Server only. Receives each podcast launch-list sign-up as flat JSON (email tool automation, CRM webhook, Zapier…)      |
-| `PODCAST_NOTIFY_WEBHOOK_TOKEN`    | unset                   | Server only, optional. Sent as `Authorization: Bearer <token>` to the podcast webhook                                  |
+| Variable                          | Default                 | Purpose                                                                                                                  |
+| --------------------------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `NEXT_PUBLIC_SITE_URL`            | `http://localhost:3000` | Canonical URLs, sitemap, Open Graph                                                                                      |
+| `SITE_INDEXABLE`                  | `false`                 | `true` allows indexing (robots + meta robots)                                                                            |
+| `NEXT_PUBLIC_PARTNER_BOOKING_URL` | unset                   | Scheduler behind every "Book a call" on `/partners` (build time). Unset: buttons go to the inquiry form                  |
+| `PARTNER_CRM_WEBHOOK_URL`         | unset                   | Server only. Receives each partnership inquiry as flat JSON (HubSpot/GoHighLevel workflow webhook, Zapier, Make, n8n…)   |
+| `PARTNER_CRM_WEBHOOK_TOKEN`       | unset                   | Server only, optional. Sent as `Authorization: Bearer <token>` to the CRM webhook                                        |
+| `SLACK_PARTNER_WEBHOOK_URL`       | unset                   | Server only. Slack incoming webhook notified of each inquiry                                                             |
+| `INVITE_CRM_WEBHOOK_URL`          | unset                   | Server only. Receives each invite request as flat JSON (HubSpot/GoHighLevel workflow webhook, Zapier, Make, n8n…)        |
+| `INVITE_CRM_WEBHOOK_TOKEN`        | unset                   | Server only, optional. Sent as `Authorization: Bearer <token>` to the invite webhook                                     |
+| `SLACK_INVITE_WEBHOOK_URL`        | unset                   | Server only. Slack incoming webhook notified of each invite request                                                      |
+| `NOTION_TOKEN`                    | unset                   | Server only. Notion connection API token (`ntn_…`), shared by every form that saves to Notion                            |
+| `NOTION_INVITE_DATABASE_ID`       | unset                   | Server only. The "Invite requests" Notion database (id or full URL). Each request becomes a row                          |
+| `PODCAST_NOTIFY_WEBHOOK_URL`      | unset                   | Server only. Receives each podcast launch-list sign-up as flat JSON (email tool automation, CRM webhook, Zapier…)        |
+| `PODCAST_NOTIFY_WEBHOOK_TOKEN`    | unset                   | Server only, optional. Sent as `Authorization: Bearer <token>` to the podcast webhook                                    |
+| `NOTION_PARTNER_DATABASE_ID`      | unset                   | Server only. The "Partner inquiries" Notion database (id or full URL), shared with the same connection                   |
+| `PARTNER_DECK_URL`                | unset                   | Server only (read at build and per request). Deck link, given to people who ask for it in the inquiry form               |
+| `NEXT_PUBLIC_PARTNER_VSL_URL`     | unset                   | Partner video on `/partners`: YouTube, Vimeo, Loom or .mp4 link (build time)                                             |
+| `BEEHIIV_API_KEY`                 | unset                   | Server only. Beehiiv API key with `subscriptions:write`                                                                  |
+| `BEEHIIV_PUBLICATION_ID`          | unset                   | Server only. Beehiiv publication (`pub_…`) that receives sign-ups                                                        |
+| `NEXT_PUBLIC_WHATSAPP_GROUP_URL`  | unset                   | WhatsApp invite link shown after an invite request (build time)                                                          |
+| `NEXT_PUBLIC_META_PIXEL_ID`       | unset                   | Meta pixel id (build time)                                                                                               |
+| `NEXT_PUBLIC_X_PIXEL_ID`          | unset                   | X pixel id (build time)                                                                                                  |
+| `NEXT_PUBLIC_X_EVENT_*`           | unset                   | X event ids (`tw-…`), one each: `PARTNER_INQUIRY`, `INVITE_REQUEST`, `NEWSLETTER_SIGNUP`, `PODCAST_NOTIFY`, `LUMA_CLICK` |
+| `NEXT_PUBLIC_GA_MEASUREMENT_ID`   | unset                   | GA4 measurement id, `G-…` (build time)                                                                                   |
+| `NEXT_PUBLIC_VERCEL_ANALYTICS`    | unset                   | `true` once Web Analytics is enabled in the Vercel project (build time)                                                  |
 
 ## Architecture
 

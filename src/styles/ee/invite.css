@@ -357,3 +357,8 @@ html:has(.iv-modal[open]) {
     transition: none;
   }
 }
+
+/* Newsletter step after a request is sent. */
+.iv-next .nl {
+  width: 100%;
+}

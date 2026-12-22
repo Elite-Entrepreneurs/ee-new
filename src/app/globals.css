@@ -21,4 +21,5 @@
 @import '../styles/ee/events.css' layer(ee);
 @import '../styles/ee/podcast.css' layer(ee);
 @import '../styles/ee/invite.css' layer(ee);
+@import '../styles/ee/legal.css' layer(ee);
 @import '../styles/ee/motion.css' layer(ee);

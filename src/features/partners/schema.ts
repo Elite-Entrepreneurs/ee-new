@@ -155,6 +155,8 @@ export const inquirySchema = z.object({
   goals: optionalText('This answer', 4000),
   source: z.enum(SOURCE_OPTIONS, { error: 'Let us know how you found us.' }),
   referrer: optionalText('This answer', 160),
+  /** Only offered while a deck is configured (PARTNER_DECK_URL). */
+  wantsDeck: z.optional(z.boolean()),
 });
 
 export type InquiryInput = z.infer<typeof inquirySchema>;
@@ -171,4 +173,5 @@ export type InquiryRequest = z.infer<typeof inquiryRequestSchema>;
 
 /** Response body of POST /api/partner-inquiry. */
 export type InquiryResponse =
-  { ok: true } | { ok: false; error: 'invalid' | 'rate_limited' | 'unavailable' | 'failed' };
+  | { ok: true; /** Present when the deck was requested and exists. */ deckUrl?: string }
+  | { ok: false; error: 'invalid' | 'rate_limited' | 'unavailable' | 'failed' };

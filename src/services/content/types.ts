@@ -56,6 +56,8 @@ export interface ContactInfo {
 export interface FooterContent {
   description: string;
   columns: { title: string; links: Link[] }[];
+  /** Privacy and terms, in the bottom row. */
+  legal: Link[];
   copyright: string;
   credit: Link;
 }
@@ -64,7 +66,11 @@ export interface NewsletterCopy {
   placeholder: string;
   submitLabel: string;
   successMessage: string;
+  /** Shown instead when Beehiiv asks the subscriber to confirm by email. */
+  confirmMessage: string;
   errorMessage: string;
+  /** Shown while no newsletter provider is connected. */
+  unavailableMessage: string;
   invalidEmailMessage: string;
 }
 
@@ -606,6 +612,17 @@ export interface InvitePageContent {
     successText: string;
     errorMessage: string;
     unavailableMessage: string;
+    /** Replaces the matching texts when the form is opened from "Apply to speak". */
+    speaker: {
+      title: string;
+      lead: string;
+      question: string;
+      submitLabel: string;
+      successTitle: string;
+      successText: string;
+    };
+    /** Offered after a request is sent. */
+    next: { newsletterTitle: string; whatsappLabel: string };
   };
 }
 

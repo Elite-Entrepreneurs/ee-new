@@ -6,6 +6,7 @@ import { InviteForm } from '@/features/invite/components/invite-form';
 import { PageMotion } from '@/lib/motion/page-motion';
 import { SmoothScroll } from '@/lib/motion/smooth-scroll';
 import { buildPageMetadata } from '@/lib/seo/metadata';
+import { getInviteNextSteps } from '@/services/invites/next-steps';
 import { getInviteIntegrations } from '@/services/invites/config';
 import { settingsForSubpage } from '@/lib/site-links';
 import { getInvitePage, getSiteSettings } from '@/services/content';
@@ -62,6 +63,7 @@ export default async function InvitePage() {
                 stepped
                 contactEmail={settings.contact.email}
                 accepting={Boolean(integrations.notion || integrations.crm || integrations.slack)}
+                next={getInviteNextSteps(settings.newsletter)}
               />
             </div>
           </div>

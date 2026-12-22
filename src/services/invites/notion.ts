@@ -65,6 +65,8 @@ export const INVITE_COLUMNS: NotionSchema = {
   'Heard about us': { type: 'select', options: optionsFrom(SOURCE_LABELS, 'gray') },
   'Referred by': { type: 'rich_text' },
   'Partner consent': { type: 'checkbox' },
+  'Wants to speak': { type: 'checkbox' },
+  'Talk topic': { type: 'rich_text' },
 
   // Bookkeeping
   'Submission ID': { type: 'rich_text' },
@@ -104,6 +106,8 @@ export function inviteRow(input: InviteInput, meta: InviteMeta): NotionRow {
     'Heard about us': cell.select(input.source ? SOURCE_LABELS[input.source] : null),
     'Referred by': cell.text(input.referrer),
     'Partner consent': cell.checkbox(input.partnerConsent),
+    'Wants to speak': cell.checkbox(input.speaking ?? false),
+    'Talk topic': cell.text(input.talk),
 
     'Submission ID': cell.text(meta.submissionId),
   };

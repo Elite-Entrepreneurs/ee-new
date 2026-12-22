@@ -200,6 +200,10 @@ export const inviteSchema = z.object({
   source: z.nullish(z.enum(SOURCE_OPTIONS)),
   referrer: optionalText('This answer', 160),
   partnerConsent: z.boolean(),
+
+  // "Apply to speak" uses this form with one extra question.
+  speaking: z.optional(z.boolean()),
+  talk: z.optional(optionalText('This answer', 2000)),
 });
 
 export type InviteInput = z.infer<typeof inviteSchema>;

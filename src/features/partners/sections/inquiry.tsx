@@ -11,12 +11,14 @@ export function PartnersInquiry({
   bookCall,
   contactEmail,
   accepting,
+  deckAvailable,
 }: {
   content: InquiryContent;
   /** The external booking link, or null when none is configured. */
   bookCall: Link | null;
   contactEmail: string;
   accepting: boolean;
+  deckAvailable: boolean;
 }) {
   return (
     <section id="inquiry" className="section pt-inq" aria-labelledby="pt-inq-title" tabIndex={-1}>
@@ -46,7 +48,13 @@ export function PartnersInquiry({
           </div>
 
           <div className="pt-inq__panel" data-reveal="fade">
-            <InquiryForm content={content} bookCall={bookCall} contactEmail={contactEmail} accepting={accepting} />
+            <InquiryForm
+              content={content}
+              bookCall={bookCall}
+              contactEmail={contactEmail}
+              accepting={accepting}
+              deckAvailable={deckAvailable}
+            />
           </div>
         </div>
       </div>
