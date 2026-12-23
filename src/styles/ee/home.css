@@ -161,7 +161,7 @@
   padding: var(--space-lg);
   border-radius: var(--r-sm);
   background: var(--white);
-  box-shadow: 0 18px 36px -22px rgba(48, 40, 32, 0.5);
+  box-shadow: 0 18px 36px -22px rgba(38, 22, 21, 0.5);
   color: var(--ink);
   text-decoration: none;
   pointer-events: auto;
@@ -612,7 +612,7 @@
   min-height: 34px;
   padding: 0 14px;
   border-radius: 999px;
-  background: rgba(48, 40, 32, 0.07);
+  background: rgba(38, 22, 21, 0.07);
   color: var(--ink-soft);
   max-width: 100%;
   font-size: var(--fs-small);
@@ -811,7 +811,7 @@
   inset: 0;
   display: grid;
   place-items: center;
-  background: linear-gradient(rgba(48, 40, 32, 0.08), rgba(48, 40, 32, 0.5));
+  background: linear-gradient(rgba(38, 22, 21, 0.08), rgba(38, 22, 21, 0.5));
   color: var(--ink);
 }
 
@@ -1492,8 +1492,8 @@
 /* The formats on one dark band: a small label, then ruled rows. The first stands open. */
 .hm-eco {
   --ink: var(--c-ivory);
-  --muted: rgba(245, 240, 232, 0.78);
-  --line: rgba(245, 240, 232, 0.24);
+  --muted: rgba(247, 240, 223, 0.78);
+  --line: rgba(247, 240, 223, 0.24);
   --accent-ink: var(--c-beige);
   background: var(--c-deep);
   color: var(--c-ivory);
@@ -1822,7 +1822,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(to top, rgba(48, 40, 32, 0.86), rgba(48, 40, 32, 0.6) 40%, rgba(48, 40, 32, 0.16) 75%);
+  background: linear-gradient(to top, rgba(38, 22, 21, 0.86), rgba(38, 22, 21, 0.6) 40%, rgba(38, 22, 21, 0.16) 75%);
 }
 
 /* Static (not absolute) so the link's click area is the whole tile, not just this block. */
@@ -2011,7 +2011,7 @@
   padding: 12px;
   border-radius: 4px;
   background: var(--white);
-  box-shadow: 0 18px 36px -24px rgba(48, 40, 32, 0.45);
+  box-shadow: 0 18px 36px -24px rgba(38, 22, 21, 0.45);
 }
 
 .hm-print__frame {
@@ -2152,7 +2152,7 @@
   .hm-prints__bar {
     display: block;
     height: 2px;
-    background: rgba(48, 40, 32, 0.16);
+    background: rgba(38, 22, 21, 0.16);
     transform-origin: left;
   }
 

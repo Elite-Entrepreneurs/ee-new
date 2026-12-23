@@ -553,7 +553,7 @@
 
 .nl__field:focus-within {
   border-color: var(--accent);
-  box-shadow: 0 0 0 4px rgba(139, 99, 72, 0.12);
+  box-shadow: 0 0 0 4px rgba(73, 44, 42, 0.12);
 }
 
 .nl__input {

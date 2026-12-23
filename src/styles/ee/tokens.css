@@ -2,58 +2,56 @@
  * Elite design tokens: a light, warm, editorial system.
  *
  * ── Colour ────────────────────────────────────────────────────────────────────
- * Brand palette ("warm neutral + brown"), with accent brown as the primary colour:
+ * From the EE Brand Guidelines (v1.0, "Brand Color"):
  *
- *   #FDFCFA warm white     page background
- *   #F6F3EE soft ivory     alternate section band
- *   #ECE5DB soft beige     accent panels and highlights
- *   #B89A7A muted taupe    decorative only (strong hairlines, outlines); never small text
- *   #8B6348 accent brown   PRIMARY: buttons, links, accents, numbers
- *   #594233 deep brown     secondary text, primary hover, accent text on beige
- *   #302820 dark espresso  main text
- *   #A07D45 gold           decorative accents and large display numerals only (3.4:1 on ivory)
- *   #C9A86F light gold     accents on espresso
+ *   #492C2A maroon brown   PRIMARY: buttons, links, accents and the dark bands
+ *                          (the guide's own label for it reads "Cardin Green")
+ *   #F7F0DF Paperwhite     alternate section band
+ *   #FFFFFF White          cards, inputs, text on maroon
+ *   #000000 Black          used softened (#231F1E) for text, as the guide's pages do
  *
- * Contrast (WCAG AA, small text): espresso, deep brown and --muted pass on every surface.
- * Accent brown passes on ivory and the lighter surfaces (4.6:1) but not on beige (3.7:1),
- * so beige areas re-point --accent-ink to deep brown (see .on-beige below).
+ * Seen throughout the guide but not named there, so matched by eye:
+ *   #FBF9F4 page ground, #EFE7D3 deeper paperwhite (near the swatch foot), #C8965A tan (logo
+ *   diamonds and rules). Tan is decorative only on light surfaces: too pale for small text.
+ *
+ * Everything else below is a tint or shade of these.
  */
 :root {
   /* Palette */
-  --c-ivory: #fdfcfa;
-  --c-beige: #ece5db;
-  --c-taupe: #b89a7a;
-  --c-brown: #8b6348;
-  --c-deep: #594233;
-  --c-espresso: #302820;
-  --c-gold: #a07d45;
-  --c-gold-light: #c9a86f;
+  --c-ivory: #fbf9f4;
+  --c-beige: #efe7d3;
+  --c-taupe: #d0ac82;
+  --c-brown: #492c2a;
+  --c-deep: #492c2a;
+  --c-espresso: #492c2a;
+  --c-gold: #c8965a;
+  --c-gold-light: #e0bd92;
 
   /* Surfaces */
   --bg: var(--c-ivory);
   --white: #ffffff; /* raised surface: cards, pills, inputs */
-  --ivory: #f6f3ee; /* alternate section */
-  --stone: #efeae2; /* image placeholders, subtle hover */
-  --mist: #faf8f5;
-  --on-dark: #ffffff; /* text on brown/espresso and over photos */
+  --ivory: #f7f0df; /* alternate section */
+  --stone: #efe8d6; /* image placeholders, subtle hover */
+  --mist: #fdfcf9;
+  --on-dark: #ffffff; /* text on maroon and over photos */
 
   /* Ink */
-  --ink: var(--c-espresso);
-  --ink-soft: var(--c-deep);
-  --muted: #65564a;
-  --line: #e4ded5;
-  --line-soft: #eeeae3;
+  --ink: #231f1e; /* brand black, softened */
+  --ink-soft: #5a4240;
+  --muted: #6b5754;
+  --line: #e8dfcd;
+  --line-soft: #f0e9da;
   --line-strong: var(--c-taupe);
   --c-error: #9b2c1f; /* error borders, marks and text on light surfaces */
   --c-error-ink: #7c2318; /* error text inside the tinted alert */
-  --line-control: #9a7d60; /* form control edges: 3:1 or better on ivory and raised */
+  --line-control: #94776b; /* form control edges: 3:1 or better on ivory and raised */
 
-  /* Accent: brown */
+  /* Accent: maroon brown */
   --accent: var(--c-brown);
-  --accent-hover: var(--c-deep);
+  --accent-hover: #65433f; /* lighter: the primary is already dark */
   --accent-ink: var(--c-brown); /* accent text on light surfaces */
   --accent-soft: var(--c-beige);
-  --accent-wash: #f3eee7;
+  --accent-wash: #f7f0df;
 
   /* Brand mark */
   --brand: var(--c-deep);
@@ -118,10 +116,10 @@
   --r-lg: 24px;
   --r-xl: 32px;
 
-  /* Elevation (used sparingly), tinted with espresso */
-  --shadow-sm: 0 1px 2px rgba(48, 40, 32, 0.06);
-  --shadow-md: 0 12px 32px -14px rgba(48, 40, 32, 0.22), 0 2px 6px rgba(48, 40, 32, 0.05);
-  --scrim: rgba(48, 40, 32, 0.62);
+  /* Elevation (used sparingly), tinted with maroon */
+  --shadow-sm: 0 1px 2px rgba(73, 44, 42, 0.06);
+  --shadow-md: 0 12px 32px -14px rgba(73, 44, 42, 0.22), 0 2px 6px rgba(73, 44, 42, 0.05);
+  --scrim: rgba(38, 22, 21, 0.62);
 
   /* Motion */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -134,7 +132,7 @@
   color-scheme: light;
 }
 
-/* Beige areas: accent text switches to deep brown to keep AA contrast. */
+/* Tinted areas may re-point the accent text; maroon passes AA on every light surface. */
 .on-beige {
   --accent-ink: var(--c-deep);
 }

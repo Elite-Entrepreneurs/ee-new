@@ -396,8 +396,7 @@ html.has-motion .pt-facts:not(.in-view)::before {
 
 .pt-get {
   --accent-ink: var(--c-deep);
-  background: var(--c-beige);
-  background: color-mix(in srgb, var(--c-beige) 55%, var(--ivory));
+  background: var(--ivory);
 }
 
 .pt-get__layout {
@@ -1174,7 +1173,7 @@ html.has-motion .pt-facts:not(.in-view)::before {
   outline: none;
   border-color: var(--accent);
   background: var(--white);
-  box-shadow: 0 0 0 4px rgba(139, 99, 72, 0.14);
+  box-shadow: 0 0 0 4px rgba(73, 44, 42, 0.14);
 }
 
 .fm-textarea {
@@ -1298,7 +1297,7 @@ html.has-motion .pt-facts:not(.in-view)::before {
 .fm-chip--check input:checked + span::before {
   border-color: var(--c-gold-light);
   background-color: var(--c-gold-light);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3.5 8.5 3 3 6-7' fill='none' stroke='%23302820' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3.5 8.5 3 3 6-7' fill='none' stroke='%23492c2a' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 
 .fm-chip input:focus-visible + span {

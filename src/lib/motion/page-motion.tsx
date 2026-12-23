@@ -77,7 +77,7 @@ export function PageMotion() {
         splits.push(split);
         gsap.fromTo(
           split.words,
-          { color: '#735c47' } /* warm brown at 4.5:1 or better: readable before the words fill in to ink */,
+          { color: '#75605c' } /* warm brown at 4.5:1 or better: readable before the words fill in to ink */,
           {
             color: (i, target: Element) => getComputedStyle(target.parentElement ?? el).color,
             ease: 'none',

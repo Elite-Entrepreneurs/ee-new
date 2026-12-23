@@ -2,20 +2,20 @@
 name: Elite Entrepreneurs
 description: Warm, editorial event site for a founder community. Relationships drive business.
 colors:
-  ivory: "#fdfcfa"
-  beige: "#ece5db"
-  taupe: "#b89a7a"
-  brown: "#8b6348"
-  deep-brown: "#594233"
-  espresso: "#302820"
-  gold: "#a07d45"
-  gold-light: "#c9a86f"
+  ivory: "#fbf9f4"
+  beige: "#efe7d3"
+  taupe: "#d0ac82"
+  brown: "#492c2a"
+  deep-brown: "#492c2a"
+  espresso: "#231f1e"
+  gold: "#c8965a"
+  gold-light: "#e0bd92"
   raised: "#ffffff"
-  ivory-band: "#f6f3ee"
-  stone: "#efeae2"
-  muted: "#65564a"
-  line: "#e4ded5"
-  accent-wash: "#f3eee7"
+  ivory-band: "#f7f0df"
+  stone: "#efe8d6"
+  muted: "#6b5754"
+  line: "#e8dfcd"
+  accent-wash: "#f7f0df"
 typography:
   display:
     fontFamily: "Inter Tight, Geist, ui-sans-serif, system-ui, sans-serif"
@@ -67,7 +67,7 @@ components:
     padding: "0 6px 0 24px"
     height: "50px"
   button-primary-hover:
-    backgroundColor: "{colors.deep-brown}"
+    backgroundColor: "#65433f"
   button-secondary:
     backgroundColor: "{colors.raised}"
     textColor: "{colors.espresso}"
@@ -109,20 +109,20 @@ The look is settled. Work on this site refines it (spacing, type, states, polish
 
 ## Colors
 
-A clean palette: warm white and soft ivory surfaces, one brown for actions, espresso for text. The homepage closes on one espresso band.
+From the EE Brand Guidelines (v1.0): maroon brown #492C2A, Paperwhite #F7F0DF, white and black, with the guide's tan as a decorative accent. The homepage closes on one maroon band.
 
 ### Primary
-- **Accent Brown** (brown): the one action color. Primary buttons, the eyebrow dot, focus rings and the closing phrase of hero headlines.
-- **Deep Brown** (deep-brown): hover for primary buttons, accent text on tinted bands where Accent Brown would fail AA.
+- **Accent Brown** (brown): the brand's maroon brown (#492C2A), the one action color and the dark bands. Primary buttons, the eyebrow dot, focus rings and the closing phrase of hero headlines.
+- **Deep Brown** (deep-brown): same maroon; kept as a separate role. Primary buttons lighten to #65433f on hover, because the maroon is already dark.
 
 ### Secondary
-- **Gold** (gold, gold-light): podcast waveforms only.
+- **Tan** (gold, gold-light): the guide's logo-diamond tan. Podcast details and icons on maroon only; never small text on light surfaces (2.5:1).
 
 ### Neutral
 - **Ivory** (ivory): the page ground.
 - **Raised** (raised): cards, panels, the nav pill and secondary buttons.
-- **Ivory Band** (ivory-band) and **Stone** (stone): alternate section bands and image placeholders.
-- **Espresso** (espresso): all primary text.
+- **Paperwhite** (ivory-band) and **Stone** (stone): alternate section bands and image placeholders.
+- **Espresso** (espresso): brand black, softened. All primary text.
 - **Muted** (muted): supporting copy and metadata (AA on every surface).
 - **Line** (line) and **Taupe** (taupe): hairlines; taupe for the stronger rule and tick marks.
 
@@ -177,7 +177,7 @@ Softly rounded photo frames (16 to 24px), pill buttons, tags and nav, round arro
 - Partner quote card: Raised, 16px radius, tighter padding (32 to 48px) than form panels so the quote leads. No card ever sits inside another card.
 
 ### Inputs / Fields
-- 52px tall, 10px radius, a `--line-control` border (#9a7d60, 3:1 or better on ivory and raised) on the ivory ground; focus turns the border Accent Brown, lifts to Raised, and adds a soft brown ring. Errors use a deep red border and message.
+- 52px tall, 10px radius, a `--line-control` border (#94776b, 3:1 or better on ivory and raised) on the ivory ground; focus turns the border Accent Brown, lifts to Raised, and adds a soft brown ring. Errors use a deep red border and message.
 
 ### Icons
 - Lucide only (`lucide-react`), through `ArrowIcon`, `CheckIcon` and `ICON_STROKE` in `src/components/ee/primitives.tsx`: 1.5px absolute stroke, sized to the text beside it. No emoji, no typed glyph arrows.

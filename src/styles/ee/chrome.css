@@ -44,7 +44,7 @@
 }
 
 .nav.is-scrolled .nav__bar::before {
-  box-shadow: 0 10px 30px -18px rgba(48, 40, 32, 0.3);
+  box-shadow: 0 10px 30px -18px rgba(38, 22, 21, 0.3);
 }
 
 .nav.is-open .nav__bar::before {

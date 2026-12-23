@@ -40,8 +40,8 @@ export function Waveform({
     let height = 0;
     let bars = 0;
     let texture: number[] = [];
-    let base = '#8b6348';
-    let accent = '#a07d45';
+    let base = '#492c2a';
+    let accent = '#c8965a';
 
     // Pointer state, in canvas-relative 0..1 units. `energy` rises while the pointer moves.
     const pointer = { x: 0.5, targetX: 0.5, energy: 0, inside: false };
