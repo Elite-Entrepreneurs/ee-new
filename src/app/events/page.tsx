@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { SiteFooter } from '@/components/ee/site-footer';
 import { SiteNav } from '@/components/ee/site-nav';
 import { EventsAfterFive } from '@/features/events/sections/after-five';
+import { EventsFaq } from '@/features/events/sections/faq';
 import { EventsFifteen } from '@/features/events/sections/fifteen';
 import { resolveNextUp } from '@/features/events/next-up';
 import { EventsHero } from '@/features/events/sections/hero';
@@ -44,6 +45,7 @@ export default async function EventsPage() {
         <EventsWorkshops content={page.workshops} next={next(page.workshops.next)} />
         <EventsAfterFive content={page.afterFive} next={next(page.afterFive.next)} />
         <Calendar id="calendar" content={page.calendar} events={events} />
+        <EventsFaq content={page.faq} />
       </main>
       <SiteFooter settings={settings} />
       <SmoothScroll />

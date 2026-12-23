@@ -231,6 +231,12 @@ const SPONSORS = {
 // ─── Site settings ───────────────────────────────────────────────────────────
 
 const siteSettings: SiteSettings = {
+  organization: {
+    description:
+      'Invite-only, in-person events for founders and operators in Toronto: dinners, mixers, workshops and a flagship summit.',
+    founder: { name: 'Parikchhit “Splash” Basnet', sameAs: [FOUNDER_LINKEDIN] },
+    sameAs: [EE_INSTAGRAM, LUMA],
+  },
   brand: {
     name: 'Elite Entrepreneurs',
     shortName: 'Elite',
@@ -1144,6 +1150,48 @@ const eventsPage: EventsPageContent = {
     calendarId: LINKS.lumaCalendarId,
     embedUrl: LINKS.lumaEmbed,
     link: { label: 'View on Luma', href: LUMA, external: true },
+  },
+
+  // DRAFT for Splash to approve. Every answer restates something already on the site.
+  faq: {
+    heading: 'Good to know.',
+    items: [
+      {
+        question: 'What is Elite Entrepreneurs?',
+        answer:
+          'Elite Entrepreneurs runs invite-only, in-person events for founders and operators in Toronto. We host small dinners, activities like padel, hands-on workshops, after-work mixers and a flagship summit.',
+      },
+      {
+        question: 'Who comes to the events?',
+        answer:
+          'E-commerce founders, agency owners, marketers and operators, SaaS and tech founders, investors and creators. We choose the guest list before we choose the venue.',
+      },
+      {
+        question: 'How do I get an invite?',
+        answer:
+          'Request an invite on this site. It takes about two minutes. Our team reads every request, and when there’s a room that fits, you hear from us.',
+      },
+      {
+        question: 'Why do you ask about revenue?',
+        answer: 'It helps us put you in the right room, with people at your stage. Your answer is kept private.',
+      },
+      {
+        question: 'Is this a networking event?',
+        answer:
+          'No. There are no name tags and no pitches from people you never see again. We bring the right people together, do something fun and leave room for real conversations.',
+      },
+      {
+        question: 'Where are the events, and what do they cost?',
+        answer:
+          'Our events are in Toronto. Each one is different, so the date, place and price are on its page on our Luma calendar.',
+      },
+      {
+        question: 'Can my brand partner with you?',
+        answer:
+          'Yes. Brands, agencies and tools partner with us to meet founders in person. Tell us what you’re after on the Partners page.',
+      },
+    ],
+    cta: { label: 'Request an invite', href: ROUTES.invite },
   },
 };
 

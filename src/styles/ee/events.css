@@ -620,7 +620,82 @@ html:not(.has-motion) .ev-seats li {
   background: var(--bg);
 }
 
+/* ─── 7. Good to know ─────────────────────────────────────────────────────── */
+
+.ev-faq {
+  background: var(--ivory);
+}
+
+.ev-faq__grid {
+  display: grid;
+  gap: var(--head-gap);
+}
+
+.ev-faq__head {
+  display: grid;
+  gap: var(--space-xl);
+  align-content: start;
+  justify-items: start;
+}
+
+.ev-faq__list {
+  border-top: 1px solid var(--line-strong);
+}
+
+.ev-faq__item {
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.ev-faq__q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  padding-block: var(--space-lg);
+  font-size: var(--fs-h3);
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  list-style: none;
+  cursor: pointer;
+}
+
+.ev-faq__q::-webkit-details-marker {
+  display: none;
+}
+
+.ev-faq__q h3 {
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+.ev-faq__icon {
+  flex: none;
+  transition: transform var(--t-fast) var(--ease);
+}
+
+.ev-faq__item[open] .ev-faq__icon {
+  transform: rotate(45deg);
+}
+
+.ev-faq__a {
+  max-width: 60ch;
+  padding-bottom: var(--space-lg);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+@media (min-width: 992px) {
+  .ev-faq__grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: var(--col-gap);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .ev-faq__icon,
   .ev-seats li,
   .ev-quests__idea {
     transition: none;

@@ -5,7 +5,7 @@ import './globals.css';
 import { siteConfig } from '@/config/site';
 import { InviteModal } from '@/features/invite/components/invite-modal';
 import { Analytics } from '@/lib/analytics/analytics';
-import { JsonLd } from '@/lib/seo/json-ld';
+import { JsonLd, ORGANIZATION_ID } from '@/lib/seo/json-ld';
 import { getInvitePage, getSiteSettings } from '@/services/content';
 import { getInviteNextSteps } from '@/services/invites/next-steps';
 
@@ -40,7 +40,7 @@ export const viewport: Viewport = {
 const HEAD_SCRIPT = `(function(w,d){var n=d.documentElement;n.classList.add('js');try{if(!w.matchMedia('(prefers-reduced-motion: reduce)').matches)n.classList.add('has-motion');}catch(e){}w.setTimeout(function(){if(!n.classList.contains('motion-ready'))n.classList.add('motion-fallback')},4000)})(window,document);`;
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
-  const [{ brand, newsletter }, invite] = await Promise.all([getSiteSettings(), getInvitePage()]);
+  const [{ brand, newsletter, organization }, invite] = await Promise.all([getSiteSettings(), getInvitePage()]);
   return (
     <html lang={siteConfig.language} className={fontVariables} suppressHydrationWarning>
       <head>
@@ -54,9 +54,19 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           data={{
             '@context': 'https://schema.org',
             '@type': 'Organization',
+            '@id': ORGANIZATION_ID,
             name: brand.name,
             url: siteConfig.url.toString(),
             logo: new URL(siteConfig.logo, siteConfig.url).toString(),
+            description: organization.description,
+            founder: { '@type': 'Person', name: organization.founder.name, sameAs: organization.founder.sameAs },
+            address: {
+              '@type': 'PostalAddress',
+              addressLocality: 'Toronto',
+              addressRegion: 'ON',
+              addressCountry: 'CA',
+            },
+            sameAs: organization.sameAs,
           }}
         />
         {children}

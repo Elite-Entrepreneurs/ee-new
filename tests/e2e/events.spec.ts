@@ -15,10 +15,21 @@ test.describe('events page', () => {
       'Learn it in a room, not from a thread.',
       'Close the laptop. Come have a drink.',
       'Coming up.',
+      'Good to know.',
     ];
     const positions = markers.map((marker) => html.indexOf(marker));
     positions.forEach((pos, i) => expect(pos, markers[i]).toBeGreaterThan(-1));
     expect([...positions].sort((a, b) => a - b)).toEqual(positions);
+  });
+
+  test('the FAQ given to search engines matches the page', async ({ page }) => {
+    await page.goto('/events');
+    const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
+    const faq = blocks.map((b) => JSON.parse(b)).find((b) => b['@type'] === 'FAQPage');
+    const asked = await page.locator('#faq h3').allTextContents();
+    expect(faq.mainEntity.map((q: { name: string }) => q.name)).toEqual(asked);
+    await page.locator('#faq summary').first().click();
+    await expect(page.locator('#faq .ev-faq__a').first()).toBeVisible();
   });
 
   test('hero button scrolls to the calendar', async ({ page }) => {

@@ -18,11 +18,15 @@ export interface UpcomingEvent {
   image: string;
   /** ISO start time. */
   startsAt: string;
+  /** ISO end time, when Luma gives one. */
+  endsAt: string | null;
   timeZone: string;
   /** Short, public place name, e.g. "Fashion District, Toronto". */
   place: string | null;
   /** Formatted price or range, "Free", or null when unknown. */
   price: string | null;
+  /** Lowest ticket price for structured data, or null when unknown. */
+  offer: { price: number; currency: string } | null;
   soldOut: boolean;
 }
 
@@ -38,6 +42,7 @@ interface LumaEntry {
     url: string;
     cover_url?: string;
     start_at: string;
+    end_at?: string | null;
     timezone: string;
     geo_address_info?: { sublocality?: string; city?: string; city_state?: string; short_address?: string } | null;
   };
@@ -63,6 +68,13 @@ function formatPrice(info: LumaEntry['ticket_info']): string | null {
   const low = money(info.price);
   if (info.max_price && info.max_price.cents > info.price.cents) return `${low} to ${money(info.max_price)}`;
   return low;
+}
+
+/** The currency of a free event is not published, so it is given in the calendar's own, CAD. */
+function lowestOffer(info: LumaEntry['ticket_info']): UpcomingEvent['offer'] {
+  if (info?.is_free) return { price: 0, currency: 'CAD' };
+  if (!info?.price) return null;
+  return { price: info.price.cents / 100, currency: info.price.currency.toUpperCase() };
 }
 
 function formatPlace(geo: LumaEntry['event']['geo_address_info']): string | null {
@@ -99,9 +111,11 @@ export async function getUpcomingEvents(calendarId: string, limit = 8): Promise<
           href: `https://luma.com/${event.url}`,
           image: event.cover_url,
           startsAt: event.start_at,
+          endsAt: event.end_at ?? null,
           timeZone: event.timezone,
           place: formatPlace(event.geo_address_info),
           price: formatPrice(entry.ticket_info),
+          offer: lowestOffer(entry.ticket_info),
           soldOut: Boolean(entry.ticket_info?.is_sold_out),
         },
       ];

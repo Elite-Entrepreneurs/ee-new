@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import { ArrowIcon, ButtonLink, SectionIndex, TextLink } from '@/components/ee/primitives';
+import { JsonLd, eventJsonLd } from '@/lib/seo/json-ld';
 import type { CalendarContent } from '@/services/content';
 import type { UpcomingEvent } from '@/services/events/luma';
 
@@ -101,6 +102,7 @@ export function Calendar({
 }) {
   return (
     <section id={id} className="section hm-cal" aria-labelledby="cal-title" tabIndex={-1}>
+      {events.length > 0 ? <JsonLd data={events.map(eventJsonLd)} /> : null}
       <div className="wrap">
         <SectionIndex index={content.index} />
 

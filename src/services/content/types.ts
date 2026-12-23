@@ -75,6 +75,13 @@ export interface NewsletterCopy {
 }
 
 export interface SiteSettings {
+  /** Facts about the organization for search engines and AI assistants (structured data). */
+  organization: {
+    description: string;
+    founder: { name: string; sameAs: string[] };
+    /** EE's own public profiles. */
+    sameAs: string[];
+  };
   brand: Brand;
   navigation: Navigation;
   contact: ContactInfo;
@@ -600,6 +607,19 @@ export interface EventsPageContent {
   workshops: EventsWorkshopsContent;
   afterFive: EventsAfterFiveContent;
   calendar: CalendarContent;
+  faq: FaqContent;
+}
+
+export interface FaqItem {
+  question: string;
+  /** Plain text: shown on the page and given to search engines as is. */
+  answer: string;
+}
+
+export interface FaqContent {
+  heading: string;
+  items: FaqItem[];
+  cta: Link;
 }
 
 // ─── Invite page ──────────────────────────────────────────────────────────────
