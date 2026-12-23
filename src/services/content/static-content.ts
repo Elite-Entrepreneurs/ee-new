@@ -1236,7 +1236,7 @@ const fifteenPage: FifteenPageContent = {
   },
 
   night: {
-    heading: 'One table. One\u00a0long\u00a0dinner.',
+    heading: 'One long dinner.',
     text: 'Good food and a room of people worth knowing. With fifteen seats, you can talk to everyone at the table.',
     points: [
       { title: 'No panels.', text: 'There’s no stage and no speaker. The conversation is the evening.' },
