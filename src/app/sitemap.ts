@@ -3,7 +3,7 @@ import { siteConfig } from '@/config/site';
 import { LEGAL_IS_DRAFT } from '@/features/legal/content';
 
 /** Routes served by this app. Add entries here as pages are migrated. */
-const ROUTES = ['/', '/events', '/partners', '/about', '/podcast', '/invite'] as const;
+const ROUTES = ['/', '/events', '/events/the-fifteen', '/partners', '/about', '/podcast', '/invite'] as const;
 
 /** Listed once their text is approved; until then they are drafts and noindex. */
 const LEGAL_ROUTES = LEGAL_IS_DRAFT ? [] : ['/privacy', '/terms'];

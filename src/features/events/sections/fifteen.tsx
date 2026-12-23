@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import { ButtonLink, Photo } from '@/components/ee/primitives';
+import { ButtonLink, Photo, TextLink } from '@/components/ee/primitives';
 import type { EventsFifteenContent } from '@/services/content';
 
 /**
@@ -32,6 +32,9 @@ export function EventsFifteen({ content }: { content: EventsFifteenContent }) {
             </p>
             <p className="ev-fifteen__text" data-reveal="fade">
               {content.text}
+            </p>
+            <p className="ev-fifteen__more" data-reveal="fade">
+              <TextLink link={content.more} />
             </p>
             <div className="ev-fifteen__foot" data-reveal="fade">
               <p className="ev-fifteen__detail">{content.detail}</p>

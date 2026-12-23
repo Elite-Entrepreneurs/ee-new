@@ -694,6 +694,91 @@ html:not(.has-motion) .ev-seats li {
   }
 }
 
+/* ─── 8. The Fifteen's own page ───────────────────────────────────────────── */
+
+.ev-fifteen__more {
+  margin-top: var(--space-lg);
+}
+
+.fif-hero__grid {
+  display: grid;
+  gap: var(--space-2xl);
+  margin-top: clamp(2rem, 1rem + 3vw, 4rem);
+}
+
+.fif-hero__photo {
+  aspect-ratio: 3 / 2;
+}
+
+.fif-hero__side .ev-seats {
+  margin-bottom: var(--space-lg);
+}
+
+.fif-facts {
+  border-top: 1px solid var(--ink);
+}
+
+.fif-facts__row {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: var(--space-md);
+  padding-block: var(--space-md);
+  border-bottom: 1px solid var(--line);
+  font-size: var(--fs-body);
+  line-height: 1.45;
+}
+
+.fif-facts dt {
+  color: var(--muted);
+}
+
+.fif-facts dd {
+  margin: 0;
+  font-weight: 500;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.fif-hero__ticket {
+  margin-top: var(--space-xl);
+}
+
+.fif-seat__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-xl);
+  margin-bottom: var(--head-gap);
+}
+
+.fif-seat__steps {
+  display: grid;
+  gap: var(--space-xl);
+}
+
+.fif-seat__step {
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--line-strong);
+}
+
+@media (min-width: 992px) {
+  .fif-hero__head {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+
+  .fif-hero__grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: var(--col-gap);
+    align-items: end;
+  }
+
+  .fif-seat__steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--space-2xl);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ev-faq__icon,
   .ev-seats li,

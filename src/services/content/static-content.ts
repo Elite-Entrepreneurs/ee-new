@@ -27,6 +27,7 @@ import type { ContentProvider } from './provider';
 import type {
   AboutPageContent,
   EventsPageContent,
+  FifteenPageContent,
   HomePageContent,
   ImageAsset,
   InvitePageContent,
@@ -60,6 +61,7 @@ const FOUNDER_LINKEDIN = 'https://www.linkedin.com/in/parikchhit-basnet/';
 /** Pages from the brief. */
 const ROUTES = {
   events: '/events',
+  fifteen: '/events/the-fifteen',
   partners: '/partners',
   about: '/about',
   podcast: '/podcast',
@@ -391,7 +393,7 @@ const homePage: HomePageContent = {
       {
         name: 'The Fifteen',
         text: 'Fifteen people, one table, one long dinner. By application.',
-        href: `${ROUTES.events}#the-fifteen`,
+        href: ROUTES.fifteen,
         image: stock(
           'dinner-table',
           'A long candlelit dinner table set for the guests of an Elite Entrepreneurs Fifteen',
@@ -449,7 +451,7 @@ const homePage: HomePageContent = {
       {
         name: 'The Fifteen',
         text: 'One table, fifteen people, one long dinner. Once a month, by application.',
-        href: `${ROUTES.events}#the-fifteen`,
+        href: ROUTES.fifteen,
         image: stock(
           'dinner-table',
           'A long candlelit dinner table set for the guests of an Elite Entrepreneurs Fifteen',
@@ -1040,6 +1042,11 @@ const aboutPage: AboutPageContent = {
 // Copy follows the Events brief word for word. The hero strip mixes Elite's own summit photos
 // with the dinner stand-ins already used on the homepage.
 
+/** Until The Fifteen has its own application form, the button leads to the invite request. */
+const FIFTEEN_CTA = siteConfig.fifteenApplyUrl
+  ? { label: 'Apply', href: siteConfig.fifteenApplyUrl, external: true }
+  : { label: 'Request an invite', href: ROUTES.invite };
+
 const eventsPage: EventsPageContent = {
   seo: {
     title: 'Events | Elite Entrepreneurs',
@@ -1094,10 +1101,8 @@ const eventsPage: EventsPageContent = {
     statement: 'One table. Fifteen people. One long dinner.',
     text: 'A curated group of founders. The right people in the right place, once a month.',
     detail: 'By application.',
-    // Until The Fifteen has its own application form, the button leads to the invite request.
-    cta: siteConfig.fifteenApplyUrl
-      ? { label: 'Apply', href: siteConfig.fifteenApplyUrl, external: true }
-      : { label: 'Request an invite', href: ROUTES.invite },
+    cta: FIFTEEN_CTA,
+    more: { label: 'About the dinner', href: ROUTES.fifteen },
     image: { ...STOCK.dinnerTable, focus: '50% 55%' },
     inset: STOCK.dinnerTalk,
     caption: 'Once a month · Fifteen seats',
@@ -1192,6 +1197,98 @@ const eventsPage: EventsPageContent = {
       },
     ],
     cta: { label: 'Request an invite', href: ROUTES.invite },
+  },
+};
+
+// ─── The Fifteen ──────────────────────────────────────────────────────────────
+//
+// Seats, price and guest profile confirmed by Splash in December 2026; the format comes from
+// the dinner's Luma listing. Dates and times are never written here: they come from Luma.
+
+const fifteenPage: FifteenPageContent = {
+  seo: {
+    title: 'The Fifteen: Private Founder Dinner in Toronto | Elite Entrepreneurs',
+    description:
+      'A private 15-seat dinner in Toronto for founders and operators running 7 to 8 figure businesses. $200 CAD per approved guest. Every request is reviewed.',
+    path: ROUTES.fifteen,
+    ogImage: OG_IMAGE,
+  },
+
+  hero: {
+    heading: 'The Fifteen',
+    lead: 'A private dinner in Toronto for founders and operators running 7 to 8 figure businesses.',
+    cta: FIFTEEN_CTA,
+    image: stock(
+      'dinner-table',
+      'A long candlelit dinner table set with flowers, glasses and folded napkins',
+      1800,
+      1200,
+      '50% 62%',
+    ),
+    facts: [
+      { label: 'Seats', text: 'Fifteen, at one table' },
+      { label: 'For', text: 'Founders and operators doing 7 to 8 figures' },
+      { label: 'Price', text: '$200 CAD per approved guest' },
+      { label: 'Where', text: 'Toronto. Approved guests get the address' },
+      { label: 'Entry', text: 'By approval. We review every request' },
+    ],
+    next: { label: 'Next dinner', match: 'fifteen' },
+  },
+
+  night: {
+    heading: 'One table. One\u00a0long\u00a0dinner.',
+    text: 'Good food and a room of people worth knowing. With fifteen seats, you can talk to everyone at the table.',
+    points: [
+      { title: 'No panels.', text: 'There’s no stage and no speaker. The conversation is the evening.' },
+      { title: 'No pitches.', text: 'Nobody is there to sell to you, and you’re not there to sell to them.' },
+      {
+        title: 'Come ready to contribute.',
+        text: 'Bring what you’re working on and what you’ve learned the hard way.',
+      },
+    ],
+  },
+
+  seat: {
+    heading: 'How to get a seat.',
+    steps: [
+      { title: 'Request an invite.', text: 'Tell us about you, your business and who you want to be around.' },
+      {
+        title: 'We read it ourselves.',
+        text: 'Our team reviews every request. Fifteen seats means we choose with care.',
+      },
+      { title: 'You get the details.', text: 'If you’re approved, we send you the address and everything you need.' },
+    ],
+    cta: FIFTEEN_CTA,
+  },
+
+  faq: {
+    heading: 'Before you ask.',
+    items: [
+      {
+        question: 'Who is The Fifteen for?',
+        answer:
+          'Founders and operators running 7 to 8 figure businesses who want a real conversation and have something to add to it.',
+      },
+      {
+        question: 'How much does it cost?',
+        answer: 'A seat is $200 CAD per approved guest. Requesting an invite is free.',
+      },
+      {
+        question: 'Where is the dinner?',
+        answer: 'In Toronto. We send the exact address to approved guests.',
+      },
+      {
+        question: 'How do you choose the guests?',
+        answer:
+          'We read every request ourselves and look at your business, your stage and who you want to be around. There are only fifteen seats, so we can’t say yes to everyone.',
+      },
+      {
+        question: 'When is the next one?',
+        answer:
+          'Dates go up on our Luma calendar, and on this page once they’re set. Request an invite and we’ll reach out when there’s a room that fits.',
+      },
+    ],
+    cta: FIFTEEN_CTA,
   },
 };
 
@@ -1319,6 +1416,7 @@ export const staticContentProvider: ContentProvider = {
   getPartnersPage: () => Promise.resolve(partnersPage),
   getAboutPage: () => Promise.resolve(aboutPage),
   getEventsPage: () => Promise.resolve(eventsPage),
+  getFifteenPage: () => Promise.resolve(fifteenPage),
   getPodcastPage: () => Promise.resolve(podcastPage),
   getInvitePage: () => Promise.resolve(invitePage),
 };

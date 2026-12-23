@@ -534,6 +534,8 @@ export interface EventsFifteenContent {
   detail: string;
   /** Application link; an empty href renders the button as not live yet. */
   cta: Link;
+  /** Leads to the dinner's own page. */
+  more: Link;
   image: ImageAsset;
   /** A small second photo set against the main one. */
   inset: ImageAsset;
@@ -620,6 +622,39 @@ export interface FaqContent {
   heading: string;
   items: FaqItem[];
   cta: Link;
+}
+
+// ─── The Fifteen (/events/the-fifteen) ────────────────────────────────────────
+
+export interface FifteenHeroContent {
+  heading: string;
+  lead: string;
+  cta: Link;
+  image: ImageAsset;
+  /** The plain facts: seats, who it is for, price, place. */
+  facts: { label: string; text: string }[];
+  /** Next dinner, read from the Luma calendar; nothing is shown until one is listed. */
+  next: NextUpRule;
+}
+
+export interface FifteenNightContent {
+  heading: string;
+  text: string;
+  points: { title: string; text: string }[];
+}
+
+export interface FifteenSeatContent {
+  heading: string;
+  steps: { title: string; text: string }[];
+  cta: Link;
+}
+
+export interface FifteenPageContent {
+  seo: SeoContent;
+  hero: FifteenHeroContent;
+  night: FifteenNightContent;
+  seat: FifteenSeatContent;
+  faq: FaqContent;
 }
 
 // ─── Invite page ──────────────────────────────────────────────────────────────
