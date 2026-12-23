@@ -1,6 +1,7 @@
 import type {
   AboutPageContent,
   EventsPageContent,
+  FifteenPageContent,
   HomePageContent,
   InvitePageContent,
   PartnersPageContent,
@@ -24,6 +25,7 @@ export interface ContentProvider {
   getPartnersPage(): Promise<PartnersPageContent>;
   getAboutPage(): Promise<AboutPageContent>;
   getEventsPage(): Promise<EventsPageContent>;
+  getFifteenPage(): Promise<FifteenPageContent>;
   getPodcastPage(): Promise<PodcastPageContent>;
   getInvitePage(): Promise<InvitePageContent>;
 }

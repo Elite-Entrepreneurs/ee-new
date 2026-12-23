@@ -17,6 +17,7 @@ export const getHomePage = cache(() => getContentProvider().getHomePage());
 export const getPartnersPage = cache(() => getContentProvider().getPartnersPage());
 export const getAboutPage = cache(() => getContentProvider().getAboutPage());
 export const getEventsPage = cache(() => getContentProvider().getEventsPage());
+export const getFifteenPage = cache(() => getContentProvider().getFifteenPage());
 export const getPodcastPage = cache(() => getContentProvider().getPodcastPage());
 export const getInvitePage = cache(() => getContentProvider().getInvitePage());
 
