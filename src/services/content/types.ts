@@ -293,15 +293,11 @@ export interface PartnersHeroContent {
 export interface PartnersAudienceContent {
   index: string;
   label: string;
+  /** One statement on who the events attract. */
   heading: string;
-  /** One line under the heading on who the room is. */
-  lead?: string;
-  /** The kinds of people in the room, each with one line on why they matter to a partner. */
-  items: { title: string; text: string }[];
-  /** The closing line, set apart: the founders the room is built around. */
-  highlight: string;
-  image: ImageAsset;
-  caption: string;
+  /** Points to the form for the detail. */
+  lead: string;
+  ctaLabel: string;
 }
 
 export interface PartnersWhyContent {
@@ -315,25 +311,23 @@ export interface PartnersWhyContent {
   images: [ImageAsset, ImageAsset];
 }
 
+export interface PartnerBenefit {
+  /** Picks the tile's icon and its place in the mosaic. */
+  icon: 'introductions' | 'stage' | 'buyers' | 'relationships' | 'content' | 'reach';
+  title: string;
+  /** One short line. */
+  text: string;
+  /** With a photo the copy sits over it; without one the tile is a solid colour. */
+  image?: ImageAsset;
+}
+
 export interface PartnersBenefitsContent {
   index: string;
   label: string;
   heading: string;
-  /** One line under the heading. */
-  lead?: string;
-  items: { title: string; text: string }[];
-}
-
-export interface PartnershipOption {
-  title: string;
-  image: ImageAsset;
-}
-
-export interface PartnersWaysContent {
-  index: string;
-  label: string;
-  heading: string;
-  options: PartnershipOption[];
+  /** The line on the closing tile, above the button. */
+  lead: string;
+  items: PartnerBenefit[];
 }
 
 export interface PartnerStory {
@@ -364,7 +358,6 @@ export interface InquiryContent {
   label: string;
   heading: string;
   intro: string;
-  /** "[X]" stays a marked placeholder until the response time is confirmed. */
   successMessage: string;
   errorMessage: string;
   unavailableMessage: string;
@@ -379,7 +372,6 @@ export interface PartnersPageContent {
   audience: PartnersAudienceContent;
   why: PartnersWhyContent;
   benefits: PartnersBenefitsContent;
-  ways: PartnersWaysContent;
   stories: PartnerStoriesContent;
   pastPartners: PastPartnersContent;
   inquiry: InquiryContent;

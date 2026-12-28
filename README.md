@@ -14,7 +14,8 @@ React 19 Server Components, strict TypeScript, GSAP (ScrollTrigger + SplitText) 
 > - **Newsletter** — refuses sign-ups (HTTP 503) until `BEEHIIV_API_KEY` and `BEEHIIV_PUBLICATION_ID` are set.
 > - **Privacy and terms** — drafts. Approve the text in `src/features/legal/content.ts`, then set
 >   `LEGAL_IS_DRAFT` to `false` (this also lets them be indexed and adds them to the sitemap).
-> - **Partners inquiry** — refuses submissions (HTTP 503, with an email fallback on the page) until
+> - **Partners inquiry** — always shows the form, but refuses submissions (HTTP 503; the visitor is
+>   offered their answers as an email) until
 >   Notion (`NOTION_TOKEN` + `NOTION_PARTNER_DATABASE_ID`), `PARTNER_CRM_WEBHOOK_URL` and/or
 >   `SLACK_PARTNER_WEBHOOK_URL` are set. Set
 >   `NEXT_PUBLIC_PARTNER_BOOKING_URL` so "Book a call" opens the scheduler instead of the form, and
@@ -125,10 +126,9 @@ tween and ScrollTrigger is reverted on unmount.
 
 ## Partners page (`/partners`)
 
-`src/app/partners/page.tsx` renders the nine sections of the Partners brief in order, one Server
-Component each in `src/features/partners/sections`: Hero · Who's in the room · Why brands partner
-· What partners get · Ways to work together · Who's behind it · Partner stories · Past partners ·
-Partnership inquiry. Copy lives in `partnersPage` (`static-content.ts`); the nav and footer are the
+`src/app/partners/page.tsx` renders the sections in order, one Server Component each in
+`src/features/partners/sections`: Hero · Partner stories · Who's in the room · Why brands partner ·
+What partners get (photo mosaic) · Past partners · Partnership inquiry (five questions). Copy lives in `partnersPage` (`static-content.ts`); the nav and footer are the
 shared ones, with homepage anchors rewritten to `/#…` (`lib/site-links.ts`). Styles:
 `styles/ee/partners.css`. Motion uses the same `PageMotion` hooks as the homepage.
 
@@ -145,10 +145,10 @@ shared ones, with homepage anchors rewritten to `/#…` (`lib/site-links.ts`). S
   - Only Slack configured → Slack must accept it. Nothing configured → 503, never a fake success.
   - Every form session sends one `submissionId` (also in the CRM payload for de-duplication);
     repeats with the same id are delivered once. The button is disabled while sending.
-- **Photography** — the hero main image and the "ways" thumbnails are the Unsplash stand-ins
-  (`stock/`); the room, the on-camera still, the venue and Splash's portrait are Elite's own.
-- **Logos** — the supplied logos are white-only, so they are tinted to ink with CSS. Drop in
-  full-colour files to show brand colours (and remove the `filter` in `.pt-wall__logo`).
+- **Photography** — the hero main image and the "why" photo are the Unsplash stand-ins (`stock/`); the
+  photo mosaic is Elite's own events.
+- **Logos** — the supplied logos are white-only: shown as they are on the maroon band, and tinted
+  to ink with CSS on light sections.
 
 ## Podcast page (`/podcast`)
 

@@ -654,25 +654,9 @@ const partnersPage: PartnersPageContent = {
   audience: {
     index: '01',
     label: 'Who’s in the room',
-    heading: 'Who’s in the room.',
-    lead: 'Owners and decision makers. The people who choose the tools, the agencies and the partners their businesses run on.',
-    items: [
-      {
-        title: 'E-commerce founders',
-        text: 'Brands doing seven and eight figures a year, looking for their next growth lever.',
-      },
-      {
-        title: 'Agency owners',
-        text: 'Email, paid and creative agencies that pick the tools their clients use.',
-      },
-      { title: 'Marketers and operators', text: 'The people who run the budgets and sign off on spend.' },
-      { title: 'SaaS and tech founders', text: 'Builders making products for this exact audience.' },
-      { title: 'Investors', text: 'Angels and funds who back the founders in the room.' },
-      { title: 'Creators', text: 'Creators with real audiences who build and promote brands.' },
-    ],
-    highlight: 'Founders running 7 to 9 figure businesses.',
-    image: OG_IMAGE,
-    caption: 'An Elite Entrepreneurs summit, Toronto',
+    heading: 'Decision makers with the capital to invest.',
+    lead: 'Reach out to us for a more detailed breakdown of the audience.',
+    ctaLabel: 'Ask for the breakdown',
   },
 
   why: {
@@ -693,52 +677,51 @@ const partnersPage: PartnersPageContent = {
     index: '03',
     label: 'What partners get',
     heading: 'More than a logo on a banner.',
-    lead: 'Partners get time, trust and introductions with the people they want as customers.',
+    lead: 'Time, trust and introductions with the people you want as customers.',
     items: [
       {
+        icon: 'introductions',
         title: 'Curated introductions',
-        text: 'Splash personally introduces you to the founders you want to meet, before the event and on the day.',
-      },
-      {
-        title: 'A room of buyers',
-        text: 'Founders, operators and agency owners who control budgets and actively buy tools, services and partners.',
-      },
-      {
-        title: 'Relationships, not just leads',
-        text: 'Informal settings where people drop their guard, so conversations turn into clients and long-term partners.',
-      },
-      {
-        title: 'The stage',
-        text: 'Speak, host a roundtable or run a workshop, and become the trusted name in your category.',
-      },
-      {
-        title: 'Content made for you',
-        text: 'Professional photos, video and recap content featuring your brand that keeps working for months.',
-      },
-      {
-        title: 'Year-round reach',
-        text: 'Visibility before, during and after every event across email, social and the EE community, plus post-event attendee data.',
-      },
-    ],
-  },
-
-  ways: {
-    index: '04',
-    label: 'Ways to work together',
-    heading: 'Ways to work together.',
-    options: [
-      { title: 'Year-round partner', image: STOCK.greeting },
-      { title: 'One-time partner on a single event', image: STOCK.summitStage },
-      { title: 'Co-host an event with us', image: STOCK.dinnerTable },
-      {
-        title: 'Hire us to host your event',
+        text: 'Splash introduces you to the founders you want to meet.',
         image: img(
-          'event/venue-ballroom-crop.jpg',
-          'The ballroom of the Omni King Edward hotel in Toronto, an Elite Entrepreneurs venue',
-          1400,
-          941,
+          'event/mixer-two-guests-talking.jpg',
+          'Two guests in conversation at an Elite Entrepreneurs mixer',
+          2000,
+          1333,
+          '45% 50%',
         ),
       },
+      {
+        icon: 'stage',
+        title: 'The stage',
+        text: 'Speak, host a roundtable or run a workshop.',
+        image: img(
+          'event/summit-ballroom-screens.jpg',
+          'A speaker on stage in front of a full ballroom at an Elite Entrepreneurs summit',
+          2000,
+          1313,
+          '50% 60%',
+        ),
+      },
+      { icon: 'buyers', title: 'A room of buyers', text: 'People who control the budget.' },
+      {
+        icon: 'relationships',
+        title: 'Relationships, not just leads',
+        text: 'Conversations that turn into clients.',
+      },
+      {
+        icon: 'content',
+        title: 'Content made for you',
+        text: 'Photos and video you can use for months.',
+        image: img(
+          'event/moment-hallway.jpg',
+          'A guest speaking into a microphone on camera at an Elite Entrepreneurs event',
+          540,
+          480,
+          '50% 100%',
+        ),
+      },
+      { icon: 'reach', title: 'Year-round reach', text: 'Before, during and after every event.' },
     ],
   },
 
@@ -806,10 +789,10 @@ const partnersPage: PartnersPageContent = {
     index: '08',
     label: 'Partnership inquiry',
     heading: 'Start the conversation.',
-    intro: 'Tell us what you want to achieve. A few details help us come to the first call prepared.',
+    intro: 'Five quick questions, and we’ll take it from there.',
     successMessage: 'Thanks. We’ll be in touch within 24 hours.',
     errorMessage: 'Your inquiry could not be sent. Please try again, or email us directly.',
-    unavailableMessage: 'The inquiry form is not accepting submissions right now. Please email us directly.',
+    unavailableMessage: 'We couldn’t send your inquiry just now. Your answers are ready to go by email instead.',
     submitLabel: 'Send inquiry',
   },
 };

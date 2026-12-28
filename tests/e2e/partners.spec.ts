@@ -15,48 +15,25 @@ async function fillInquiry(page: Page) {
   const form = page.locator('#inquiry form');
   await form.getByRole('textbox', { name: 'Name', exact: true }).fill('Test Person');
   await form.getByRole('textbox', { name: 'Company', exact: true }).fill('Test Co');
-  await form.getByLabel('Role').fill('Head of Growth');
   await form.getByLabel('Work email').fill('test@example.test');
-  await form.getByRole('textbox', { name: 'LinkedIn' }).fill('linkedin.com/in/testperson');
-  await chip(form, 'Year-round partner');
-  await chip(form, 'Leads and new clients');
-  await chip(form, 'E-commerce founders');
-  await chip(form, 'Sponsored a few');
+  await chip(form, 'Year-round partnership');
   await chip(form, '$10K to $25K');
-  await chip(form, 'In the next 3 months');
-  await chip(form, 'Instagram');
   return form;
 }
 
-/**
- * The form only renders when a CRM or Slack destination is configured at build time; otherwise
- * the section leads with the email path instead. Form tests skip themselves in that case.
- */
 async function openInquiry(page: Page) {
   await page.goto('/partners');
-  test.skip((await page.locator('#inquiry .fm-closed').count()) > 0, 'inquiry destination not configured');
 }
 
 test.describe('partners page', () => {
-  test('without a destination, the inquiry section offers email instead of a form', async ({ page }) => {
-    await page.goto('/partners');
-    const closed = page.locator('#inquiry .fm-closed');
-    test.skip((await closed.count()) === 0, 'inquiry destination is configured');
-    await expect(closed.getByRole('link', { name: /Email / })).toHaveAttribute('href', /^mailto:/);
-    await expect(page.locator('#inquiry form')).toHaveCount(0);
-  });
-
   test('renders the sections in order in the server HTML', async ({ request }) => {
     const html = await (await request.get('/partners')).text();
     const markers = [
       'Partner with the network',
       'What partners say.',
-      'Who’s in the room.',
-      'Founders running 7 to 9 figure businesses.',
+      'Decision makers with the capital to invest.',
       'Business moves faster when people trust each other.',
       'More than a logo on a banner.',
-      'Ways to work together.',
-      'Hire us to host your event',
       'Past partners.',
       'Start the conversation.',
     ];
@@ -100,18 +77,14 @@ test.describe('partners page', () => {
   test('inquiry form validates required fields', async ({ page }) => {
     await openInquiry(page);
     await page.locator('#inquiry').getByRole('button', { name: 'Send inquiry' }).click();
-    await expect(page.locator('#inquiry .fm-error')).toHaveCount(12);
+    await expect(page.locator('#inquiry .fm-error')).toHaveCount(5);
     await expect(page.locator('#inquiry form').getByRole('textbox', { name: 'Name', exact: true })).toBeFocused();
   });
 
-  test('inquiry form limits the main outcomes to three', async ({ page }) => {
+  test('asking for the audience breakdown ticks it in the form', async ({ page }) => {
     await openInquiry(page);
-    const form = page.locator('#inquiry form');
-    await chip(form, 'Leads and new clients');
-    await chip(form, 'Brand awareness');
-    await chip(form, 'Recruiting');
-    await expect(form.getByRole('checkbox', { name: 'Content (photos and video)' })).toBeDisabled();
-    await expect(form.getByRole('checkbox', { name: 'Recruiting' })).toBeChecked();
+    await page.getByRole('link', { name: 'Ask for the breakdown' }).click();
+    await expect(page.locator('#inquiry form').getByRole('checkbox', { name: 'The audience breakdown' })).toBeChecked();
   });
 
   test('inquiry form shows the confirmation only after the server accepts it', async ({ page }) => {
@@ -138,7 +111,8 @@ test.describe('partners page', () => {
     const form = await fillInquiry(page);
     await form.getByRole('button', { name: 'Send inquiry' }).click();
     const inquiry = page.locator('#inquiry');
-    await expect(inquiry.getByRole('alert')).toContainText('not accepting submissions');
+    await expect(inquiry.getByRole('alert')).toContainText('We couldn’t send your inquiry');
+    await expect(inquiry.getByRole('link', { name: 'Email us these answers' })).toHaveAttribute('href', /Test%20Co/);
     await expect(inquiry.getByRole('status')).toHaveCount(0);
   });
 
@@ -163,19 +137,9 @@ test.describe('partner inquiry API', () => {
       data: {
         name: 'Bot',
         company: 'Bot Co',
-        role: 'Bot',
         email: 'bot@example.test',
-        linkedin: 'linkedin.com/in/bot',
-        companyUrl: '',
-        partnershipType: 'one-time',
-        outcomes: ['leads'],
-        audience: ['marketers'],
-        experience: 'never',
+        interests: ['one-event'],
         budget: '5k-10k',
-        timing: 'exploring',
-        goals: '',
-        source: 'search',
-        referrer: '',
         submissionId: '00000000-0000-4000-8000-000000000000',
         website: 'https://spam.example',
       },

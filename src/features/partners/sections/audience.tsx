@@ -1,46 +1,24 @@
-import { Photo } from '@/components/ee/primitives';
+import { ArrowIcon } from '@/components/ee/primitives';
 import type { PartnersAudienceContent } from '@/services/content';
 
 /**
- * Who's in the room: the heading and a line on who the room is, then a grid of the groups in
- * it, each with why they matter to a partner. Closes on the founders the room is built around,
- * set apart in brown, over a letterboxed photo of the room itself.
+ * Who the events attract, in one statement. The detail is given on request: the link opens the
+ * inquiry form with "The audience breakdown" already chosen.
  */
-export function PartnersAudience({ content }: { content: PartnersAudienceContent }) {
+export function PartnersAudience({ content, inquiryHref }: { content: PartnersAudienceContent; inquiryHref: string }) {
   return (
     <section id="audience" className="section pt-aud" aria-labelledby="pt-aud-title" tabIndex={-1}>
-      <div className="wrap">
-        <div className="pt-aud__layout">
-          <div className="pt-aud__head">
-            <h2 id="pt-aud-title" className="hm-h2 pt-aud__title" data-reveal="lines">
-              {content.heading}
-            </h2>
-            {content.lead ? (
-              <p className="pt-aud__lead" data-reveal="fade">
-                {content.lead}
-              </p>
-            ) : null}
-          </div>
-
-          <div className="pt-aud__body">
-            <ul className="pt-roles" data-stagger>
-              {content.items.map((item) => (
-                <li key={item.title} className="pt-roles__item" data-stagger-item>
-                  <h3 className="pt-roles__title">{item.title}</h3>
-                  <p className="pt-roles__text">{item.text}</p>
-                </li>
-              ))}
-            </ul>
-            <p className="pt-aud__highlight" data-reveal="fade">
-              {content.highlight}
-            </p>
-          </div>
+      <div className="wrap pt-aud__layout">
+        <h2 id="pt-aud-title" className="hm-h2 pt-aud__title" data-reveal="lines">
+          {content.heading}
+        </h2>
+        <div className="pt-aud__more" data-reveal="fade">
+          <p className="pt-aud__lead">{content.lead}</p>
+          <a className="tlink" href={inquiryHref} data-interest="audience">
+            <span>{content.ctaLabel}</span>
+            <ArrowIcon />
+          </a>
         </div>
-
-        <figure className="pt-aud__figure">
-          <Photo image={content.image} sizes="100vw" parallax className="pt-aud__photo" />
-          <figcaption className="pt-caption">{content.caption}</figcaption>
-        </figure>
       </div>
     </section>
   );

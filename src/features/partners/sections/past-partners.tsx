@@ -11,11 +11,11 @@ function logoHeight(logo: ImageAsset, base = 46): number {
   return Math.round(Math.min(base, Math.max(18, (base * 1.25) / Math.sqrt(aspect))));
 }
 
-/** Past partners: a quiet logo wall on inner hairlines, no cards. */
+/** Past partners: the white logos on the homepage's maroon band. */
 export function PartnersPast({ content }: { content: PastPartnersContent }) {
   return (
     <section id="past-partners" className="section pt-past" aria-labelledby="pt-past-title" tabIndex={-1}>
-      <div className="wrap">
+      <div className="wrap pt-past__layout">
         <h2 id="pt-past-title" className="hm-h2 pt-past__title" data-reveal="lines">
           {content.heading}
         </h2>

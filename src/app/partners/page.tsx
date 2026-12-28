@@ -9,12 +9,11 @@ import { PartnersInquiry } from '@/features/partners/sections/inquiry';
 import { PartnersPast } from '@/features/partners/sections/past-partners';
 import { PartnersVideo } from '@/features/partners/sections/video';
 import { PartnersStories } from '@/features/partners/sections/stories';
-import { PartnersWays } from '@/features/partners/sections/ways';
 import { PartnersWhy } from '@/features/partners/sections/why';
 import { PageMotion } from '@/lib/motion/page-motion';
 import { SmoothScroll } from '@/lib/motion/smooth-scroll';
 import { buildPageMetadata } from '@/lib/seo/metadata';
-import { getInquiryIntegrations, getPartnerDeckUrl } from '@/services/partners/config';
+import { getPartnerDeckUrl } from '@/services/partners/config';
 import { settingsForSubpage } from '@/lib/site-links';
 import type { Link } from '@/services/content';
 import { getPartnersPage, getSiteSettings } from '@/services/content';
@@ -31,10 +30,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function PartnersPage() {
   const [baseSettings, page] = await Promise.all([getSiteSettings(), getPartnersPage()]);
   const settings = settingsForSubpage(baseSettings);
-  const integrations = getInquiryIntegrations();
-  const accepting = Boolean(integrations.notion || integrations.crm || integrations.slack);
-  // The deck is sent through the form, so it is only offered while the form is open.
-  const deckAvailable = accepting && Boolean(getPartnerDeckUrl());
+  const deckAvailable = Boolean(getPartnerDeckUrl());
 
   // "Book a call" uses the configured scheduling link. Until one is set, the button says what it
   // actually does ("Send an inquiry") and leads to the form, and the duplicate text link is hidden.
@@ -47,7 +43,7 @@ export default async function PartnersPage() {
     <>
       <SiteNav brand={settings.brand} navigation={settings.navigation} contact={settings.contact} homeHref="/" />
       <main id="main-content" className="hm-page pt-page" tabIndex={-1}>
-        {/* Section order follows the Partners brief; the founder section was removed at Splash's request. */}
+        {/* Short on purpose: the point, testimonials, what partners get, then the form. */}
         <PartnersHero
           content={page.hero}
           bookCall={bookCall}
@@ -56,16 +52,14 @@ export default async function PartnersPage() {
         />
         {siteConfig.partnerVslUrl ? <PartnersVideo url={siteConfig.partnerVslUrl} /> : null}
         <PartnersStories content={page.stories} />
-        <PartnersAudience content={page.audience} />
+        <PartnersAudience content={page.audience} inquiryHref={INQUIRY_HREF} />
         <PartnersWhy content={page.why} />
         <PartnersBenefits content={page.benefits} bookCall={bookCall} />
-        <PartnersWays content={page.ways} bookCall={bookCall} inquiryHref={INQUIRY_HREF} />
         <PartnersPast content={page.pastPartners} />
         <PartnersInquiry
           content={page.inquiry}
           bookCall={booking}
           contactEmail={settings.contact.email}
-          accepting={accepting}
           deckAvailable={deckAvailable}
         />
       </main>

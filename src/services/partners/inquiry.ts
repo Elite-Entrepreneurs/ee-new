@@ -1,14 +1,5 @@
 import 'server-only';
-import {
-  AUDIENCE_LABELS,
-  BUDGET_LABELS,
-  EXPERIENCE_LABELS,
-  OUTCOME_LABELS,
-  PARTNERSHIP_LABELS,
-  SOURCE_LABELS,
-  TIMING_LABELS,
-  type InquiryInput,
-} from '@/features/partners/schema';
+import { BUDGET_LABELS, INTEREST_LABELS, type InquiryInput } from '@/features/partners/schema';
 import { getInquiryIntegrations, type InquiryIntegrations } from './config';
 import { saveInquiryToNotion } from './notion';
 
@@ -96,11 +87,7 @@ async function post(name: string, url: string, body: unknown, headers?: Record<s
   }
 }
 
-const list = <K extends string>(keys: readonly K[], labels: Record<K, string>) =>
-  keys.map((key) => labels[key]).join(', ');
-
-/** LinkedIn and website answers may omit the protocol; links in the CRM and Slack need it. */
-const withProtocol = (value: string) => (value && !/^https?:\/\//i.test(value) ? `https://${value}` : value);
+const interests = (input: InquiryInput) => input.interests.map((key) => INTEREST_LABELS[key]).join(', ');
 
 /** Flat JSON, so any CRM workflow or automation tool can map the fields without code. */
 function crmPayload(input: InquiryInput, meta: InquiryMeta) {
@@ -115,25 +102,10 @@ function crmPayload(input: InquiryInput, meta: InquiryMeta) {
     lastName: rest.join(' '),
     email: input.email,
     company: input.company,
-    role: input.role,
-    linkedin: withProtocol(input.linkedin),
-    companyUrl: withProtocol(input.companyUrl),
-    partnershipType: PARTNERSHIP_LABELS[input.partnershipType],
-    partnershipTypeKey: input.partnershipType,
-    outcomes: list(input.outcomes, OUTCOME_LABELS),
-    outcomeKeys: input.outcomes,
-    audience: list(input.audience, AUDIENCE_LABELS),
-    audienceKeys: input.audience,
-    experience: EXPERIENCE_LABELS[input.experience],
-    experienceKey: input.experience,
+    interests: interests(input),
+    interestKeys: input.interests,
     budget: BUDGET_LABELS[input.budget],
     budgetKey: input.budget,
-    timing: TIMING_LABELS[input.timing],
-    timingKey: input.timing,
-    goals: input.goals,
-    heardFrom: SOURCE_LABELS[input.source],
-    heardFromKey: input.source,
-    referrer: input.referrer,
     wantsDeck: input.wantsDeck ?? false,
   };
 }
@@ -149,28 +121,13 @@ function slackPayload(input: InquiryInput, meta: InquiryMeta, failed: string[]) 
       type: 'section',
       fields: [
         field('Name', input.name),
-        field('Company and role', `${input.company}, ${input.role}`),
+        field('Company', input.company),
         field('Work email', input.email),
-        field('LinkedIn', withProtocol(input.linkedin)),
-        field('Website', withProtocol(input.companyUrl) || 'Not answered'),
-        field('Partnership', PARTNERSHIP_LABELS[input.partnershipType]),
         field('Budget', BUDGET_LABELS[input.budget]),
-        field('Timing', TIMING_LABELS[input.timing]),
-      ],
-    },
-    {
-      type: 'section',
-      fields: [
-        field('Main outcomes', list(input.outcomes, OUTCOME_LABELS)),
-        field('Wants to reach', list(input.audience, AUDIENCE_LABELS)),
-        field('Event experience', EXPERIENCE_LABELS[input.experience]),
-        field('Found us through', SOURCE_LABELS[input.source] + (input.referrer ? ` (${input.referrer})` : '')),
+        field('Interested in', interests(input)),
         ...(input.wantsDeck ? [field('Partner deck', 'Requested')] : []),
       ],
     },
-    ...(input.goals
-      ? [{ type: 'section', text: { type: 'mrkdwn', text: `*Anything else*\n${esc(input.goals)}` } }]
-      : []),
     {
       type: 'context',
       elements: [{ type: 'mrkdwn', text: `Submission ${meta.submissionId} · ${meta.submittedAt.toISOString()}` }],
