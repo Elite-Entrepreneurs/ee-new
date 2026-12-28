@@ -644,11 +644,6 @@ const partnersPage: PartnersPageContent = {
       1295,
     ),
     insetCaption: 'Photographed on site at an Elite Entrepreneurs summit',
-    facts: [
-      { value: '10+', label: 'Events' },
-      { value: '1,000+', label: 'Attendees' },
-      { value: '300+', label: 'At the last summit' },
-    ],
   },
 
   audience: {
@@ -658,20 +653,6 @@ const partnersPage: PartnersPageContent = {
     lead: 'Reach out to us for a more detailed breakdown of the audience.',
     ctaLabel: 'Ask for the breakdown',
     request: 'I’d like a detailed breakdown of your audience. ',
-  },
-
-  why: {
-    index: '02',
-    label: 'Why brands partner with EE',
-    heading: 'Business moves faster when people trust each other.',
-    lines: ['There’s so much noise out there.', 'Everything feels forced.'],
-    body: 'The real way to grow is through relationships. We curate the rooms where those relationships happen, and put your brand inside them.',
-    benefits: [
-      { title: 'Your online brand shows up in person.' },
-      { title: 'We make the content.', text: 'Photos and video from every activation.' },
-      { title: 'We play long term.', text: 'We only take on partners where it’s a win for both sides.' },
-    ],
-    images: [STOCK.dinnerTalk, EVENT.backdropTalk],
   },
 
   benefits: {
@@ -730,8 +711,19 @@ const partnersPage: PartnersPageContent = {
     index: '06',
     label: 'Partner testimonials',
     heading: 'What partners say.',
-    // Partners without an approved quote are kept here but not shown until one is added.
+    // Creo leads: its quote is short and about return. Partners without an approved quote are kept here but not shown until one is added.
     stories: [
+      {
+        partner: 'CreoSocial',
+        logo: { ...SPONSORS.creo.logo, alt: 'CreoSocial' },
+        // Drafted from Steven's notes; approved by Steven on Dec 7, 2026.
+        quote:
+          'Every Elite Entrepreneurs event has paid for itself. We’ve picked up clients and real ROI at every one, and sponsoring and speaking has made Creo a name people trust in the space. On top of that, they’re events you actually want to go to.',
+        person: {
+          name: 'Steven Baterina',
+          photo: img('speakers/steven-baterina.jpg', 'Portrait of Steven Baterina', 1080, 1350, '50% 30%'),
+        },
+      },
       {
         partner: 'Omnisend',
         logo: SPONSORS.omnisend.logo,
@@ -754,17 +746,6 @@ const partnersPage: PartnersPageContent = {
           photo: img('partners/skar-commas.jpg', 'Portrait of Skar Z.', 1024, 1024, '50% 35%'),
         },
       },
-      {
-        partner: 'CreoSocial',
-        logo: { ...SPONSORS.creo.logo, alt: 'CreoSocial' },
-        // Drafted from Steven's notes; approved by Steven on Dec 7, 2026.
-        quote:
-          'Every Elite Entrepreneurs event has paid for itself. We’ve picked up clients and real ROI at every one, and sponsoring and speaking has made Creo a name people trust in the space. On top of that, they’re events you actually want to go to.',
-        person: {
-          name: 'Steven Baterina',
-          photo: img('speakers/steven-baterina.jpg', 'Portrait of Steven Baterina', 1080, 1350, '50% 30%'),
-        },
-      },
       { partner: 'GoHighLevel', logo: { ...SPONSORS.highlevel.logo, alt: 'GoHighLevel' } },
       { partner: 'American Express', logo: SPONSORS.amex.logo },
     ],
@@ -783,6 +764,11 @@ const partnersPage: PartnersPageContent = {
       SPONSORS.arcady,
       SPONSORS.mintAve,
       SPONSORS.scalingWebinars,
+    ],
+    facts: [
+      { value: '10+', label: 'Events' },
+      { value: '1,000+', label: 'Attendees' },
+      { value: '300+', label: 'At the last summit' },
     ],
   },
 

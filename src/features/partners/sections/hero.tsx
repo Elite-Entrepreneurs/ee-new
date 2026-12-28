@@ -5,7 +5,7 @@ import type { Link, PartnersHeroContent } from '@/services/content';
  * Partners hero: a mono label and the headline across the top. Below, a wide editorial photo
  * on the left; the right column holds the lead and the booking button at the top (visible on
  * the first screen) and a still from Elite's own summit at the bottom, level with the photo.
- * A thin strip of approved numbers closes the section.
+ * The maroon proof band (past-partners.tsx) follows directly.
  *
  * Motion hooks (lib/motion/page-motion.tsx): data-hero-title, data-hero-item, data-parallax.
  */
@@ -61,17 +61,6 @@ export function PartnersHero({
             <figcaption className="pt-caption">{content.insetCaption}</figcaption>
           </figure>
         </div>
-
-        <dl className="pt-facts" data-inview>
-          {content.facts.map((fact) => (
-            <div key={fact.label} className="pt-facts__item">
-              <dt className="pt-facts__label">{fact.label}</dt>
-              <dd className="pt-facts__value" data-count>
-                {fact.value}
-              </dd>
-            </div>
-          ))}
-        </dl>
       </div>
     </section>
   );

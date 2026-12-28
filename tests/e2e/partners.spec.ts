@@ -30,11 +30,10 @@ test.describe('partners page', () => {
     const html = await (await request.get('/partners')).text();
     const markers = [
       'Partner with the network',
+      'Past partners.',
       'What partners say.',
       'Decision makers with the capital to invest.',
-      'Business moves faster when people trust each other.',
       'More than a logo on a banner.',
-      'Past partners.',
       'Start the conversation.',
     ];
     let last = -1;
@@ -61,17 +60,17 @@ test.describe('partners page', () => {
     const hrefs = await page.locator('.nav__links a').evaluateAll((links) => links.map((a) => a.getAttribute('href')));
     expect(hrefs).toEqual(['/events', '/partners', '/about']);
     await expect(page.locator('.nav__links a[aria-current="page"]')).toHaveText('Partners');
-    await expect(page.locator('.nav__cta')).toHaveAttribute('href', '/invite');
+    await expect(page.locator('.nav__cta')).toHaveAttribute('href', '#inquiry');
   });
 
   test('partner testimonials switch with the keyboard and only show partners with a quote', async ({ page }) => {
     await page.goto('/partners');
     const tabs = page.getByRole('tablist', { name: 'Partners' }).getByRole('tab');
-    await expect(tabs).toHaveText(['Omnisend', 'Commas', 'CreoSocial']);
+    await expect(tabs).toHaveText(['CreoSocial', 'Omnisend', 'Commas']);
     await tabs.first().focus();
     await page.keyboard.press('ArrowRight');
     await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true');
-    await expect(page.getByRole('tabpanel')).toContainText('Skar');
+    await expect(page.getByRole('tabpanel')).toContainText('Adelė');
   });
 
   test('inquiry form validates required fields', async ({ page }) => {

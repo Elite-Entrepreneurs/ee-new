@@ -58,6 +58,13 @@ export function SmoothScroll() {
         el.focus({ preventScroll: true });
       };
 
+      // A link in the open mobile menu: the page is still locked at this point, and a stopped Lenis
+      // ignores scrollTo. Unlock first; the menu's own cleanup then has nothing left to do.
+      if (instance?.isStopped) {
+        document.body.style.overflow = '';
+        instance.start();
+      }
+
       if (instance) {
         instance.scrollTo(target === document.body ? 0 : target, {
           duration: 1.2,

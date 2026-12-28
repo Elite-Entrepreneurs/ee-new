@@ -49,7 +49,7 @@
 
 .pt-hero {
   padding-top: var(--hero-top);
-  padding-bottom: var(--section-y);
+  padding-bottom: var(--space-3xl);
 }
 
 .pt-hero__title {
@@ -126,7 +126,7 @@
     grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
     grid-template-rows: auto 1fr;
     column-gap: var(--col-gap);
-    row-gap: var(--space-2xl);
+    row-gap: var(--space-xl);
   }
 
   .pt-hero__main-wrap {
@@ -135,8 +135,20 @@
     order: -1;
   }
 
+  /* As tall as the column beside it, so the proof band shows on the first screen. */
+  .pt-hero__main-wrap {
+    position: relative;
+    min-height: 420px;
+  }
+
   .pt-hero__main {
-    aspect-ratio: 3 / 2;
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+  }
+
+  .pt-hero__inset .media {
+    aspect-ratio: 16 / 9;
   }
 
   .pt-hero__side {
@@ -156,7 +168,6 @@
   position: relative;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin-top: clamp(2.5rem, 2rem + 3vw, 5rem);
 }
 
 .pt-facts::before {
@@ -164,7 +175,7 @@
   position: absolute;
   inset: 0 0 auto;
   height: 1px;
-  background: var(--ink);
+  background: var(--line);
   transform-origin: left;
   transition: transform 1.4s var(--ease);
 }
@@ -195,7 +206,6 @@ html.has-motion .pt-facts:not(.in-view)::before {
   font-weight: 500;
   line-height: 1;
   letter-spacing: -0.045em;
-  color: var(--c-brown);
   font-variant-numeric: lining-nums tabular-nums;
 }
 
@@ -247,78 +257,6 @@ html.has-motion .pt-facts:not(.in-view)::before {
 @media (min-width: 992px) {
   .pt-aud__layout {
     grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
-  }
-}
-
-/* ─── 3. Why brands partner ───────────────────────────────────────────────── */
-
-.pt-why__title {
-  max-width: 14em;
-  margin-bottom: var(--head-gap);
-}
-
-.pt-why__grid {
-  display: grid;
-  gap: var(--block-gap);
-}
-
-.pt-why__body {
-  display: grid;
-  gap: var(--space-xl);
-  align-content: start;
-  max-width: 34rem;
-}
-
-.pt-why__lines {
-  font-size: var(--fs-statement);
-  line-height: 1.25;
-  letter-spacing: -0.028em;
-}
-
-.pt-why__lines span {
-  display: block;
-}
-
-.pt-why__text {
-  font-size: var(--fs-lead);
-  line-height: 1.6;
-  color: var(--ink-soft);
-  text-wrap: pretty;
-}
-
-/* Tall photo with a smaller one cut into its lower left corner. */
-.pt-why__media {
-  position: relative;
-}
-
-.pt-why__main {
-  width: 100%;
-  margin-left: auto;
-  aspect-ratio: 4 / 5;
-}
-
-.pt-why__inset {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 46%;
-}
-
-.pt-why__inset .media {
-  aspect-ratio: 4 / 3;
-  box-shadow: 0 0 0 6px var(--bg);
-}
-
-@media (max-width: 991px) {
-  .pt-why__media {
-    max-width: 520px;
-  }
-}
-
-@media (min-width: 992px) {
-  .pt-why__grid {
-    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-    column-gap: var(--col-gap);
   }
 }
 
@@ -509,11 +447,6 @@ html.has-motion .pt-facts:not(.in-view)::before {
 }
 
 /* ─── 7. Partner stories ──────────────────────────────────────────────────── */
-
-/* On the page ground: the tinted "Who's in the room" band follows directly. */
-.pt-stories {
-  padding-top: 0;
-}
 
 .pt-stories__title {
   margin-bottom: var(--head-gap);
@@ -725,22 +658,31 @@ html.has-motion .pt-facts:not(.in-view)::before {
 
 /* ─── 8. Past partners ────────────────────────────────────────────────────── */
 
-/* The homepage's maroon band; the supplied logos are already white. */
+/* The homepage's maroon band, right after the hero; the supplied logos are already white. */
 .pt-past {
   --ink: var(--on-dark);
+  --muted: rgba(255, 255, 255, 0.76);
+  --line: rgba(255, 255, 255, 0.2);
+  padding-block: clamp(2.5rem, 2rem + 2.5vw, 4.5rem);
   background: var(--c-espresso);
   color: var(--on-dark);
 }
 
 .pt-past__layout {
   display: grid;
-  gap: var(--block-gap);
+  gap: var(--space-2xl);
+}
+
+.pt-past__title {
+  font-size: var(--fs-h3);
+  font-weight: 500;
+  letter-spacing: -0.02em;
 }
 
 .pt-wall {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(2.25rem, 1.5rem + 2.5vw, 4rem) var(--space-xl);
+  gap: var(--space-xl);
 }
 
 .pt-wall__cell {
@@ -755,9 +697,17 @@ html.has-motion .pt-facts:not(.in-view)::before {
   object-fit: contain;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 640px) {
   .pt-wall {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .pt-wall {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
   }
 }
 

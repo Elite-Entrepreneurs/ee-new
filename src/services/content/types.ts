@@ -286,8 +286,6 @@ export interface PartnersHeroContent {
   image: ImageAsset;
   inset: ImageAsset;
   insetCaption: string;
-  /** The headline numbers shown under the hero. */
-  facts: { value: string; label: string }[];
 }
 
 export interface PartnersAudienceContent {
@@ -300,17 +298,6 @@ export interface PartnersAudienceContent {
   ctaLabel: string;
   /** Written into the form for people who follow the link. */
   request: string;
-}
-
-export interface PartnersWhyContent {
-  index: string;
-  label: string;
-  heading: string;
-  /** Short opening lines, filled in word by word on scroll. */
-  lines: string[];
-  body: string;
-  benefits: { title: string; text?: string }[];
-  images: [ImageAsset, ImageAsset];
 }
 
 export interface PartnerBenefit {
@@ -353,6 +340,8 @@ export interface PastPartnersContent {
   label: string;
   heading: string;
   partners: { name: string; logo: ImageAsset }[];
+  /** The headline numbers shown under the logos. */
+  facts: { value: string; label: string }[];
 }
 
 export interface InquiryContent {
@@ -372,7 +361,6 @@ export interface PartnersPageContent {
   bookCallLabel: string;
   hero: PartnersHeroContent;
   audience: PartnersAudienceContent;
-  why: PartnersWhyContent;
   benefits: PartnersBenefitsContent;
   stories: PartnerStoriesContent;
   pastPartners: PastPartnersContent;

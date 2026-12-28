@@ -6,17 +6,20 @@ import type { ImageAsset, PastPartnersContent } from '@/services/content';
  * would vanish at a shared width. Scaling the height by 1/√(aspect ratio) gives every logo
  * roughly the same visual area while keeping its proportions.
  */
-function logoHeight(logo: ImageAsset, base = 46): number {
+function logoHeight(logo: ImageAsset, base = 40): number {
   const aspect = logo.width / logo.height;
   return Math.round(Math.min(base, Math.max(18, (base * 1.25) / Math.sqrt(aspect))));
 }
 
-/** Past partners: the white logos on the homepage's maroon band. */
+/**
+ * Proof, straight after the hero: the partners' white logos on the homepage's maroon band, then
+ * the approved numbers.
+ */
 export function PartnersPast({ content }: { content: PastPartnersContent }) {
   return (
-    <section id="past-partners" className="section pt-past" aria-labelledby="pt-past-title" tabIndex={-1}>
+    <section id="past-partners" className="pt-past" aria-labelledby="pt-past-title" tabIndex={-1}>
       <div className="wrap pt-past__layout">
-        <h2 id="pt-past-title" className="hm-h2 pt-past__title" data-reveal="lines">
+        <h2 id="pt-past-title" className="pt-past__title">
           {content.heading}
         </h2>
 
@@ -35,6 +38,17 @@ export function PartnersPast({ content }: { content: PastPartnersContent }) {
             </li>
           ))}
         </ul>
+
+        <dl className="pt-facts" data-inview>
+          {content.facts.map((fact) => (
+            <div key={fact.label} className="pt-facts__item">
+              <dt className="pt-facts__label">{fact.label}</dt>
+              <dd className="pt-facts__value" data-count>
+                {fact.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

@@ -127,8 +127,9 @@ tween and ScrollTrigger is reverted on unmount.
 ## Partners page (`/partners`)
 
 `src/app/partners/page.tsx` renders the sections in order, one Server Component each in
-`src/features/partners/sections`: Hero · Partner stories · Who's in the room · Why brands partner ·
-What partners get (photo mosaic) · Past partners · Partnership inquiry (five questions). Copy lives in `partnersPage` (`static-content.ts`); the nav and footer are the
+`src/features/partners/sections`: Hero · Past partners and numbers · Partner stories ·
+Who's in the room · What partners get (photo mosaic) · Partnership inquiry (five questions). The menu
+bar's button reads "Partner with us" here and leads to the form. Copy lives in `partnersPage` (`static-content.ts`); the nav and footer are the
 shared ones, with homepage anchors rewritten to `/#…` (`lib/site-links.ts`). Styles:
 `styles/ee/partners.css`. Motion uses the same `PageMotion` hooks as the homepage.
 
@@ -145,8 +146,7 @@ shared ones, with homepage anchors rewritten to `/#…` (`lib/site-links.ts`). S
   - Only Slack configured → Slack must accept it. Nothing configured → 503, never a fake success.
   - Every form session sends one `submissionId` (also in the CRM payload for de-duplication);
     repeats with the same id are delivered once. The button is disabled while sending.
-- **Photography** — the hero main image and the "why" photo are the Unsplash stand-ins (`stock/`); the
-  photo mosaic is Elite's own events.
+- **Photography** — every photo on this page is from Elite's own events.
 - **Logos** — the supplied logos are white-only: shown as they are on the maroon band, and tinted
   to ink with CSS on light sections.
 

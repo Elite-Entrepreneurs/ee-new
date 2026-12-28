@@ -9,7 +9,6 @@ import { PartnersInquiry } from '@/features/partners/sections/inquiry';
 import { PartnersPast } from '@/features/partners/sections/past-partners';
 import { PartnersVideo } from '@/features/partners/sections/video';
 import { PartnersStories } from '@/features/partners/sections/stories';
-import { PartnersWhy } from '@/features/partners/sections/why';
 import { PageMotion } from '@/lib/motion/page-motion';
 import { SmoothScroll } from '@/lib/motion/smooth-scroll';
 import { buildPageMetadata } from '@/lib/seo/metadata';
@@ -30,6 +29,8 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function PartnersPage() {
   const [baseSettings, page] = await Promise.all([getSiteSettings(), getPartnersPage()]);
   const settings = settingsForSubpage(baseSettings);
+  // Sponsors get their own button in the menu bar: this page leads to the inquiry form.
+  const navigation = { ...settings.navigation, cta: { label: 'Partner with us', href: INQUIRY_HREF } };
   const deckAvailable = Boolean(getPartnerDeckUrl());
 
   // "Book a call" uses the configured scheduling link. Until one is set, the button says what it
@@ -41,21 +42,20 @@ export default async function PartnersPage() {
 
   return (
     <>
-      <SiteNav brand={settings.brand} navigation={settings.navigation} contact={settings.contact} homeHref="/" />
+      <SiteNav brand={settings.brand} navigation={navigation} contact={settings.contact} homeHref="/" />
       <main id="main-content" className="hm-page pt-page" tabIndex={-1}>
-        {/* Short on purpose: the point, testimonials, what partners get, then the form. */}
+        {/* Short on purpose: the point, the proof, testimonials, what partners get, the form. */}
         <PartnersHero
           content={page.hero}
           bookCall={bookCall}
           inquiryHref={INQUIRY_HREF}
           deckAvailable={deckAvailable}
         />
+        <PartnersPast content={page.pastPartners} />
         {siteConfig.partnerVslUrl ? <PartnersVideo url={siteConfig.partnerVslUrl} /> : null}
         <PartnersStories content={page.stories} />
         <PartnersAudience content={page.audience} inquiryHref={INQUIRY_HREF} />
-        <PartnersWhy content={page.why} />
         <PartnersBenefits content={page.benefits} bookCall={bookCall} />
-        <PartnersPast content={page.pastPartners} />
         <PartnersInquiry
           content={page.inquiry}
           bookCall={booking}
