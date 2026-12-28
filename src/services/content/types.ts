@@ -336,18 +336,6 @@ export interface PartnersWaysContent {
   options: PartnershipOption[];
 }
 
-export interface FounderContent {
-  index: string;
-  label: string;
-  name: string;
-  /** Full name, for the caption and alt text. */
-  fullName: string;
-  role: string;
-  portrait: ImageAsset;
-  credentials: { label: string; text: string; logo?: ImageAsset }[];
-  links: Link[];
-}
-
 export interface PartnerStory {
   partner: string;
   logo: ImageAsset;
@@ -392,7 +380,6 @@ export interface PartnersPageContent {
   why: PartnersWhyContent;
   benefits: PartnersBenefitsContent;
   ways: PartnersWaysContent;
-  founder: FounderContent;
   stories: PartnerStoriesContent;
   pastPartners: PastPartnersContent;
   inquiry: InquiryContent;

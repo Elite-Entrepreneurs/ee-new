@@ -55,7 +55,6 @@ const CONTACT_EMAIL = 'pb@mintaveinc.com';
 /** The EE calendar (luma.com/eliteentrepreneur is the past September 2025 summit). */
 const LUMA = 'https://luma.com/eetoronto';
 const EE_INSTAGRAM = 'https://www.instagram.com/eliteentrepreneurs.ca/';
-const FOUNDER_INSTAGRAM = 'https://www.instagram.com/lifeofsplash/';
 const FOUNDER_LINKEDIN = 'https://www.linkedin.com/in/parikchhit-basnet/';
 
 /** Pages from the brief. */
@@ -740,41 +739,6 @@ const partnersPage: PartnersPageContent = {
           941,
         ),
       },
-    ],
-  },
-
-  founder: {
-    index: '05',
-    label: 'Who’s behind it',
-    name: 'Splash',
-    fullName: 'Parikchhit “Splash” Basnet',
-    role: 'Founder, Elite Entrepreneurs',
-    portrait: img(
-      'speakers/parikchhit-basnet.jpg',
-      'Portrait of Parikchhit “Splash” Basnet, founder of Elite Entrepreneurs',
-      1080,
-      1350,
-      '50% 40%',
-    ),
-    credentials: [
-      {
-        label: 'Built',
-        text: 'Growth Writer, a 1,000+ member email marketing community. Some of the top agencies in the space started there.',
-      },
-      {
-        label: 'Runs',
-        text: 'Mint Ave, an email marketing agency for e-commerce brands.',
-        logo: SPONSORS.mintAve.logo,
-      },
-      {
-        label: 'Hosts',
-        text: 'Elite Entrepreneurs: 10+ events and 1,000+ attendees, with 300+ at the last summit.',
-      },
-      { label: 'Speaks', text: 'On stages in Dubai, Mexico and at Ecom North.' },
-    ],
-    links: [
-      { label: 'Instagram', href: FOUNDER_INSTAGRAM, external: true },
-      { label: 'LinkedIn', href: FOUNDER_LINKEDIN, external: true },
     ],
   },
 

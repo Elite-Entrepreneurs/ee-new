@@ -638,110 +638,11 @@ html.has-motion .pt-facts:not(.in-view)::before {
   margin-top: var(--head-gap);
 }
 
-/* ─── 6. Who's behind it ──────────────────────────────────────────────────── */
-
-.pt-founder {
-  border-top: 1px solid var(--line-soft);
-}
-
-.pt-founder__grid {
-  display: grid;
-  gap: var(--block-gap);
-}
-
-.pt-founder__figure {
-  max-width: min(460px, 86%);
-}
-
-.pt-founder__photo {
-  aspect-ratio: 4 / 5;
-  background: #ece2cc; /* matches the portrait's own backdrop while it loads */
-}
-
-.pt-founder__body {
-  display: grid;
-  align-content: center;
-  justify-items: start;
-}
-
-.pt-founder__name {
-  font-size: clamp(3.5rem, 2rem + 7vw, 8.5rem);
-  line-height: 0.9;
-  letter-spacing: -0.045em;
-}
-
-.pt-founder__role {
-  margin-top: var(--space-md);
-  font-size: var(--fs-lead);
-  color: var(--ink-soft);
-}
-
-.pt-record {
-  width: 100%;
-  margin-top: var(--space-2xl);
-  border-top: 1px solid var(--ink);
-}
-
-.pt-record__row {
-  display: grid;
-  gap: var(--space-xs);
-  padding-block: var(--space-lg);
-  border-bottom: 1px solid var(--line);
-}
-
-.pt-record__label {
-  font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--accent-ink);
-}
-
-.pt-record__text {
-  font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.3125rem);
-  line-height: 1.45;
-  letter-spacing: -0.015em;
-  max-width: 32em;
-  text-wrap: pretty;
-}
-
-.pt-record__logo {
-  display: block;
-  width: auto;
-  height: 18px;
-  margin-bottom: var(--space-sm);
-  filter: brightness(0);
-  opacity: 0.75;
-}
-
-.pt-founder__links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-xl);
-  margin-top: var(--space-xl);
-}
-
-@media (min-width: 768px) {
-  .pt-record__row {
-    grid-template-columns: 9rem minmax(0, 1fr);
-    column-gap: var(--space-xl);
-    align-items: baseline;
-  }
-}
-
-@media (min-width: 992px) {
-  .pt-founder__grid {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    column-gap: var(--col-gap);
-    align-items: center;
-  }
-}
-
 /* ─── 7. Partner stories ──────────────────────────────────────────────────── */
 
+/* On the page ground: the tinted "Who's in the room" band follows directly. */
 .pt-stories {
-  background: var(--ivory);
-  --accent-ink: var(--c-deep);
+  padding-top: 0;
 }
 
 .pt-stories__title {

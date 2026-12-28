@@ -4,7 +4,6 @@ import { SiteNav } from '@/components/ee/site-nav';
 import { siteConfig } from '@/config/site';
 import { PartnersAudience } from '@/features/partners/sections/audience';
 import { PartnersBenefits } from '@/features/partners/sections/benefits';
-import { PartnersFounder } from '@/features/partners/sections/founder';
 import { PartnersHero } from '@/features/partners/sections/hero';
 import { PartnersInquiry } from '@/features/partners/sections/inquiry';
 import { PartnersPast } from '@/features/partners/sections/past-partners';
@@ -48,7 +47,7 @@ export default async function PartnersPage() {
     <>
       <SiteNav brand={settings.brand} navigation={settings.navigation} contact={settings.contact} homeHref="/" />
       <main id="main-content" className="hm-page pt-page" tabIndex={-1}>
-        {/* Section order follows the Partners brief (sections 1 to 9). */}
+        {/* Section order follows the Partners brief; the founder section was removed at Splash's request. */}
         <PartnersHero
           content={page.hero}
           bookCall={bookCall}
@@ -57,7 +56,6 @@ export default async function PartnersPage() {
         />
         {siteConfig.partnerVslUrl ? <PartnersVideo url={siteConfig.partnerVslUrl} /> : null}
         <PartnersStories content={page.stories} />
-        <PartnersFounder content={page.founder} />
         <PartnersAudience content={page.audience} />
         <PartnersWhy content={page.why} />
         <PartnersBenefits content={page.benefits} bookCall={bookCall} />

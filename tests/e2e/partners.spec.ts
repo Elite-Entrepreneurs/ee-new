@@ -46,13 +46,11 @@ test.describe('partners page', () => {
     await expect(page.locator('#inquiry form')).toHaveCount(0);
   });
 
-  test('renders the nine sections in order in the server HTML', async ({ request }) => {
+  test('renders the sections in order in the server HTML', async ({ request }) => {
     const html = await (await request.get('/partners')).text();
     const markers = [
       'Partner with the network',
       'What partners say.',
-      'Splash',
-      'Growth Writer',
       'Who’s in the room.',
       'Founders running 7 to 9 figure businesses.',
       'Business moves faster when people trust each other.',
