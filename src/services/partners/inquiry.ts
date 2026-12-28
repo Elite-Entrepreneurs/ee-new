@@ -1,5 +1,5 @@
 import 'server-only';
-import { BUDGET_LABELS, INTEREST_LABELS, type InquiryInput } from '@/features/partners/schema';
+import { BUDGET_LABELS, type InquiryInput } from '@/features/partners/schema';
 import { getInquiryIntegrations, type InquiryIntegrations } from './config';
 import { saveInquiryToNotion } from './notion';
 
@@ -87,8 +87,6 @@ async function post(name: string, url: string, body: unknown, headers?: Record<s
   }
 }
 
-const interests = (input: InquiryInput) => input.interests.map((key) => INTEREST_LABELS[key]).join(', ');
-
 /** Flat JSON, so any CRM workflow or automation tool can map the fields without code. */
 function crmPayload(input: InquiryInput, meta: InquiryMeta) {
   const [firstName, ...rest] = input.name.split(/\s+/);
@@ -102,8 +100,7 @@ function crmPayload(input: InquiryInput, meta: InquiryMeta) {
     lastName: rest.join(' '),
     email: input.email,
     company: input.company,
-    interests: interests(input),
-    interestKeys: input.interests,
+    reason: input.reason,
     budget: BUDGET_LABELS[input.budget],
     budgetKey: input.budget,
     wantsDeck: input.wantsDeck ?? false,
@@ -124,10 +121,10 @@ function slackPayload(input: InquiryInput, meta: InquiryMeta, failed: string[]) 
         field('Company', input.company),
         field('Work email', input.email),
         field('Budget', BUDGET_LABELS[input.budget]),
-        field('Interested in', interests(input)),
         ...(input.wantsDeck ? [field('Partner deck', 'Requested')] : []),
       ],
     },
+    { type: 'section', text: { type: 'mrkdwn', text: `*Why they’re reaching out*\n${esc(input.reason)}` } },
     {
       type: 'context',
       elements: [{ type: 'mrkdwn', text: `Submission ${meta.submissionId} · ${meta.submittedAt.toISOString()}` }],

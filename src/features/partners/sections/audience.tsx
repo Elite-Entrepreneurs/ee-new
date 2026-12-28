@@ -3,7 +3,7 @@ import type { PartnersAudienceContent } from '@/services/content';
 
 /**
  * Who the events attract, in one statement. The detail is given on request: the link opens the
- * inquiry form with "The audience breakdown" already chosen.
+ * inquiry form with the request already written.
  */
 export function PartnersAudience({ content, inquiryHref }: { content: PartnersAudienceContent; inquiryHref: string }) {
   return (
@@ -14,7 +14,7 @@ export function PartnersAudience({ content, inquiryHref }: { content: PartnersAu
         </h2>
         <div className="pt-aud__more" data-reveal="fade">
           <p className="pt-aud__lead">{content.lead}</p>
-          <a className="tlink" href={inquiryHref} data-interest="audience">
+          <a className="tlink" href={inquiryHref} data-reason={content.request}>
             <span>{content.ctaLabel}</span>
             <ArrowIcon />
           </a>

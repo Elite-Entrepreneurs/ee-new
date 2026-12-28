@@ -298,6 +298,8 @@ export interface PartnersAudienceContent {
   /** Points to the form for the detail. */
   lead: string;
   ctaLabel: string;
+  /** Written into the form for people who follow the link. */
+  request: string;
 }
 
 export interface PartnersWhyContent {

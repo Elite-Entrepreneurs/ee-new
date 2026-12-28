@@ -7,12 +7,9 @@ import { ArrowIcon, ButtonLink, CheckIcon, SlotText } from '@/components/ee/prim
 import {
   BUDGET_LABELS,
   BUDGET_OPTIONS,
-  INTEREST_LABELS,
-  INTEREST_OPTIONS,
   inquirySchema,
   type InquiryInput,
   type InquiryResponse,
-  type InterestOption,
 } from '@/features/partners/schema';
 import { cn } from '@/lib/utils';
 import { track } from '@/lib/analytics/track';
@@ -38,13 +35,12 @@ function Field({ id, label, error, children }: { id: string; label: string; erro
   );
 }
 
-/** A question answered with chips: one choice (radio) or several (checkbox). */
+/** A question answered with chips, one choice. */
 function Chips<K extends string>({
   id,
   legend,
   options,
   labels,
-  multiple,
   error,
   field,
 }: {
@@ -52,7 +48,6 @@ function Chips<K extends string>({
   legend: string;
   options: readonly K[];
   labels: Record<K, string>;
-  multiple?: boolean;
   error?: { message?: string };
   field: UseFormRegisterReturn;
 }) {
@@ -64,8 +59,8 @@ function Chips<K extends string>({
       <legend className="fm-label">{legend}</legend>
       <div className="fm-chips">
         {options.map((option) => (
-          <label key={option} className={cn('fm-chip', multiple && 'fm-chip--check')}>
-            <input type={multiple ? 'checkbox' : 'radio'} value={option} required={!multiple} {...field} />
+          <label key={option} className="fm-chip">
+            <input type="radio" value={option} required {...field} />
             <span>{labels[option]}</span>
           </label>
         ))}
@@ -85,8 +80,9 @@ function emailHref(to: string, values: InquiryInput): string {
     `Name: ${values.name}`,
     `Company: ${values.company}`,
     `Email: ${values.email}`,
-    `Interested in: ${values.interests.map((key) => INTEREST_LABELS[key]).join(', ')}`,
     `Budget: ${BUDGET_LABELS[values.budget]}`,
+    '',
+    values.reason,
   ].join('\n');
   return `mailto:${to}?subject=${encodeURIComponent('Partnering with Elite Entrepreneurs')}&body=${encodeURIComponent(body)}`;
 }
@@ -131,22 +127,21 @@ export function InquiryForm({
       name: '',
       company: '',
       email: '',
-      interests: [],
+      reason: '',
       wantsDeck: false,
     },
     mode: 'onTouched',
   });
 
-  // Links elsewhere on the page lead here with their answer already picked: `data-interest`
-  // ticks an interest, `data-request-deck` ticks the deck box.
+  // Links elsewhere on the page lead here with their request already made: `data-reason` starts
+  // the message (never over something already written), `data-request-deck` ticks the deck box.
   useEffect(() => {
     const onClick = (event: MouseEvent) => {
-      const link = (event.target as Element | null)?.closest?.<HTMLElement>('[data-interest], [data-request-deck]');
+      const link = (event.target as Element | null)?.closest?.<HTMLElement>('[data-reason], [data-request-deck]');
       if (!link) return;
-      const interest = INTEREST_OPTIONS.find((option) => option === link.dataset.interest);
-      if (interest) {
-        const picked = new Set<InterestOption>(getValues('interests'));
-        setValue('interests', [...picked.add(interest)], { shouldValidate: true });
+      const { reason } = link.dataset;
+      if (reason) {
+        if (!getValues('reason').trim()) setValue('reason', reason, { shouldValidate: true });
       } else if (deckAvailable) {
         setValue('wantsDeck', true);
       }
@@ -263,15 +258,19 @@ export function InquiryForm({
             {input('email', 'email', 'email')}
           </Field>
         </div>
-        <Chips
-          id={id('interests')}
-          legend="What are you interested in?"
-          options={INTEREST_OPTIONS}
-          labels={INTEREST_LABELS}
-          multiple
-          error={errors.interests}
-          field={register('interests')}
-        />
+        <div className="fm-span">
+          <Field id={id('reason')} label="Tell us more about why you’re reaching out" error={errors.reason}>
+            <textarea
+              id={id('reason')}
+              className="fm-input fm-textarea"
+              rows={4}
+              aria-required="true"
+              aria-invalid={errors.reason ? true : undefined}
+              aria-describedby={errors.reason ? `${id('reason')}-error` : undefined}
+              {...register('reason')}
+            />
+          </Field>
+        </div>
         <Chips
           id={id('budget')}
           legend="What’s your budget?"

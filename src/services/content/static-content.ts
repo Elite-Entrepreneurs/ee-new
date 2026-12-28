@@ -657,6 +657,7 @@ const partnersPage: PartnersPageContent = {
     heading: 'Decision makers with the capital to invest.',
     lead: 'Reach out to us for a more detailed breakdown of the audience.',
     ctaLabel: 'Ask for the breakdown',
+    request: 'I’d like a detailed breakdown of your audience. ',
   },
 
   why: {

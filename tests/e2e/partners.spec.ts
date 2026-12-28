@@ -16,7 +16,7 @@ async function fillInquiry(page: Page) {
   await form.getByRole('textbox', { name: 'Name', exact: true }).fill('Test Person');
   await form.getByRole('textbox', { name: 'Company', exact: true }).fill('Test Co');
   await form.getByLabel('Work email').fill('test@example.test');
-  await chip(form, 'Year-round partnership');
+  await form.getByLabel(/why you’re reaching out/).fill('We want to sponsor a dinner for founders next spring.');
   await chip(form, '$10K to $25K');
   return form;
 }
@@ -81,10 +81,12 @@ test.describe('partners page', () => {
     await expect(page.locator('#inquiry form').getByRole('textbox', { name: 'Name', exact: true })).toBeFocused();
   });
 
-  test('asking for the audience breakdown ticks it in the form', async ({ page }) => {
+  test('asking for the audience breakdown starts the message', async ({ page }) => {
     await openInquiry(page);
     await page.getByRole('link', { name: 'Ask for the breakdown' }).click();
-    await expect(page.locator('#inquiry form').getByRole('checkbox', { name: 'The audience breakdown' })).toBeChecked();
+    await expect(page.locator('#inquiry form').getByLabel(/why you’re reaching out/)).toHaveValue(
+      /breakdown of your audience/,
+    );
   });
 
   test('inquiry form shows the confirmation only after the server accepts it', async ({ page }) => {
@@ -138,8 +140,8 @@ test.describe('partner inquiry API', () => {
         name: 'Bot',
         company: 'Bot Co',
         email: 'bot@example.test',
-        interests: ['one-event'],
-        budget: '5k-10k',
+        reason: 'A reason long enough to be accepted.',
+        budget: '10k-25k',
         submissionId: '00000000-0000-4000-8000-000000000000',
         website: 'https://spam.example',
       },

@@ -945,6 +945,7 @@ html.has-motion .pt-facts:not(.in-view)::before {
 }
 
 .fm-set .fm-label {
+  padding: 0; /* browsers indent a legend by 2px */
   margin-bottom: var(--space-xs);
 }
 
