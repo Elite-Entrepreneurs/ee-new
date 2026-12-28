@@ -14,28 +14,30 @@ colors:
   ivory-band: "#f7f0df"
   stone: "#efe8d6"
   muted: "#6b5754"
-  line: "#e8dfcd"
+  line: "#d9ccb4"
+  line-on-cream: "#d2c3a7"
+  line-control: "#94776b"
   accent-wash: "#f7f0df"
 typography:
   display:
     fontFamily: "Inter Tight, Geist, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(2.5rem, 1.35rem + 4.9vw, 5.75rem)"
+    fontSize: "clamp(2.5rem, 1rem + 5vw, 6rem)"
     fontWeight: 500
     lineHeight: 0.95
     letterSpacing: "-0.045em"
   headline:
     fontFamily: "Inter Tight, Geist, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(2rem, 1.35rem + 2.6vw, 3.5rem)"
+    fontSize: "clamp(2.25rem, 1rem + 3.4vw, 4.25rem)"
     fontWeight: 500
     lineHeight: 1.02
     letterSpacing: "-0.04em"
   title:
     fontFamily: "Inter Tight, Geist, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(1.5rem, 1.2rem + 1.1vw, 2.125rem)"
+    fontSize: "clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem)"
     fontWeight: 500
   body:
     fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "1rem"
+    fontSize: "1.0625rem"
     fontWeight: 400
     lineHeight: 1.6
   label:
@@ -44,11 +46,11 @@ typography:
     fontWeight: 400
     letterSpacing: "0.06em"
 rounded:
-  xs: "6px"
-  sm: "10px"
-  md: "16px"
-  lg: "24px"
-  xl: "32px"
+  print: "4px"
+  photo: "10px"
+  control: "10px"
+  cutout: "16px"
+  panel: "24px"
   pill: "999px"
 spacing:
   2xs: "4px"
@@ -64,15 +66,15 @@ components:
     backgroundColor: "{colors.brown}"
     textColor: "#ffffff"
     rounded: "{rounded.pill}"
-    padding: "0 6px 0 24px"
-    height: "50px"
+    padding: "0 5px 0 24px"
+    height: "52px"
   button-primary-hover:
     backgroundColor: "#65433f"
   button-secondary:
     backgroundColor: "{colors.raised}"
     textColor: "{colors.espresso}"
     rounded: "{rounded.pill}"
-    height: "50px"
+    height: "52px"
   tag:
     backgroundColor: "{colors.raised}"
     textColor: "{colors.deep-brown}"
@@ -81,12 +83,12 @@ components:
   input:
     backgroundColor: "{colors.ivory}"
     textColor: "{colors.espresso}"
-    rounded: "{rounded.sm}"
-    padding: "14px 16px"
+    rounded: "{rounded.control}"
+    padding: "13px 16px"
     height: "52px"
   panel:
     backgroundColor: "{colors.raised}"
-    rounded: "{rounded.lg}"
+    rounded: "{rounded.panel}"
 ---
 
 # Design System: Elite Entrepreneurs
@@ -124,7 +126,7 @@ From the EE Brand Guidelines (v1.0): maroon brown #492C2A, Paperwhite #F7F0DF, w
 - **Paperwhite** (ivory-band) and **Stone** (stone): alternate section bands and image placeholders.
 - **Espresso** (espresso): brand black, softened. All primary text.
 - **Muted** (muted): supporting copy and metadata (AA on every surface).
-- **Line** (line) and **Taupe** (taupe): hairlines; taupe for the stronger rule and tick marks.
+- **Line** (line, line-on-cream), **Taupe** (taupe) and **Control line** (line-control): see Borders.
 
 **The One Brown Rule.** Accent Brown is the only action color. Nothing else on a page competes with it.
 
@@ -138,21 +140,21 @@ From the EE Brand Guidelines (v1.0): maroon brown #492C2A, Paperwhite #F7F0DF, w
 **Character:** A tight, confident display cut over a calm, neutral reading face, with a mono for small facts. Every size comes from one role scale in `src/styles/ee/tokens.css`: display, h2, quote, title, statement, h3, large, lead, body, ui, small, label.
 
 ### Hierarchy
-- **Hero** (500, ~88px at 1440, 0.95): the homepage headline, at the Display size, above the wide photo.
-- **Display** (500, ~102px at 1440, 0.95): subpage hero headlines.
-- **Feature headline** (500, ~85px at 1440, 0.96): the one statement headline on the homepage (the story).
+- **Display** (500, ~88px at 1440, 0.95): page hero headlines, homepage included.
 - **Headline** (500, ~65px at 1440, 1.02): section headings. Every section heading uses this size, with `--head-gap` below it.
 - **Quote** (500, ~38px): testimonial quotes.
-- **Title** (500, ~39px): row and card titles.
+- **Title** (500, ~36px): row and card titles.
 - **Statement** (500, ~28px): argument lines and short statements.
-- **Body** (400, 16px, 1.6): reading copy, kept under ~70 characters per line.
+- **Body** (400, 17px, 1.6): reading copy, kept under ~70 characters per line.
 - **Label** (400, 12px, uppercase, +0.06em): mono indices, dates and metadata. Nothing on the site is smaller than 12px.
 
 **The Tracking Floor Rule.** Headlines are tight but never tighter than -0.045em (display) or -0.04em (everything else).
 
 ## Layout
 
-One spacing scale on a 4px base (spacing tokens above), plus fluid rhythm tokens that every page shares: `--hero-top` (nav to hero), `--hero-gap` (hero heading to its content), `--section-y` (top and bottom of every section, so two sections are always 2 × section-y apart), `--head-gap` (section header to content), `--block-gap` (one content block to the next) and `--row-y` (list rows). Headings with a statement directly under them sit tighter (`--space-lg`) because they read as one unit.
+One spacing scale on a 4px base (spacing tokens above), plus fluid rhythm tokens that every page shares: `--hero-top` (nav to hero), `--hero-gap` (hero heading to its content), `--section-y` (top and bottom of every section, so two sections are always 2 × section-y apart), `--head-gap` (section header to content), `--block-gap` (one content block to the next), `--row-y` (list rows) and `--band-y` (one-line bands: past partners, partner strip). `--card-pad` is for panels, `--tile-pad` for tiles. Headings with a statement directly under them sit tighter (`--space-lg`) because they read as one unit.
+
+Two neighbouring sections never share the same background, so every section has a visible start. Everything on a page, hero headline included, starts on the same left edge.
 
 Content sits in a 1320px container with fluid gutters. Breakpoints: 640, 768, 992px.
 
@@ -160,21 +162,49 @@ Content sits in a 1320px container with fluid gutters. Breakpoints: 640, 768, 99
 
 Mostly flat: depth comes from tonal bands (ivory, ivory band, stone, raised) and hairlines. Shadows are rare and warm (espresso-tinted), used on the nav pill once scrolled, form panels and date badges.
 
+## Borders
+
+What a line does decides how dark it is. If someone has to guess whether a thing can be clicked, its border is wrong.
+
+| Token | Job | Contrast |
+|---|---|---|
+| `--line` | Separates things you read: rows, panels, footer. Darkens by itself on cream. | ~1.5:1 |
+| `--line-strong` | Separates rows you can click: FAQ, calendar, name list, tabs. | ~2:1 |
+| `--line-control` | The edge of anything you click or type in: fields, chips, outline and round buttons. | 3:1 or better |
+| `--line-on-dark`, `--line-control-on-dark` | The same two jobs on maroon. | |
+
+Lists you read have a line above the first row and none below the last. Lists you click close at both ends.
+
 ## Shapes
 
-Softly rounded photo frames (16 to 24px), pill buttons, tags and nav, round arrow chips. Section rails are a hairline with small tick marks at each end, carrying a short mono label only when it adds something the heading does not say (never a section number, never a repeat of the heading). Page heroes open straight on the headline, with no tag above it. The overlapping inset photo is kept for a few signature moments (home hero, Sidequests, About story), not every section.
+The corner says what kind of thing it is:
+
+- **Pill** (`--r-pill`): something you press. Tags and the nav bar share it.
+- **10px** (`--r-photo`, `--r-control`): photos, tiles, form fields and notices.
+- **24px** (`--r-panel`): a panel holding a form, a quote or a call to action.
+- **4px** (`--r-print`): printed photos with a white border.
+- **Overlapping photos** sit in a `--cutout` ring (6px) with `--r-cutout`, so ring and photo corners run parallel.
+
+ Section rails are a hairline with small tick marks at each end, carrying a short mono label only when it adds something the heading does not say (never a section number, never a repeat of the heading). Page heroes open straight on the headline, with no tag above it. The overlapping inset photo is kept for a few signature moments (home hero, Sidequests, About story), not every section.
 
 ## Components
 
+### Control sizes
+Two heights for everything you press or type in: `--control` (52px: buttons, fields, email fields) and `--control-sm` (44px: menu bar, chips, round buttons). 44px is also the smallest touch target.
+
 ### Buttons
 - **Shape:** full pill with a round arrow chip that slides on hover.
-- **Primary:** Accent Brown with white text; hover darkens to Deep Brown; pressing scales to 0.98.
-- **Secondary:** Raised surface, espresso text, hairline border that darkens to espresso on hover.
+- **Primary:** Accent Brown with white text; hover lightens to #65433f; pressing scales to 0.98.
+- **Secondary:** Raised surface, espresso text, a `--line-control` border that darkens to espresso on hover.
 - **Disabled:** 55% opacity, not clickable.
+
+### Links
+- A text link has a quiet underline at rest; the full-strength one draws over it on hover. Hover always makes a link look more like a link, never less.
+- A tile or row that is a link carries the round arrow (`.hm-tile__go`, `.cal__go`). Tiles without the arrow are not clickable.
 
 ### Cards / Containers
 - Form and call-to-action panels: Raised, 24px radius, `--card-pad`, soft warm shadow.
-- Partner quote card: Raised, 16px radius, tighter padding (32 to 48px) than form panels so the quote leads. No card ever sits inside another card.
+- Partner quote card: Raised, 24px radius, tighter padding (32 to 48px) than form panels so the quote leads. No card ever sits inside another card.
 
 ### Inputs / Fields
 - 52px tall, 10px radius, a `--line-control` border (#94776b, 3:1 or better on ivory and raised) on the ivory ground; focus turns the border Accent Brown, lifts to Raised, and adds a soft brown ring. Errors use a deep red border and message.
@@ -183,7 +213,7 @@ Softly rounded photo frames (16 to 24px), pill buttons, tags and nav, round arro
 - Lucide only (`lucide-react`), through `ArrowIcon`, `CheckIcon` and `ICON_STROKE` in `src/components/ee/primitives.tsx`: 1.5px absolute stroke, sized to the text beside it. No emoji, no typed glyph arrows.
 
 ### Navigation
-- A floating raised pill, links centered, Request an Invite on the right. Hides on scroll down, returns on scroll up; becomes a full menu on mobile.
+- A floating raised pill, links centered, the current page filled in beige (hover is lighter, so where you are always outranks what you point at), Request an Invite on the right. Hides on scroll down, returns on scroll up; becomes a full menu on mobile.
 
 ## Do's and Don'ts
 

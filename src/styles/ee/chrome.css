@@ -35,7 +35,7 @@
   position: absolute;
   inset: 0 calc(var(--gutter) - 8px);
   z-index: -1;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   border: 1px solid var(--line);
   /* Near-opaque instead of a backdrop blur: a blur behind a sticky bar is re-rendered on
      every scroll frame and is one of the most common causes of scroll jank. */
@@ -44,7 +44,7 @@
 }
 
 .nav.is-scrolled .nav__bar::before {
-  box-shadow: 0 10px 30px -18px rgba(38, 22, 21, 0.3);
+  box-shadow: var(--shadow-md);
 }
 
 .nav.is-open .nav__bar::before {
@@ -55,7 +55,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-xs);
-  padding-left: 14px;
+  padding-left: var(--space-md);
   color: var(--ink);
   flex: none;
 }
@@ -92,9 +92,9 @@
   position: relative;
   display: inline-flex;
   align-items: center;
-  height: 40px;
+  height: var(--control-sm);
   padding: 0 var(--space-md);
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   font-size: var(--fs-ui);
   color: var(--ink-soft);
   transition:
@@ -104,31 +104,32 @@
 
 .nav__link:hover {
   color: var(--ink);
-  background: var(--stone);
+  background: var(--accent-wash);
 }
 
 .nav__link.is-active {
   color: var(--ink);
-  background: var(--accent-wash);
+  background: var(--c-beige); /* where you are always outranks what you point at */
 }
 
 .nav__actions {
   display: flex;
   align-items: center;
   gap: var(--space-xs);
-  padding-right: 2px;
+  /* Same gap to the end of the pill as above and below the button. */
+  padding-right: calc((var(--nav-h) - var(--control-sm)) / 2 - var(--space-xs));
 }
 
 .nav__cta {
-  min-height: 46px;
+  min-height: var(--control-sm);
 }
 
 .nav__toggle {
   display: none;
-  width: 46px;
-  height: 46px;
+  width: var(--control-sm);
+  height: var(--control-sm);
   border-radius: 50%;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-control);
   background: var(--white);
   align-items: center;
   justify-content: center;
@@ -183,10 +184,6 @@
 @media (max-width: 479px) {
   .nav__cta {
     display: none;
-  }
-
-  .nav__actions {
-    padding-right: 6px;
   }
 }
 
@@ -349,6 +346,10 @@
 }
 
 .footer__link {
+  /* Taller than the text, so the row is easy to hit; the margin keeps the list spacing. */
+  display: inline-block;
+  padding-block: 6px;
+  margin-block: -6px;
   font-size: var(--fs-ui);
   color: var(--ink-soft);
   transition: color var(--t-fast) var(--ease);
@@ -361,7 +362,6 @@
 /* Touch screens: a 44px tap area around each footer link, without changing the spacing. */
 @media (pointer: coarse) {
   .footer__link {
-    display: inline-block;
     padding-block: 12px;
     margin-block: -12px;
   }

@@ -8,7 +8,7 @@
 
 .iv {
   padding-top: var(--hero-top);
-  padding-bottom: calc(var(--section-y) * 1.5);
+  padding-bottom: var(--section-y);
 }
 
 .iv__grid {
@@ -57,6 +57,10 @@
   color: var(--ink-soft);
 }
 
+.iv__step:last-child {
+  border-bottom: 0;
+}
+
 .iv__step strong {
   font-weight: 500;
   color: var(--ink);
@@ -80,7 +84,7 @@
 
 .iv__panel {
   padding: var(--card-pad);
-  border-radius: var(--r-lg);
+  border-radius: var(--r-panel);
   background: var(--white);
   border: 1px solid var(--line);
   box-shadow: var(--shadow-md);
@@ -180,10 +184,10 @@ html:has(.iv-modal[open]) {
   padding: 0;
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: var(--r-xl);
+  border-radius: var(--r-panel);
   background: var(--white);
   color: var(--ink);
-  box-shadow: 0 40px 80px -30px rgba(38, 22, 21, 0.5);
+  box-shadow: var(--shadow-modal);
 }
 
 .iv-modal[open] {
@@ -243,9 +247,9 @@ html:has(.iv-modal[open]) {
   display: inline-grid;
   flex: none;
   place-items: center;
-  width: 2.5rem;
+  width: var(--control-sm);
   aspect-ratio: 1;
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--line-control);
   border-radius: 50%;
   color: var(--c-deep);
   transition: background-color var(--t-med) var(--ease);
@@ -297,7 +301,7 @@ html:has(.iv-modal[open]) {
 .iv-progress__bar {
   height: 4px;
   overflow: hidden;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   background: var(--line);
 }
 
@@ -335,7 +339,20 @@ html:has(.iv-modal[open]) {
   z-index: 2;
   margin: var(--space-xl) -4px 0;
   padding: var(--space-md) 4px var(--space-lg);
-  background: var(--white);
+  border-top: 0;
+  /* The bar is 4px wider for focus rings; its line stops at the fields' edges. */
+  background:
+    linear-gradient(var(--line) 0 0) 50% 0 / calc(100% - 8px) 1px no-repeat,
+    var(--white);
+}
+
+/* On the page the panel already pads the form; the sticky bars' own padding would double it. */
+.iv__panel .iv-progress {
+  margin-top: calc(-1 * var(--space-sm));
+}
+
+.iv__panel .iv-form--stepped .fm-actions {
+  margin-bottom: calc(-1 * var(--space-lg));
 }
 
 @media (max-width: 640px) {

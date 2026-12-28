@@ -76,7 +76,7 @@
       "refersTo": "button-primary",
       "description": "The one action color, with a sliding arrow chip.",
       "html": "<a class=\"ds-btn\">Request an Invite <span class=\"ds-chip\">→</span></a>",
-      "css": ".ds-btn{display:inline-flex;align-items:center;gap:12px;min-height:50px;padding:0 6px 0 24px;border-radius:999px;background:#8b6348;color:#fff;font:500 15px Geist,system-ui,sans-serif;transition:background-color .38s cubic-bezier(.22,1,.36,1)}.ds-btn:hover{background:#594233}.ds-btn:focus-visible{outline:2px solid #8b6348;outline-offset:3px}.ds-chip{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.16)}"
+      "css": ".ds-btn{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 5px 0 24px;border-radius:999px;background:#492c2a;color:#fff;font:500 15px Geist,system-ui,sans-serif;transition:background-color .38s cubic-bezier(.22,1,.36,1)}.ds-btn:hover{background:#492c2a}.ds-btn:focus-visible{outline:2px solid #492c2a;outline-offset:3px}.ds-chip{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.16)}"
     },
     {
       "name": "Secondary Button",
@@ -84,7 +84,7 @@
       "refersTo": "button-secondary",
       "description": "Quiet alternative action.",
       "html": "<a class=\"ds-btn2\">Partner with us</a>",
-      "css": ".ds-btn2{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:999px;background:#fbf8f3;color:#302820;border:1px solid #ddd0bf;font:500 15px Geist,system-ui,sans-serif;transition:border-color .38s}.ds-btn2:hover{border-color:#302820}"
+      "css": ".ds-btn2{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:999px;background:#ffffff;color:#231f1e;border:1px solid #94776b;font:500 15px Geist,system-ui,sans-serif;transition:border-color .38s}.ds-btn2:hover{border-color:#231f1e}"
     },
     {
       "name": "Input",
@@ -92,7 +92,7 @@
       "refersTo": "input",
       "description": "Form field with a soft brown focus ring.",
       "html": "<input class=\"ds-input\" placeholder=\"Work email\">",
-      "css": ".ds-input{min-height:52px;padding:14px 16px;border-radius:10px;border:1px solid #ddd0bf;background:#f5f0e8;color:#302820;font:16px Geist,system-ui,sans-serif}.ds-input::placeholder{color:#65564a}.ds-input:focus{outline:none;border-color:#8b6348;background:#fbf8f3;box-shadow:0 0 0 4px rgba(139,99,72,.14)}"
+      "css": ".ds-input{min-height:52px;padding:13px 16px;border-radius:10px;border:1px solid #94776b;background:#fbf9f4;color:#231f1e;font:16px Geist,system-ui,sans-serif}.ds-input::placeholder{color:#6b5754}.ds-input:focus{outline:none;border-color:#492c2a;background:#ffffff;box-shadow:0 0 0 4px rgba(139,99,72,.14)}"
     },
     {
       "name": "Tag",
@@ -100,7 +100,7 @@
       "refersTo": "tag",
       "description": "Small pill label.",
       "html": "<span class=\"ds-tag\">Toronto</span>",
-      "css": ".ds-tag{display:inline-flex;align-items:center;height:28px;padding:0 11px;border-radius:999px;border:1px solid #ddd0bf;background:#fbf8f3;color:#594233;font:500 12px Geist,system-ui,sans-serif}"
+      "css": ".ds-tag{display:inline-flex;align-items:center;height:28px;padding:0 11px;border-radius:999px;border:1px solid #94776b;background:#ffffff;color:#492c2a;font:500 12px Geist,system-ui,sans-serif}"
     }
   ],
   "narrative": {

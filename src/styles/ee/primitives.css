@@ -14,6 +14,7 @@
 }
 
 .section--ivory {
+  --line: var(--line-on-cream);
   background: var(--ivory);
 }
 
@@ -145,7 +146,7 @@
   height: 0.86em;
   margin-inline: 0.04em;
   vertical-align: -0.06em;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   overflow: hidden;
   background: var(--stone);
 }
@@ -177,7 +178,7 @@
   width: 92px;
   height: 104px;
   flex: none;
-  border-radius: var(--r-md);
+  border-radius: var(--r-photo);
   background: var(--white);
   border: 1px solid var(--line);
   box-shadow: var(--shadow-sm);
@@ -256,9 +257,10 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-sm);
-  min-height: 50px;
-  padding: 0 6px 0 var(--space-lg);
-  border-radius: 999px;
+  min-height: var(--control);
+  /* The arrow chip sits the same distance from the top, bottom and right edge. */
+  padding: 0 5px 0 var(--space-lg);
+  border-radius: var(--r-pill);
   border: 1px solid var(--btn-border);
   background: var(--btn-bg);
   color: var(--btn-fg);
@@ -284,8 +286,8 @@
 .btn__chip {
   display: grid;
   place-items: center;
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   background: var(--chip-bg);
   overflow: hidden;
@@ -330,7 +332,7 @@
 .btn--secondary {
   --btn-bg: var(--white);
   --btn-fg: var(--ink);
-  --btn-border: var(--line);
+  --btn-border: var(--line-control);
   --chip-bg: var(--stone);
 }
 
@@ -346,14 +348,14 @@
 }
 
 .btn--sm {
-  min-height: 42px;
-  padding: 0 var(--space-2xs) 0 18px;
+  min-height: var(--control-sm);
+  padding: 0 var(--space-2xs) 0 var(--space-md);
   gap: var(--space-xs);
   font-size: var(--fs-small);
 }
 
 .btn--sm:not(:has(.btn__chip)) {
-  padding: 0 18px;
+  padding: 0 var(--space-md);
 }
 
 .btn--sm .btn__chip {
@@ -364,10 +366,10 @@
 .round-btn {
   display: grid;
   place-items: center;
-  width: 48px;
-  height: 48px;
+  width: var(--control-sm);
+  height: var(--control-sm);
   border-radius: 50%;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-control);
   background: var(--white);
   color: var(--ink);
   transition:
@@ -400,7 +402,10 @@
   font-size: var(--fs-ui);
   font-weight: 500;
   color: var(--ink);
-  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  /* A quiet underline says link at rest; the full-strength one draws over it on hover. */
+  background:
+    linear-gradient(currentColor, currentColor) 0 100% / 0% 1px no-repeat,
+    linear-gradient(color-mix(in srgb, currentColor 50%, transparent) 0 0) 0 100% / 100% 1px no-repeat;
   padding-bottom: 3px;
   transition: background-size var(--t-med) var(--ease);
 }
@@ -420,8 +425,9 @@
 }
 
 .tlink:hover {
-  background-size: 0% 1px;
-  background-position: 100% 100%;
+  background-size:
+    100% 1px,
+    100% 1px;
 }
 
 .tlink .btn__icon {
@@ -442,8 +448,8 @@
   align-items: center;
   gap: var(--space-2xs);
   height: 28px;
-  padding: 0 11px;
-  border-radius: 999px;
+  padding: 0 var(--space-sm);
+  border-radius: var(--r-pill);
   border: 1px solid var(--line);
   background: var(--white);
   font-size: var(--fs-label);
@@ -496,7 +502,7 @@
 .media {
   position: relative;
   overflow: hidden;
-  border-radius: var(--r-lg);
+  border-radius: var(--r-photo);
   background: var(--stone);
 }
 
@@ -542,8 +548,8 @@
 .nl__field {
   display: flex;
   gap: var(--space-xs);
-  padding: 6px;
-  border-radius: 999px;
+  padding: 3px;
+  border-radius: var(--r-pill);
   border: 1px solid var(--line-control);
   background: var(--white);
   transition:
@@ -553,14 +559,14 @@
 
 .nl__field:focus-within {
   border-color: var(--accent);
-  box-shadow: 0 0 0 4px rgba(73, 44, 42, 0.12);
+  box-shadow: var(--halo);
 }
 
 .nl__input {
   flex: 1;
   min-width: 0;
-  height: 50px;
-  padding: 0 18px;
+  height: var(--control-sm);
+  padding: 0 var(--space-md);
   border: 0;
   background: transparent;
   font-size: var(--fs-body);
@@ -580,9 +586,9 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-xs);
-  height: 50px;
-  padding: 0 22px;
-  border-radius: 999px;
+  height: var(--control-sm);
+  padding: 0 var(--space-lg);
+  border-radius: var(--r-pill);
   background: var(--accent);
   color: var(--on-dark);
   font-size: var(--fs-ui);
@@ -617,7 +623,7 @@
 }
 
 .nl__error {
-  padding-left: 18px;
+  padding-left: var(--space-md);
   font-size: var(--fs-small);
   color: var(--c-error);
 }
@@ -626,9 +632,9 @@
   display: flex;
   align-items: center;
   gap: var(--space-xs);
-  min-height: 64px;
+  min-height: var(--control);
   padding: 0 var(--space-lg);
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   background: var(--white);
   border: 1px solid var(--line);
   font-weight: 500;
@@ -642,7 +648,7 @@
 @media (max-width: 419px) {
   .nl__field {
     flex-direction: column;
-    border-radius: var(--r-lg);
+    border-radius: var(--r-panel);
   }
 
   /* Stacked: keep the field's own height instead of letting it shrink. */

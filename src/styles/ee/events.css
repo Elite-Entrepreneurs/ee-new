@@ -63,7 +63,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-sm);
-  margin-top: clamp(2rem, 1rem + 3vw, 4rem);
+  margin-top: var(--hero-gap);
 }
 
 .ev-strip__photo {
@@ -141,13 +141,17 @@
 }
 
 .ev-intro__list {
-  border-top: 1px solid var(--ink);
+  border-top: 1px solid var(--line);
 }
 
 .ev-intro__item {
   display: grid;
   padding-block: var(--space-lg);
   border-bottom: 1px solid var(--line);
+}
+
+.ev-intro__item:last-child {
+  border-bottom: 0;
 }
 
 .ev-intro__name {
@@ -192,15 +196,15 @@
   right: clamp(-0.5rem, -2vw, -2.5rem);
   bottom: clamp(1.5rem, 1rem + 3vw, 4rem);
   width: clamp(110px, 24%, 220px);
-  padding: 6px;
+  padding: var(--cutout);
   background: var(--bg);
-  border-radius: var(--r-sm);
+  border-radius: var(--r-cutout);
   box-shadow: var(--shadow-md);
 }
 
 .ev-fifteen__inset .media {
   aspect-ratio: 4 / 5;
-  border-radius: var(--r-xs);
+  border-radius: var(--r-photo);
 }
 
 @media (max-width: 767px) {
@@ -343,6 +347,10 @@ html:not(.has-motion) .ev-seats li {
 }
 
 .ev-quests__idea:last-child {
+  border-bottom: 0;
+}
+
+.ev-quests__idea:last-child {
   color: var(--muted);
 }
 
@@ -363,7 +371,7 @@ html:not(.has-motion) .ev-seats li {
   align-items: stretch;
   margin-top: var(--space-2xl);
   border: 1px solid var(--line-strong);
-  border-radius: var(--r-xs);
+  border-radius: var(--r-control);
   background: var(--white);
   font-size: var(--fs-small);
 }
@@ -440,16 +448,16 @@ html:not(.has-motion) .ev-seats li {
   left: clamp(-2.5rem, -3vw, -0.5rem);
   bottom: 0;
   width: 44%;
-  padding: 6px 6px 22px;
+  padding: var(--space-xs) var(--space-xs) var(--space-lg);
   background: var(--white);
-  border-radius: var(--r-xs);
+  border-radius: var(--r-print);
   box-shadow: var(--shadow-md);
   rotate: -4deg;
 }
 
 .ev-quests__snap .media {
   aspect-ratio: 1;
-  border-radius: 3px;
+  border-radius: 0;
 }
 
 @media (max-width: 767px) {
@@ -544,15 +552,15 @@ html:not(.has-motion) .ev-seats li {
   left: clamp(-2.5rem, -2vw, -0.5rem);
   top: clamp(1.5rem, 1rem + 3vw, 4rem);
   width: clamp(90px, 22%, 240px);
-  padding: 6px;
+  padding: var(--cutout);
   background: var(--bg);
-  border-radius: var(--r-sm);
+  border-radius: var(--r-cutout);
   box-shadow: var(--shadow-md);
 }
 
 .ev-five__inset .media {
   aspect-ratio: 4 / 5;
-  border-radius: var(--r-xs);
+  border-radius: var(--r-photo);
 }
 
 @media (max-width: 767px) {
@@ -623,6 +631,7 @@ html:not(.has-motion) .ev-seats li {
 /* ─── 7. Good to know ─────────────────────────────────────────────────────── */
 
 .ev-faq {
+  --line: var(--line-on-cream);
   background: var(--ivory);
 }
 
@@ -703,7 +712,7 @@ html:not(.has-motion) .ev-seats li {
 .fif-hero__grid {
   display: grid;
   gap: var(--space-2xl);
-  margin-top: clamp(2rem, 1rem + 3vw, 4rem);
+  margin-top: var(--hero-gap);
 }
 
 .fif-hero__photo {
@@ -715,7 +724,7 @@ html:not(.has-motion) .ev-seats li {
 }
 
 .fif-facts {
-  border-top: 1px solid var(--ink);
+  border-top: 1px solid var(--line);
 }
 
 .fif-facts__row {
@@ -726,6 +735,10 @@ html:not(.has-motion) .ev-seats li {
   border-bottom: 1px solid var(--line);
   font-size: var(--fs-body);
   line-height: 1.45;
+}
+
+.fif-facts__row:last-child {
+  border-bottom: 0;
 }
 
 .fif-facts dt {
@@ -759,7 +772,7 @@ html:not(.has-motion) .ev-seats li {
 
 .fif-seat__step {
   padding-top: var(--space-lg);
-  border-top: 1px solid var(--line-strong);
+  border-top: 1px solid var(--line);
 }
 
 @media (min-width: 992px) {

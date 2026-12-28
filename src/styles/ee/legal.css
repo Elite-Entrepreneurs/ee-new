@@ -11,7 +11,7 @@
 .lg__draft {
   padding: var(--space-md) var(--space-lg);
   border: 1px solid var(--line-control);
-  border-radius: var(--r-md);
+  border-radius: var(--r-control);
   background: var(--white);
 }
 

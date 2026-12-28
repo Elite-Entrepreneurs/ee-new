@@ -76,21 +76,16 @@
   align-items: center;
 }
 
-/* Photography sits in tight, lightly rounded frames. */
-.media {
-  border-radius: var(--r-sm);
-}
-
 /* A photo that overlaps its neighbour is cut out of the page with a ring of background. */
 .hm-cutout .media,
 .hm-cutout {
-  box-shadow: 0 0 0 6px var(--bg);
+  box-shadow: 0 0 0 var(--cutout) var(--bg);
 }
 
 /* ─── 1. Hero ─────────────────────────────────────────────────────────────── */
 
 .hm-hero {
-  padding-top: calc(var(--hero-top) + var(--space-lg));
+  padding-top: var(--hero-top);
 }
 
 /* Headline left, lead and buttons beside it; room to breathe above the photo. */
@@ -98,12 +93,11 @@
   display: grid;
   gap: var(--space-xl);
   align-items: end;
-  margin-bottom: clamp(3.5rem, 2rem + 4vw, 5.5rem);
+  margin-bottom: var(--block-gap);
 }
 
 .hm-hero__title {
   max-width: 9.5em;
-  margin-left: -0.04em;
   font-family: var(--font-display);
   font-size: var(--fs-display);
   font-weight: 500;
@@ -159,9 +153,9 @@
   gap: var(--space-xs);
   width: min(100%, 20rem);
   padding: var(--space-lg);
-  border-radius: var(--r-sm);
+  border-radius: var(--r-photo);
   background: var(--white);
-  box-shadow: 0 18px 36px -22px rgba(38, 22, 21, 0.5);
+  box-shadow: var(--shadow-float);
   color: var(--ink);
   text-decoration: none;
   pointer-events: auto;
@@ -346,7 +340,7 @@
 
 .hm-why__inset .media {
   aspect-ratio: 4 / 3;
-  box-shadow: 0 0 0 6px var(--bg);
+  box-shadow: 0 0 0 var(--cutout) var(--bg);
 }
 
 .hm-why__body {
@@ -405,6 +399,7 @@
 
 /* The page alternates plain and tinted: voices, who and photos are tinted; ways and calendar plain; the ask is dark. */
 .hm-aud {
+  --line: var(--line-on-cream);
   background: var(--ivory);
 }
 
@@ -502,7 +497,7 @@
 }
 
 .cal__list {
-  border-top: 1px solid var(--ink);
+  border-top: 1px solid var(--line-strong);
 }
 
 .cal__row {
@@ -587,7 +582,7 @@
   width: min(100%, 220px);
   aspect-ratio: 1; /* Luma covers are square posters; never crop their lettering */
   overflow: hidden;
-  border-radius: var(--r-sm);
+  border-radius: var(--r-photo);
   background: var(--stone);
 }
 
@@ -609,9 +604,9 @@
 .cal__tag {
   display: inline-flex;
   align-items: center;
-  min-height: 34px;
-  padding: 0 14px;
-  border-radius: 999px;
+  min-height: 28px;
+  padding: 0 var(--space-sm);
+  border-radius: var(--r-pill);
   background: rgba(38, 22, 21, 0.07);
   color: var(--ink-soft);
   max-width: 100%;
@@ -624,10 +619,10 @@
   right: 0;
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: var(--control-sm);
+  height: var(--control-sm);
   border-radius: 50%;
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--line-control);
   color: var(--ink);
   transition:
     background-color var(--t-med) var(--ease),
@@ -652,7 +647,7 @@
 
   .cal__tags {
     grid-column: 2;
-    padding-right: 56px;
+    padding-right: calc(var(--control-sm) + var(--space-sm));
   }
 }
 
@@ -681,7 +676,7 @@
   }
 
   .cal__head-side {
-    padding-left: clamp(2rem, 3vw, 3rem);
+    padding-left: var(--head-gap);
     padding-bottom: var(--space-sm);
   }
 
@@ -701,7 +696,7 @@
 
   .cal__right {
     grid-template-columns: clamp(140px, 12.5vw, 180px) minmax(0, 1fr);
-    padding-left: clamp(2rem, 3vw, 3rem);
+    padding-left: var(--head-gap);
     column-gap: var(--space-xl);
   }
 
@@ -739,7 +734,7 @@
   position: relative;
   height: clamp(560px, 78vh, 780px);
   overflow: hidden;
-  border-radius: var(--r-sm);
+  border-radius: var(--r-photo);
   border: 1px solid var(--line);
   background: var(--white);
 }
@@ -781,7 +776,7 @@
   width: 100%;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  border-radius: var(--r-sm);
+  border-radius: var(--r-photo);
   background: var(--c-espresso);
 }
 
@@ -817,7 +812,7 @@
 
 .recap__play:focus-visible {
   outline-offset: -6px;
-  border-radius: var(--r-sm);
+  border-radius: var(--r-photo);
 }
 
 .recap__disc {
@@ -890,7 +885,7 @@
   height: var(--h);
   aspect-ratio: 3 / 2;
   overflow: hidden;
-  border-radius: var(--r-sm);
+  border-radius: var(--r-photo);
   background: var(--stone);
 }
 
@@ -957,6 +952,7 @@
 /* ─── 8. What people say ──────────────────────────────────────────────────── */
 
 .hm-tst {
+  --line: var(--line-on-cream);
   background: var(--ivory);
 }
 
@@ -974,7 +970,7 @@
   width: min(54%, 240px);
   aspect-ratio: 4 / 5;
   overflow: hidden;
-  border-radius: var(--r-sm);
+  border-radius: var(--r-photo);
   background: var(--stone);
 }
 
@@ -1079,7 +1075,7 @@
 
 .tst__people {
   align-self: start;
-  border-top: 1px solid var(--ink);
+  border-top: 1px solid var(--line-strong);
 }
 
 .tst__pick {
@@ -1088,22 +1084,16 @@
   gap: var(--space-sm);
   align-items: center;
   width: 100%;
-  padding-block: 14px;
-  border-bottom: 1px solid var(--line);
+  padding-block: var(--space-md);
+  border-bottom: 1px solid var(--line-strong);
   text-align: left;
   color: var(--muted);
-  transition:
-    color var(--t-med) var(--ease),
-    padding var(--t-med) var(--ease);
+  transition: color var(--t-med) var(--ease);
 }
 
 .tst__pick:hover,
 .tst__pick.is-active {
   color: var(--ink);
-}
-
-.tst__pick.is-active {
-  padding-left: var(--space-sm);
 }
 
 .tst__avatar {
@@ -1180,10 +1170,6 @@
     text-align: center;
   }
 
-  .tst__pick.is-active {
-    padding-left: 0;
-  }
-
   .tst__avatar {
     width: 52px;
   }
@@ -1201,7 +1187,7 @@
 @media (min-width: 992px) {
   .tst {
     grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3.4fr);
-    column-gap: clamp(2rem, 4vw, 4.5rem);
+    column-gap: var(--col-gap);
     align-items: stretch;
   }
 
@@ -1223,7 +1209,7 @@
   align-items: center;
   justify-items: start;
   padding-block: var(--space-xl);
-  border-top: 1px solid var(--ink);
+  border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
 
@@ -1358,7 +1344,7 @@
   grid-template-columns: 24px minmax(0, 1fr);
   gap: var(--space-2xs) var(--space-md);
   padding-block: var(--space-lg);
-  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  border-top: 1px solid var(--line-on-dark);
 }
 
 .hm-invite__icon {
@@ -1387,7 +1373,7 @@
 
 /* Partners are the secondary audience: one quiet line after the founder close, not a second hero. */
 .hm-partner {
-  padding-block: var(--space-2xl);
+  padding-block: var(--band-y);
   border-top: 1px solid var(--line);
 }
 
@@ -1602,7 +1588,7 @@
   height: clamp(12rem, 7rem + 18vw, 24rem);
   margin-top: var(--space-md);
   overflow: hidden;
-  border-radius: var(--r-xs);
+  border-radius: var(--r-photo);
   clip-path: inset(0 0 100% 0);
   transition: clip-path 0.8s var(--ease);
 }
@@ -1722,6 +1708,7 @@
 
 .hm-story {
   --accent-ink: var(--c-deep); /* AA on the tinted band */
+  --line: var(--line-on-cream);
   background: var(--ivory);
 }
 
@@ -1800,9 +1787,9 @@
   min-height: 17rem;
   display: flex;
   align-items: flex-end;
-  padding: var(--space-lg);
+  padding: var(--tile-pad);
   overflow: hidden;
-  border-radius: var(--r-sm);
+  border-radius: var(--r-photo);
   color: var(--c-ivory);
 }
 
@@ -1827,7 +1814,8 @@
 
 /* Static (not absolute) so the link's click area is the whole tile, not just this block. */
 .hm-tile__text {
-  width: 100%;
+  flex: 1;
+  min-width: 0;
 }
 
 .hm-tile__name {
@@ -1860,6 +1848,23 @@
 }
 
 /* The whole tile is the link. */
+/* The whole tile is a link, so it carries the same round arrow as the calendar rows. */
+.hm-tile__go {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--control-sm);
+  height: var(--control-sm);
+  margin-left: var(--space-md);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  color: var(--c-ivory);
+  transition:
+    background-color var(--t-med) var(--ease),
+    border-color var(--t-med) var(--ease),
+    color var(--t-med) var(--ease);
+}
+
 .hm-tile__link {
   color: inherit;
   text-decoration: none;
@@ -1882,6 +1887,12 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
+  .hm-tile:hover .hm-tile__go {
+    background: var(--c-ivory);
+    border-color: var(--c-ivory);
+    color: var(--c-brown);
+  }
+
   .hm-tile:hover img {
     transform: scale(1.04);
   }
@@ -1935,6 +1946,7 @@
   --accent-ink: var(--c-deep); /* AA on the tinted band */
   --gh: 62vw; /* height of the video frame; every print is sized from it */
   --prints-edge: calc(max(0px, (100vw - var(--container) - var(--gutter) * 2) / 2) + var(--gutter));
+  --line: var(--line-on-cream);
   background: var(--ivory);
   overflow: clip;
 }
@@ -2008,16 +2020,15 @@
 }
 
 .hm-print__mat {
-  padding: 12px;
-  border-radius: 4px;
+  padding: var(--space-sm);
+  border-radius: var(--r-print);
   background: var(--white);
-  box-shadow: 0 18px 36px -24px rgba(38, 22, 21, 0.45);
+  box-shadow: var(--shadow-float);
 }
 
 .hm-print__frame {
   position: relative;
   overflow: hidden;
-  border-radius: 2px;
 }
 
 .hm-print__frame img {

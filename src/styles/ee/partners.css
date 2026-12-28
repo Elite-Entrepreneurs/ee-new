@@ -49,7 +49,7 @@
 
 .pt-hero {
   padding-top: var(--hero-top);
-  padding-bottom: var(--space-3xl);
+  padding-bottom: var(--band-y);
 }
 
 .pt-hero__title {
@@ -225,11 +225,6 @@ html.has-motion .pt-facts:not(.in-view)::before {
 
 /* ─── 2. Who's in the room ────────────────────────────────────────────────── */
 
-.pt-aud {
-  --accent-ink: var(--c-deep); /* AA on the tinted band */
-  background: var(--ivory);
-}
-
 .pt-aud__layout {
   display: grid;
   gap: var(--space-xl) var(--col-gap);
@@ -263,6 +258,7 @@ html.has-motion .pt-facts:not(.in-view)::before {
 /* ─── 4. What partners get ────────────────────────────────────────────────── */
 
 .pt-get {
+  --line: var(--line-on-cream);
   background: var(--ivory);
 }
 
@@ -291,8 +287,8 @@ html.has-motion .pt-facts:not(.in-view)::before {
   flex-direction: column;
   justify-content: space-between;
   gap: var(--space-xl);
-  padding: clamp(1.125rem, 0.9rem + 1vw, 1.75rem);
-  border-radius: var(--r-sm);
+  padding: var(--tile-pad);
+  border-radius: var(--r-photo);
   overflow: hidden;
   background: var(--white);
   color: var(--ink);
@@ -463,9 +459,6 @@ html.has-motion .pt-facts:not(.in-view)::before {
   overflow-x: auto;
   scrollbar-width: none;
   border-bottom: 1px solid var(--line-strong);
-  /* Room for focus rings inside the scroller. */
-  padding: var(--space-2xs) var(--space-2xs) 0;
-  margin: -4px -4px 0;
 }
 
 .ps__tabs::-webkit-scrollbar {
@@ -497,6 +490,22 @@ html.has-motion .pt-facts:not(.in-view)::before {
   transform: scaleX(0);
   transform-origin: left;
   transition: transform var(--t-med) var(--ease);
+}
+
+/* Drawn inside: the scroller would clip a ring outside the tab. */
+.ps__tab:focus-visible {
+  outline-offset: -2px;
+}
+
+@media (min-width: 768px) {
+  /* The first name lines up with the heading above it. */
+  .ps__tab:first-child {
+    padding-left: 0;
+  }
+
+  .ps__tab:first-child::after {
+    left: 0;
+  }
 }
 
 .ps__tab:hover {
@@ -538,7 +547,7 @@ html.has-motion .pt-facts:not(.in-view)::before {
 .ps__panel:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 6px;
-  border-radius: var(--r-md);
+  border-radius: var(--r-panel);
 }
 
 .ps__swap {
@@ -558,7 +567,7 @@ html.has-motion .pt-facts:not(.in-view)::before {
   gap: var(--space-xl);
   /* A quote card, not a form panel: tighter than --card-pad so the quote leads. */
   padding: var(--space-xl);
-  border-radius: var(--r-md);
+  border-radius: var(--r-panel);
   background: var(--white);
   border: 1px solid var(--line);
 }
@@ -568,7 +577,7 @@ html.has-motion .pt-facts:not(.in-view)::before {
   overflow: hidden;
   width: min(100%, 15rem);
   aspect-ratio: 4 / 5;
-  border-radius: var(--r-sm);
+  border-radius: var(--r-photo);
   background: var(--stone);
 }
 
@@ -662,8 +671,8 @@ html.has-motion .pt-facts:not(.in-view)::before {
 .pt-past {
   --ink: var(--on-dark);
   --muted: rgba(255, 255, 255, 0.76);
-  --line: rgba(255, 255, 255, 0.2);
-  padding-block: clamp(2.5rem, 2rem + 2.5vw, 4.5rem);
+  --line: var(--line-on-dark);
+  padding-block: var(--band-y);
   background: var(--c-espresso);
   color: var(--on-dark);
 }
@@ -714,7 +723,7 @@ html.has-motion .pt-facts:not(.in-view)::before {
 /* ─── 9. Partnership inquiry ──────────────────────────────────────────────── */
 
 .pt-inq {
-  padding-bottom: calc(var(--section-y) * 1.5);
+  padding-bottom: var(--section-y);
 }
 
 .pt-inq__grid {
@@ -738,7 +747,7 @@ html.has-motion .pt-facts:not(.in-view)::before {
 
 .pt-inq__panel {
   padding: var(--card-pad);
-  border-radius: var(--r-lg);
+  border-radius: var(--r-panel);
   background: var(--white);
   border: 1px solid var(--line);
   box-shadow: var(--shadow-md);
@@ -818,9 +827,9 @@ html.has-motion .pt-facts:not(.in-view)::before {
 
 .fm-input {
   width: 100%;
-  min-height: 52px;
-  padding: 14px var(--space-md);
-  border-radius: var(--r-sm);
+  min-height: var(--control);
+  padding: 13px var(--space-md);
+  border-radius: var(--r-control);
   border: 1px solid var(--line-control);
   background: var(--bg);
   font: inherit;
@@ -841,7 +850,7 @@ html.has-motion .pt-facts:not(.in-view)::before {
   outline: none;
   border-color: var(--accent);
   background: var(--white);
-  box-shadow: 0 0 0 4px rgba(73, 44, 42, 0.14);
+  box-shadow: var(--halo);
 }
 
 .fm-textarea {
@@ -854,7 +863,7 @@ html.has-motion .pt-facts:not(.in-view)::before {
 }
 
 .fm-field.is-invalid .fm-input:focus {
-  box-shadow: 0 0 0 4px rgba(155, 44, 31, 0.12);
+  box-shadow: var(--halo-error);
 }
 
 .fm-error {
@@ -922,9 +931,9 @@ html.has-motion .pt-facts:not(.in-view)::before {
   display: inline-flex;
   align-items: center;
   gap: var(--space-xs);
-  min-height: 44px;
-  padding: 0 18px;
-  border-radius: 999px;
+  min-height: var(--control-sm);
+  padding: 0 var(--space-md);
+  border-radius: var(--r-pill);
   border: 1px solid var(--line-control);
   background: var(--bg);
   font-size: var(--fs-ui);
@@ -944,7 +953,7 @@ html.has-motion .pt-facts:not(.in-view)::before {
   content: '';
   width: 14px;
   height: 14px;
-  border-radius: 4px;
+  border-radius: var(--r-print);
   border: 1px solid var(--line-control);
   background: var(--white) center / 10px no-repeat;
   flex: none;
@@ -991,7 +1000,7 @@ html.has-motion .pt-facts:not(.in-view)::before {
   gap: var(--space-xs);
   justify-items: start;
   padding: var(--space-md) var(--space-lg);
-  border-radius: var(--r-sm);
+  border-radius: var(--r-control);
   border: 1px solid rgba(155, 44, 31, 0.3);
   background: rgba(155, 44, 31, 0.05);
   color: var(--c-error-ink);
@@ -1057,8 +1066,8 @@ html.has-motion .pt-facts:not(.in-view)::before {
 .fm-done__icon {
   display: grid;
   place-items: center;
-  width: 52px;
-  height: 52px;
+  width: var(--control);
+  height: var(--control);
   border-radius: 50%;
   background: var(--c-espresso);
   color: var(--c-gold-light);
@@ -1117,7 +1126,7 @@ html.has-motion .pt-facts:not(.in-view)::before {
 .pt-video__frame {
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  border-radius: var(--r-lg);
+  border-radius: var(--r-photo);
   background: var(--c-espresso);
 }
 

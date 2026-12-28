@@ -32,19 +32,28 @@
   --white: #ffffff; /* raised surface: cards, pills, inputs */
   --ivory: #f7f0df; /* alternate section */
   --stone: #efe8d6; /* image placeholders, subtle hover */
-  --mist: #fdfcf9;
   --on-dark: #ffffff; /* text on maroon and over photos */
 
   /* Ink */
   --ink: #231f1e; /* brand black, softened */
   --ink-soft: #5a4240;
   --muted: #6b5754;
-  --line: #e8dfcd;
-  --line-soft: #f0e9da;
+
+  /*
+   * Lines. Three jobs, three weights: what a line does decides how dark it is.
+   *   --line          separates things you read: rows, panels, footer (~1.5:1)
+   *   --line-strong   separates rows you can click: FAQ, calendar, name list, tabs (~2:1)
+   *   --line-control  the edge of anything you click or type in (3:1 or better)
+   */
+  --line: #d9ccb4;
   --line-strong: var(--c-taupe);
+  --line-control: #94776b;
+  --line-on-cream: #d2c3a7; /* --line on the cream band, where the plain one would fade */
+  --line-on-dark: rgba(255, 255, 255, 0.2);
+  --line-control-on-dark: rgba(255, 255, 255, 0.42);
+
   --c-error: #9b2c1f; /* error borders, marks and text on light surfaces */
   --c-error-ink: #7c2318; /* error text inside the tinted alert */
-  --line-control: #94776b; /* form control edges: 3:1 or better on ivory and raised */
 
   /* Accent: maroon brown */
   --accent: var(--c-brown);
@@ -98,10 +107,12 @@
   --hero-top: clamp(1.75rem, 1rem + 2.6vw, 3.5rem); /* nav → page hero */
   --hero-gap: clamp(1.75rem, 1rem + 2.4vw, 3.25rem); /* hero heading → lead, actions, media */
   --section-y: clamp(3.5rem, 1.5rem + 5vw, 7.5rem);
+  --band-y: clamp(2.5rem, 2rem + 1.5vw, 4rem); /* one-line bands: past partners, partner strip */
   --head-gap: clamp(2rem, 1.5rem + 1.6vw, 3rem);
   --block-gap: clamp(2.5rem, 2rem + 2.4vw, 4.25rem);
   --row-y: clamp(1.5rem, 1.2rem + 0.8vw, 2.25rem);
-  --card-pad: clamp(1.5rem, 1rem + 2.4vw, 3.5rem);
+  --card-pad: clamp(1.5rem, 1rem + 2.4vw, 3.5rem); /* panels: forms, call to action */
+  --tile-pad: clamp(1.125rem, 0.9rem + 1vw, 1.75rem); /* photo and colour tiles */
   --col-gap: clamp(2.5rem, 1rem + 5vw, 6rem);
 
   /* Layout */
@@ -109,16 +120,30 @@
   --gutter: clamp(1rem, 0.5rem + 2.4vw, 2.5rem);
   --nav-h: 72px;
 
-  /* Shape */
-  --r-xs: 6px;
-  --r-sm: 10px;
-  --r-md: 16px;
-  --r-lg: 24px;
-  --r-xl: 32px;
+  /* Controls: two heights for everything you press or type in. */
+  --control: 52px; /* buttons, form fields, email fields */
+  --control-sm: 44px; /* menu bar, chips, round buttons; also the smallest touch target */
+
+  /* Shape: the corner says what kind of thing it is. */
+  --r-pill: 999px; /* something you press */
+  --r-control: 10px; /* something you type in, and notices */
+  --r-photo: 10px; /* photos and tiles */
+  --r-panel: 24px; /* a panel holding a form, quote or call to action */
+  --r-print: 4px; /* printed photos with a white border */
+  --cutout: 6px; /* ring around a photo that overlaps another */
+  --r-cutout: calc(var(--r-photo) + var(--cutout)); /* so ring and photo corners run parallel */
 
   /* Elevation (used sparingly), tinted with maroon */
   --shadow-sm: 0 1px 2px rgba(73, 44, 42, 0.06);
   --shadow-md: 0 12px 32px -14px rgba(73, 44, 42, 0.22), 0 2px 6px rgba(73, 44, 42, 0.05);
+  --shadow-float: 0 18px 36px -22px rgba(38, 22, 21, 0.5); /* lifted off a photo or the page */
+  --shadow-modal: 0 40px 80px -30px rgba(38, 22, 21, 0.5);
+
+  /* Halo around a field while you type */
+  --halo: 0 0 0 4px rgba(73, 44, 42, 0.14);
+  --halo-error: 0 0 0 4px rgba(155, 44, 31, 0.12);
+  --halo-on-dark: 0 0 0 4px rgba(224, 189, 146, 0.18);
+
   --scrim: rgba(38, 22, 21, 0.62);
 
   /* Motion */

@@ -155,7 +155,7 @@ a {
 :focus-visible {
   outline: 2px solid var(--accent-ink);
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: var(--r-print);
 }
 
 main:focus,
@@ -181,7 +181,7 @@ section:focus {
   left: 12px;
   z-index: 100;
   padding: 10px var(--space-md);
-  border-radius: var(--r-sm);
+  border-radius: var(--r-control);
   background: var(--ink);
   color: var(--on-dark);
   font-size: var(--fs-small);

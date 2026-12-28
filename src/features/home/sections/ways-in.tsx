@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { ArrowIcon } from '@/components/ee/primitives';
 import { cn } from '@/lib/utils';
 import type { WaysInContent } from '@/services/content';
 
@@ -43,6 +44,9 @@ export function WaysIn({ content }: { content: WaysInContent }) {
                   </h3>
                   <p className="hm-tile__desc">{tile.text}</p>
                 </div>
+                <span className="hm-tile__go" aria-hidden="true">
+                  <ArrowIcon />
+                </span>
               </li>
             );
           })}
